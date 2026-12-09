@@ -23,10 +23,11 @@ const RAW_SITE_CONFIG = {
     en: 'Sashika Lakmal Dahanayake',
     si: 'සශික ලක්මාල් දහනායක',
   },
-  // Drop Sir's cutout/photo into public/images/teacher.png and set '/images/teacher.png'
-  // (Automatically probes /images/teacher.png and gracefully displays the 3D Mathematical Stage if absent)
-  teacherPhoto: '/images/teacher-hero.jpg',
-  teacherAboutPhoto: '/images/teacher-about.jpg',
+  // Photos live in public/images/. BASE_URL keeps the paths working when the
+  // site is served from a sub-folder (GitHub Pages) as well as a domain root.
+  // If a photo is missing, the 3D Mathematical Stage is shown instead.
+  teacherPhoto: `${import.meta.env.BASE_URL}images/teacher-hero.jpg`,
+  teacherAboutPhoto: `${import.meta.env.BASE_URL}images/teacher-about.jpg`,
 
   // clazz.lk Hybrid LMS Links — update to Sir's dedicated LMS URL when live (e.g. 'https://lms.nextgenmaths.lk' or '/lms')
   lmsLoginUrl: 'https://clazz.lk',

@@ -38,9 +38,11 @@ export function ensureAstroFont() {
   if (loadPromise) return loadPromise;
   if (typeof window === 'undefined' || typeof FontFace === 'undefined') return null;
 
+  // BASE_URL so the fonts are found when the site is served from a sub-folder
+  const fontDir = `${import.meta.env.BASE_URL}fonts/`;
   const faceOptions = { weight: '400', style: 'normal', display: 'block' };
-  const headingFace = new FontFace('Astro11', 'url(/fonts/Astro11.ttf)', faceOptions);
-  const bodyFace = new FontFace('SaraPramesha', 'url(/fonts/sara-pramesha.woff)', faceOptions);
+  const headingFace = new FontFace('Astro11', `url(${fontDir}Astro11.ttf)`, faceOptions);
+  const bodyFace = new FontFace('SaraPramesha', `url(${fontDir}sara-pramesha.woff)`, faceOptions);
 
   loadPromise = Promise.all([headingFace.load(), bodyFace.load(), import('./astroMap.js')])
     .then(([loadedHeading, loadedBody, mod]) => {
