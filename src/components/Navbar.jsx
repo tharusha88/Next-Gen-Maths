@@ -1,0 +1,218 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ExternalLink, Menu, X, Languages } from 'lucide-react';
+import { CONTENT, SITE_CONFIG } from '../data/teacherContent';
+import { si } from '../utils/astroSinhala';
+
+const DESKTOP_NAV_QUERY = '(min-width: 1280px)';
+
+export default function Navbar({ lang, onChangeLang, onReopenGate }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef(null);
+  const toggleRef = useRef(null);
+  const t = CONTENT[lang].nav;
+  const otherLang = lang === 'si' ? 'en' : 'si';
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Close the drawer on Escape, on a tap outside the header, or once the desktop nav takes over
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onPointer = (e) => {
+      if (!headerRef.current?.contains(e.target)) setMobileOpen(false);
+    };
+    const mq = window.matchMedia(DESKTOP_NAV_QUERY);
+    const onMq = (e) => e.matches && setMobileOpen(false);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    mq.addEventListener('change', onMq);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+      mq.removeEventListener('change', onMq);
+    };
+  }, [mobileOpen]);
+
+  const navLinks = [
+    { href: '#about', label: t.about },
+    { href: '#philosophy', label: t.philosophy },
+    { href: '#programs', label: t.offerings },
+    { href: '#timetable', label: t.timetable },
+    { href: '#institutes', label: t.institutes },
+  ];
+
+  return (
+    <header ref={headerRef} className="sticky top-0 z-40 px-3 pt-3 sm:px-8 sm:pt-4 pointer-events-none">
+      {/* Same padding in both states so the sticky bar never changes height on scroll */}
+      <div
+        className={`pointer-events-auto mx-auto max-w-6xl rounded-2xl px-4 py-3 sm:px-6 transition-colors duration-200 ${
+          scrolled
+            ? 'glass-surface border-cyan-400/20'
+            : 'border border-white/10 bg-slate-950/55 backdrop-blur-md'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-3">
+          {/* Brand Lockup (shrinks and truncates before anything else is pushed off-screen) */}
+          <a
+            href="#"
+            className="flex min-w-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-quantum font-math italic text-lg font-bold text-white shadow-md"
+              style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }}
+            >
+              ∑
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate font-display-en text-base font-extrabold tracking-tight text-slate-50 sm:text-lg">
+                Nextgen <span className="font-bold text-cyan-300">Maths</span>
+              </span>
+              <span className="block truncate text-xs text-slate-400">
+                {SITE_CONFIG.teacherShortName[lang]}
+              </span>
+            </span>
+          </a>
+
+          {/* Desktop Navigation (from 1280px so long Sinhala labels never wrap) */}
+          <nav aria-label="Primary" className="hidden xl:flex items-center gap-1">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="inline-flex min-h-10 items-center whitespace-nowrap rounded-xl px-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Phones: one tap switches to the other language */}
+            <button
+              type="button"
+              onClick={() => onChangeLang(otherLang)}
+              lang={otherLang}
+              aria-label={otherLang === 'si' ? 'සිංහල භාෂාවට මාරු වන්න' : 'Switch to English'}
+              className="sm:hidden inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-white/12 bg-slate-900/85 px-3 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/40 cursor-pointer"
+            >
+              {otherLang === 'si' ? si('සිං') : 'EN'}
+            </button>
+
+            {/* Tablet & Desktop: segmented language toggle */}
+            <div
+              role="group"
+              aria-label="Select website language"
+              className="hidden sm:flex items-center rounded-xl border border-white/12 bg-slate-900/85 p-0.5 text-xs"
+            >
+              {['si', 'en'].map((code) => {
+                const active = lang === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => onChangeLang(code)}
+                    aria-pressed={active}
+                    lang={code}
+                    className={`relative z-10 inline-flex h-9 min-w-10 items-center justify-center rounded-[10px] px-2.5 font-semibold transition-colors cursor-pointer ${
+                      active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="nav-active-lang"
+                        transition={{ type: 'spring', duration: 0.3, bounce: 0 }}
+                        className="absolute inset-0 -z-10 rounded-[10px] bg-gradient-quantum"
+                      />
+                    )}
+                    {code === 'si' ? si('සිං') : 'EN'}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={onReopenGate}
+                title="Open Language Selector"
+                aria-label="Open language selection dialog"
+                className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-slate-400 transition-colors hover:text-cyan-300 cursor-pointer"
+              >
+                <Languages className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Primary Student LMS Button (moves into the drawer on phones) */}
+            <a
+              href={SITE_CONFIG.lmsLoginUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-specular bg-gradient-quantum hidden sm:inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 text-sm font-semibold text-white"
+            >
+              <span>{t.lmsLogin}</span>
+              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 stroke-[2.2]" />
+            </a>
+
+            {/* Drawer Trigger */}
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/12 bg-slate-900/80 text-slate-200 transition-colors hover:bg-white/10 cursor-pointer"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Expandable Drawer (phones, tablets & small laptops) */}
+        <AnimatePresence initial={false}>
+          {mobileOpen && (
+            <motion.nav
+              id="mobile-nav"
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="xl:hidden mt-3 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-3"
+            >
+              {navLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/8"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a
+                href={SITE_CONFIG.lmsLoginUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sm:hidden col-span-2 mt-1.5 btn-specular bg-gradient-quantum inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white"
+              >
+                <span>{t.lmsLogin}</span>
+                <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 stroke-[2.2]" />
+              </a>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,192 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useAnimate, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Check, RefreshCw, Sigma } from 'lucide-react';
+
+const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+
+/** An easy one-step sum, never the same as the previous one. */
+function makeQuestion(previous) {
+  let question;
+  do {
+    const kind = ['add', 'add', 'sub', 'mul'][randomInt(0, 3)];
+    if (kind === 'add') {
+      const a = randomInt(2, 9);
+      const b = randomInt(2, 9);
+      question = { text: `${a} + ${b}`, answer: a + b };
+    } else if (kind === 'sub') {
+      const a = randomInt(8, 15);
+      const b = randomInt(2, 7);
+      question = { text: `${a} − ${b}`, answer: a - b };
+    } else {
+      const a = randomInt(2, 5);
+      const b = randomInt(2, 5);
+      question = { text: `${a} × ${b}`, answer: a * b };
+    }
+  } while (previous && question.text === previous.text);
+  return question;
+}
+
+/**
+ * Second step of the first-visit dialog: a fill-in-the-blank sum.
+ * The answer box is the blank in the equation; a correct answer calls onSolved.
+ */
+export default function MathCheck({ copy, isSi, onBack, onSolved }) {
+  const [question, setQuestion] = useState(() => makeQuestion(null));
+  const [value, setValue] = useState('');
+  const [status, setStatus] = useState('idle'); // idle | empty | wrong | right
+  const inputRef = useRef(null);
+  const [scope, animate] = useAnimate();
+  const reduceMotion = useReducedMotion();
+  const onSolvedRef = useRef(onSolved);
+  onSolvedRef.current = onSolved;
+
+  // A short pause on "Correct!" before entering the site. Keyed on status only
+  // (callback kept in a ref), so parent re-renders can't restart or repeat it.
+  useEffect(() => {
+    if (status !== 'right') return undefined;
+    const timer = setTimeout(() => onSolvedRef.current(), reduceMotion ? 150 : 550);
+    return () => clearTimeout(timer);
+  }, [status, reduceMotion]);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (status === 'right') return;
+    const answer = value.replace(/\s+/g, '');
+    if (!answer) {
+      setStatus('empty');
+      inputRef.current?.focus();
+      return;
+    }
+    if (/^-?\d+$/.test(answer) && Number(answer) === question.answer) {
+      setStatus('right');
+      return;
+    }
+    setStatus('wrong');
+    setValue('');
+    inputRef.current?.focus();
+    if (!reduceMotion && scope.current) {
+      animate(scope.current, { x: [0, -10, 10, -6, 6, 0] }, { duration: 0.4 });
+    }
+  };
+
+  const handleNewQuestion = () => {
+    setQuestion((prev) => makeQuestion(prev));
+    setValue('');
+    setStatus('idle');
+    inputRef.current?.focus();
+  };
+
+  const isRight = status === 'right';
+  const isWrong = status === 'wrong';
+
+  return (
+    <div className="relative z-10 flex flex-col items-center text-center">
+      <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-medium text-amber-200">
+        <Sigma aria-hidden="true" className="w-3.5 h-3.5 text-amber-300" />
+        <span>{copy.eyebrow}</span>
+      </div>
+
+      <h1
+        id="lang-gate-heading"
+        className={`mt-4 text-2xl sm:text-3xl text-slate-50 leading-heading ${
+          isSi ? 'astro-display font-bold' : 'font-display-en font-extrabold'
+        }`}
+      >
+        {copy.title}
+      </h1>
+      <p id="math-check-prompt" className="mt-2 text-sm text-slate-400 leading-body">
+        {copy.prompt}
+      </p>
+
+      <form onSubmit={handleSubmit} noValidate className="mt-6 flex w-full flex-col items-center">
+        <div
+          ref={scope}
+          className="flex items-center justify-center gap-3 sm:gap-4 font-math text-4xl sm:text-5xl text-white"
+        >
+          <span aria-hidden="true" className="whitespace-nowrap">
+            {question.text} =
+          </span>
+          <div className="relative">
+            <input
+              ref={inputRef}
+              autoFocus
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="off"
+              enterKeyHint="go"
+              maxLength={3}
+              value={value}
+              readOnly={isRight}
+              onChange={(e) => {
+                setValue(e.target.value);
+                if (status !== 'idle') setStatus('idle');
+              }}
+              aria-label={`${question.text} =`}
+              aria-describedby="math-check-prompt math-check-feedback"
+              aria-invalid={isWrong || undefined}
+              placeholder="?"
+              className={`h-16 w-24 sm:h-20 sm:w-28 rounded-2xl border-2 bg-slate-950/60 text-center font-math text-4xl sm:text-5xl caret-cyan-300 outline-none transition-colors placeholder:text-slate-600 focus-visible:ring-4 ${
+                isRight
+                  ? 'border-emerald-400 text-emerald-300 ring-emerald-400/25'
+                  : isWrong
+                    ? 'border-rose-400/80 text-rose-200 ring-rose-400/25'
+                    : 'border-dashed border-cyan-400/50 text-cyan-200 focus:border-solid focus:border-cyan-300 ring-cyan-400/25'
+              }`}
+            />
+            {isRight && (
+              <span
+                aria-hidden="true"
+                className="absolute -right-2 -top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg"
+              >
+                <Check className="h-4 w-4 stroke-[3]" />
+              </span>
+            )}
+          </div>
+        </div>
+
+        <p
+          id="math-check-feedback"
+          role="status"
+          aria-live="polite"
+          className={`mt-3 min-h-7 text-sm font-medium ${
+            isRight ? 'text-emerald-300' : isWrong ? 'text-rose-300' : 'text-slate-400'
+          }`}
+        >
+          {isRight && copy.right}
+          {isWrong && copy.wrong}
+          {status === 'empty' && copy.empty}
+        </p>
+
+        <button
+          type="submit"
+          disabled={isRight}
+          className="btn-specular bg-gradient-quantum mt-3 inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-8 text-base font-semibold text-white disabled:opacity-80"
+        >
+          <span>{copy.submit}</span>
+          <ArrowRight aria-hidden="true" className="h-4 w-4 stroke-[2.4]" />
+        </button>
+      </form>
+
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 text-sm">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex min-h-11 items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors"
+        >
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          <span>{copy.back}</span>
+        </button>
+        <button
+          type="button"
+          onClick={handleNewQuestion}
+          disabled={isRight}
+          className="inline-flex min-h-11 items-center gap-1.5 text-cyan-300 hover:text-cyan-200 transition-colors disabled:opacity-50"
+        >
+          <RefreshCw aria-hidden="true" className="h-4 w-4" />
+          <span>{copy.newQuestion}</span>
+        </button>
+      </div>
+    </div>
+  );
+}
