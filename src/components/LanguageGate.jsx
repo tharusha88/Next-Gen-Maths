@@ -6,9 +6,9 @@ import MathCheck from './MathCheck';
 
 /**
  * Native top-layer <dialog> language selector.
- * Every pick (first visit or reopened from the nav) asks a short sum; the
+ * Every pick (new visit or reopened from the nav) asks a short sum; the
  * answer calls onComplete, which switches language and plays the maths loader.
- * Esc never traps anyone: on the first visit (isWelcome) it means English,
+ * Esc never traps anyone: on a new visit (isWelcome) it means English,
  * when reopened from the nav it closes and keeps the current language.
  */
 export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onComplete, onDismiss }) {
@@ -36,7 +36,7 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
   };
 
   // Esc: from the question it goes back to the cards. From the cards, the
-  // first visit picks English (the old default) and asks the question; when
+  // a new visit picks English (the old default) and asks the question; when
   // reopened from the nav it lets the dialog close (see handleClose).
   const handleCancel = (event) => {
     if (step === 'check') {
@@ -49,7 +49,7 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
   };
 
   // Reached on Esc from the nav-opened cards, or if the browser closes the
-  // dialog itself (repeated Esc). Never lock visitors out: the first visit
+  // dialog itself (repeated Esc). Never lock visitors out: a new visit
   // enters in the language picked, otherwise nothing changes.
   const handleClose = () => {
     if (!isOpen) return;

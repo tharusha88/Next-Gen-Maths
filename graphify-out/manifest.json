@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1796849373.6431253,
-    "seen": 1796849431.0231748,
-    "ast_hash": "7da49a1b7338f1389534f57b33ba3630",
+    "mtime": 1796882082.497854,
+    "seen": 1796882236.7287555,
+    "ast_hash": "67428e75ce2dbe0233ea669173ac9599",
     "semantic_hash": ""
   },
   "src/components/AboutSection.jsx": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/components/LanguageGate.jsx": {
-    "mtime": 1796849372.017102,
-    "seen": 1796849431.0231903,
-    "ast_hash": "a192dc806d10257bebdce6b69e489a78",
+    "mtime": 1796882092.4073784,
+    "seen": 1796882236.7288105,
+    "ast_hash": "b08c15b8f6ddf4005628114957184074",
     "semantic_hash": ""
   },
   "src/components/MathBackdrop.jsx": {
@@ -138,9 +138,9 @@
     "semantic_hash": ""
   },
   "UI-UX-AUDIT.md": {
-    "mtime": 1796849431.2557268,
-    "seen": 1796849787.823183,
-    "ast_hash": "4ec0ac1b69864d4883207f23f5f9fc24",
+    "mtime": 1796882107.6347642,
+    "seen": 1796882236.7289374,
+    "ast_hash": "91e10d4cdeebf596ffef66f7afc13dee",
     "semantic_hash": ""
   },
   "public/images/teacher-about.webp": {

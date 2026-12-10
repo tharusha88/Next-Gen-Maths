@@ -16,27 +16,37 @@ import { CONTENT, SITE_CONFIG } from './data/teacherContent';
 import { si, ensureAstroFont } from './utils/astroSinhala';
 
 const STORAGE_KEY = 'nextgen_maths_lang';
+// Set once the visitor is through the dialog; sessionStorage lasts for one tab
+const ENTERED_KEY = 'nextgen_maths_entered';
 
 /**
- * Saved choice wins. Otherwise a Sinhala browser goes straight to Sinhala, and a
- * visitor arriving on a deep link (e.g. /#timetable) skips the language dialog.
+ * Every new visit (opening the link, a new tab, a reopened browser) starts at
+ * the language dialog; reloading the same tab does not ask again. The page
+ * behind it starts in the last language chosen, else the browser's language.
  */
 function getInitialLanguage() {
+  let saved = null;
+  let entered = false;
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'si' || saved === 'en') return { lang: saved, ask: false };
+    saved = window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    // Storage unavailable (private browsing): fall through
+    // Storage unavailable (private browsing): fall back to the browser language
+  }
+  try {
+    entered = window.sessionStorage.getItem(ENTERED_KEY) === '1';
+  } catch {
+    // No session storage: ask on every load
   }
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
-  if (languages.some((l) => /^si\b/i.test(l || ''))) return { lang: 'si', ask: false };
-  return { lang: 'en', ask: window.location.hash.length <= 1 };
+  const browserLang = languages.some((l) => /^si\b/i.test(l || '')) ? 'si' : 'en';
+  const lang = saved === 'si' || saved === 'en' ? saved : browserLang;
+  return { lang, ask: !entered };
 }
 
 export default function App() {
   const [initial] = useState(getInitialLanguage);
   const [lang, setLang] = useState(initial.lang);
-  // 'welcome': opened on a first visit; 'switch': reopened from the nav. Both ask the maths question.
+  // 'welcome': opened on a new visit; 'switch': reopened from the nav. Both ask the maths question.
   const [gate, setGate] = useState(initial.ask ? 'welcome' : null);
   const [loading, setLoading] = useState(false);
   const [pastHero, setPastHero] = useState(false);
@@ -73,6 +83,7 @@ export default function App() {
     setGate(null);
     try {
       window.localStorage.setItem(STORAGE_KEY, valid);
+      window.sessionStorage.setItem(ENTERED_KEY, '1');
     } catch {
       // Ignore storage errors in private browsing
     }
