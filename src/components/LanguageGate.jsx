@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Sparkles, ArrowUpRight } from 'lucide-react';
-import { CONTENT, SITE_CONFIG } from '../data/teacherContent';
+import { useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Check, ChevronsDown } from 'lucide-react';
+import { CONTENT } from '../data/teacherContent';
 import { si } from '../utils/astroSinhala';
 import MathCheck from './MathCheck';
 
@@ -11,10 +12,35 @@ import MathCheck from './MathCheck';
  * Esc never traps anyone: on a new visit (isWelcome) it means English,
  * when reopened from the nav it closes and keeps the current language.
  */
+/** Glow outline, sweeping sheen and (once tapped) the check badge of a card. */
+function CardEffects({ isPicked }) {
+  return (
+    <>
+      <span aria-hidden="true" className="lang-cue pointer-events-none absolute -inset-px rounded-2xl border" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+        <span className="lang-sheen absolute inset-y-0 left-0 w-2/5" />
+      </span>
+      {isPicked && (
+        <span
+          aria-hidden="true"
+          className="lang-picked-badge absolute -right-2 -top-2 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg"
+        >
+          <Check className="h-4 w-4 stroke-[3]" />
+        </span>
+      )}
+    </>
+  );
+}
+
 export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onComplete, onDismiss }) {
   const dialogRef = useRef(null);
   const [step, setStep] = useState('lang'); // lang | check
   const [pendingLang, setPendingLang] = useState('en');
+  const [picked, setPicked] = useState(null); // card just tapped, before the question opens
+  const pickTimer = useRef(null);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => () => clearTimeout(pickTimer.current), []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -27,12 +53,29 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
       dialog.close();
     }
     // Unmount the question once closed, so it can't fire again later
-    if (!isOpen) setStep('lang');
+    if (!isOpen) {
+      clearTimeout(pickTimer.current);
+      setPicked(null);
+      setStep('lang');
+    }
   }, [isOpen]);
 
   const chooseLanguage = (chosen) => {
+    setPicked(null);
     setPendingLang(chosen);
     setStep('check');
+  };
+
+  // A tap shows on the card first (pop + check), then the question opens
+  const pickLanguage = (chosen) => {
+    if (picked) return;
+    setPicked(chosen);
+    pickTimer.current = setTimeout(() => chooseLanguage(chosen), reduceMotion ? 150 : 420);
+  };
+
+  const cardState = (lang) => {
+    if (!picked) return '';
+    return picked === lang ? 'lang-card-picked' : 'lang-card-dimmed';
   };
 
   // Esc: from the question it goes back to the cards. From the cards, the
@@ -44,7 +87,7 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
       setStep('lang');
     } else if (isWelcome) {
       event.preventDefault();
-      chooseLanguage('en');
+      if (!picked) chooseLanguage('en'); // a tapped card is already on its way
     }
   };
 
@@ -94,11 +137,6 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
         <>
         {/* Brand Header */}
         <div className="relative z-10 flex flex-col items-center text-center space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-medium text-amber-200">
-            <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-amber-300" />
-            <span>{SITE_CONFIG.brandName} · Hybrid Learning Portal</span>
-          </div>
-
           <h1
             id="lang-gate-heading"
             className="space-y-1 pt-1"
@@ -117,25 +155,39 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
           </p>
         </div>
 
-        {/* Dual Medium / Language Choice Cards */}
-        <div className="relative z-10 mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        {/* "Pick one" hint: says it even before the animation is noticed */}
+        <p className="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-medium text-cyan-200">
+          <ChevronsDown aria-hidden="true" className="lang-hint-arrow h-4 w-4 text-amber-300" />
+          <span>{gateCopy.pickHintSi}</span>
+          <span aria-hidden="true" className="hidden sm:inline text-slate-500">·</span>
+          <span className="basis-full text-center sm:basis-auto">{gateCopy.pickHint}</span>
+        </p>
+
+        {/* Language cards: they take turns to lift, glow and shine until one is
+            tapped; the tapped card pops with a check, then the question opens */}
+        <div
+          className={`lang-choices relative z-10 mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3.5 ${
+            picked ? 'is-picked' : ''
+          }`}
+        >
           {/* Sinhala Option */}
           <button
             type="button"
-            onClick={() => chooseLanguage('si')}
+            onClick={() => pickLanguage('si')}
             autoFocus
-            className="group relative flex flex-col justify-between rounded-2xl border border-cyan-400/25 bg-slate-900/75 p-5 text-left transition-colors hover:border-cyan-300/60 hover:bg-slate-900/95 focus-visible:ring-2 focus-visible:ring-cyan-400 outline-none cursor-pointer"
+            className={`lang-card ${cardState('si')} group relative flex flex-col justify-between rounded-2xl border border-cyan-400/25 bg-slate-900/75 p-5 text-left hover:border-cyan-300/60 hover:bg-slate-900/95 focus-visible:ring-2 focus-visible:ring-cyan-400 outline-none cursor-pointer`}
             style={{
               boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12)',
             }}
           >
+            <CardEffects isPicked={picked === 'si'} />
             <div className="flex items-center justify-between w-full mb-3">
-              <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-quantum font-display-si text-lg font-extrabold text-white shadow-md">
+              <span aria-hidden="true" className="lang-card-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-quantum font-display-si text-lg font-extrabold text-white shadow-md">
                 {si('සිං')}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-cyan-400/10 border border-cyan-400/25 px-2.5 py-0.5 font-tabular text-xs text-cyan-300">
                 {si('සිංහල')}
-                <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight aria-hidden="true" className="lang-cue-arrow w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </div>
             <div>
@@ -148,22 +200,25 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
             </div>
           </button>
 
-          {/* English Option */}
+          {/* English Option: blue, and its turn comes half a cycle later */}
           <button
             type="button"
-            onClick={() => chooseLanguage('en')}
-            className="group relative flex flex-col justify-between rounded-2xl border border-blue-400/25 bg-slate-900/75 p-5 text-left transition-colors hover:border-blue-300/60 hover:bg-slate-900/95 focus-visible:ring-2 focus-visible:ring-cyan-400 outline-none cursor-pointer"
+            onClick={() => pickLanguage('en')}
+            className={`lang-card ${cardState('en')} group relative flex flex-col justify-between rounded-2xl border border-blue-400/25 bg-slate-900/75 p-5 text-left hover:border-blue-300/60 hover:bg-slate-900/95 focus-visible:ring-2 focus-visible:ring-cyan-400 outline-none cursor-pointer`}
             style={{
               boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+              '--cue-rgb': '96 165 250',
+              '--cue-delay': '2.2s',
             }}
           >
+            <CardEffects isPicked={picked === 'en'} />
             <div className="flex items-center justify-between w-full mb-3">
-              <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-quantum font-math italic text-lg font-bold text-white shadow-md">
+              <span aria-hidden="true" className="lang-card-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-quantum font-math italic text-lg font-bold text-white shadow-md">
                 f(x)
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-blue-400/10 border border-blue-400/25 px-2.5 py-0.5 font-tabular text-xs text-blue-300">
                 EN
-                <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight aria-hidden="true" className="lang-cue-arrow w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </div>
             <div>

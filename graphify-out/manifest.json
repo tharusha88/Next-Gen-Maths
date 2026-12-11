@@ -1,14 +1,14 @@
 {
   "package.json": {
-    "mtime": 1796822362.9846787,
-    "seen": 1796829448.20391,
-    "ast_hash": "967d0db4d51cf72665bf00c43520ae79",
+    "mtime": 1796893787.769354,
+    "seen": 1796894056.4784076,
+    "ast_hash": "707c295095a6502f8aeddd38b8781704",
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1796882082.497854,
-    "seen": 1796882236.7287555,
-    "ast_hash": "67428e75ce2dbe0233ea669173ac9599",
+    "mtime": 1796965593.3887477,
+    "seen": 1796965830.425465,
+    "ast_hash": "a5b185875203223f9ffb69fb9ee66e95",
     "semantic_hash": ""
   },
   "src/components/AboutSection.jsx": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "src/components/HeroSection.jsx": {
-    "mtime": 1796843142.07841,
-    "seen": 1796847008.5881267,
-    "ast_hash": "bd5be6055f7a851e8ab3577d12bc96f5",
+    "mtime": 1796893969.4174829,
+    "seen": 1796894056.4784234,
+    "ast_hash": "2af45f512b94484a54a0f26060bfd78b",
     "semantic_hash": ""
   },
   "src/components/InstitutesSection.jsx": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/components/LanguageGate.jsx": {
-    "mtime": 1796882092.4073784,
-    "seen": 1796882236.7288105,
-    "ast_hash": "b08c15b8f6ddf4005628114957184074",
+    "mtime": 1796966319.8038125,
+    "seen": 1796966351.1983268,
+    "ast_hash": "41fb224d59180f4737c97e0c63843242",
     "semantic_hash": ""
   },
   "src/components/MathBackdrop.jsx": {
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "src/data/teacherContent.js": {
-    "mtime": 1796850796.4927359,
-    "seen": 1796850857.0522988,
-    "ast_hash": "4f576ab6d2c5c96680eb0cc6f5a26fa5",
+    "mtime": 1796966095.6116705,
+    "seen": 1796966351.198365,
+    "ast_hash": "2b39e634c3b0f8df7ade9793ffeeb020",
     "semantic_hash": ""
   },
   "src/main.jsx": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "vite.config.js": {
-    "mtime": 1796850796.253117,
-    "seen": 1796850857.0523067,
-    "ast_hash": "be370bfe0a72c31ce32358fb5d52fed7",
+    "mtime": 1796893797.5662744,
+    "seen": 1796894056.4784505,
+    "ast_hash": "3eba9be32221291b28232082e33cc21c",
     "semantic_hash": ""
   },
   "README.md": {
@@ -138,9 +138,9 @@
     "semantic_hash": ""
   },
   "UI-UX-AUDIT.md": {
-    "mtime": 1796882107.6347642,
-    "seen": 1796882236.7289374,
-    "ast_hash": "91e10d4cdeebf596ffef66f7afc13dee",
+    "mtime": 1796965616.3659303,
+    "seen": 1796965830.4266794,
+    "ast_hash": "90ce9bd829b4b497be14738e720b9d3b",
     "semantic_hash": ""
   },
   "public/images/teacher-about.webp": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/components/MathCheck.jsx": {
-    "mtime": 1796849066.0791223,
-    "seen": 1796849158.8222342,
-    "ast_hash": "f5d6d950ab796370b4c427a76fdc5f4f",
+    "mtime": 1796964365.595679,
+    "seen": 1796964529.3252869,
+    "ast_hash": "bd180a9c92ee9c737103d81a34478c26",
     "semantic_hash": ""
   },
   "src/components/MathLoader.jsx": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1796822449.195612,
-    "seen": 1796829448.2040355,
-    "ast_hash": "3f31dd82fe3e81674e331d5d7c5b09e5",
+    "mtime": 1796893787.811905,
+    "seen": 1796894056.478477,
+    "ast_hash": "5e680f1ce55eaed104b674924dd2f5d2",
     "semantic_hash": ""
   }
 }

@@ -78,6 +78,9 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
 
   const isRight = status === 'right';
   const isWrong = status === 'wrong';
+  // Empty box: ripple and glow say "type here". Typed: the submit arrow nudges.
+  const awaiting = !value && !isRight;
+  const ready = Boolean(value) && !isRight;
 
   return (
     <div className="relative z-10 flex flex-col items-center text-center">
@@ -106,7 +109,23 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
           <span aria-hidden="true" className="whitespace-nowrap">
             {question.text} =
           </span>
-          <div className="relative">
+          <div
+            className="relative"
+            style={{ '--answer-rgb': isWrong ? '251 113 133' : '34 211 238' }}
+          >
+            {awaiting && (
+              <>
+                <span aria-hidden="true" className="answer-glow pointer-events-none absolute inset-0 rounded-2xl" />
+                <span
+                  aria-hidden="true"
+                  className="answer-ping pointer-events-none absolute inset-0 rounded-2xl border-2"
+                />
+                <span
+                  aria-hidden="true"
+                  className="answer-ping answer-ping-late pointer-events-none absolute inset-0 rounded-2xl border-2"
+                />
+              </>
+            )}
             <input
               ref={inputRef}
               autoFocus
@@ -126,7 +145,7 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
               aria-describedby="math-check-prompt math-check-feedback"
               aria-invalid={isWrong || undefined}
               placeholder="?"
-              className={`h-16 w-24 sm:h-20 sm:w-28 rounded-2xl border-2 bg-slate-950/60 text-center font-math text-4xl sm:text-5xl caret-cyan-300 outline-none transition-colors placeholder:text-slate-600 focus-visible:ring-4 ${
+              className={`relative h-16 w-24 sm:h-20 sm:w-28 rounded-2xl border-2 bg-slate-950/60 text-center font-math text-4xl sm:text-5xl caret-cyan-300 outline-none transition-colors placeholder:text-slate-600 focus-visible:ring-4 ${
                 isRight
                   ? 'border-emerald-400 text-emerald-300 ring-emerald-400/25'
                   : isWrong
@@ -164,7 +183,10 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
           className="btn-specular bg-gradient-quantum mt-3 inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-8 text-base font-semibold text-white disabled:opacity-80"
         >
           <span>{copy.submit}</span>
-          <ArrowRight aria-hidden="true" className="h-4 w-4 stroke-[2.4]" />
+          <ArrowRight
+            aria-hidden="true"
+            className={`h-4 w-4 stroke-[2.4] ${ready ? 'answer-ready-arrow' : ''}`}
+          />
         </button>
       </form>
 

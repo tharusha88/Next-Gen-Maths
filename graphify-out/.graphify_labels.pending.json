@@ -1,13 +1,15 @@
 {
   "0": "package.json",
-  "1": "App.jsx",
+  "1": "App",
   "2": "astroSinhala.jsx",
-  "3": "LanguageGate.jsx",
+  "3": "P2: Layout, spacing and consistency",
   "4": "Nextgen Maths: UI/UX Audit",
   "5": "App.jsx",
-  "6": "dependencies",
+  "6": "MathCheck.jsx",
   "7": "Nextgen Maths — H.M. Sashika Lakmal Dahanayake",
   "8": "steps",
   "9": "deploy.yml",
-  "10": "MathBackdrop.jsx"
+  "10": "MathBackdrop.jsx",
+  "11": "dependencies",
+  "13": "MathLoader.jsx"
 }

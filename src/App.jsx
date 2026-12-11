@@ -16,38 +16,28 @@ import { CONTENT, SITE_CONFIG } from './data/teacherContent';
 import { si, ensureAstroFont } from './utils/astroSinhala';
 
 const STORAGE_KEY = 'nextgen_maths_lang';
-// Set once the visitor is through the dialog; sessionStorage lasts for one tab
-const ENTERED_KEY = 'nextgen_maths_entered';
 
 /**
- * Every new visit (opening the link, a new tab, a reopened browser) starts at
- * the language dialog; reloading the same tab does not ask again. The page
- * behind it starts in the last language chosen, else the browser's language.
+ * The page behind the language dialog starts in the last language chosen,
+ * else the browser's language. The dialog itself opens on every page load.
  */
 function getInitialLanguage() {
-  let saved = null;
-  let entered = false;
   try {
-    saved = window.localStorage.getItem(STORAGE_KEY);
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === 'si' || saved === 'en') return saved;
   } catch {
     // Storage unavailable (private browsing): fall back to the browser language
   }
-  try {
-    entered = window.sessionStorage.getItem(ENTERED_KEY) === '1';
-  } catch {
-    // No session storage: ask on every load
-  }
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
-  const browserLang = languages.some((l) => /^si\b/i.test(l || '')) ? 'si' : 'en';
-  const lang = saved === 'si' || saved === 'en' ? saved : browserLang;
-  return { lang, ask: !entered };
+  return languages.some((l) => /^si\b/i.test(l || '')) ? 'si' : 'en';
 }
 
 export default function App() {
-  const [initial] = useState(getInitialLanguage);
-  const [lang, setLang] = useState(initial.lang);
-  // 'welcome': opened on a new visit; 'switch': reopened from the nav. Both ask the maths question.
-  const [gate, setGate] = useState(initial.ask ? 'welcome' : null);
+  const [lang, setLang] = useState(getInitialLanguage);
+  // Every page load (opening the link, a new tab, a refresh) starts at the
+  // language dialog. 'welcome': opened on load; 'switch': reopened from the
+  // nav. Both ask the maths question.
+  const [gate, setGate] = useState('welcome');
   const [loading, setLoading] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
@@ -83,7 +73,6 @@ export default function App() {
     setGate(null);
     try {
       window.localStorage.setItem(STORAGE_KEY, valid);
-      window.sessionStorage.setItem(ENTERED_KEY, '1');
     } catch {
       // Ignore storage errors in private browsing
     }

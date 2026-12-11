@@ -193,6 +193,9 @@ const RAW_CONTENT = {
       enCardSub: 'View classes, philosophy & LMS portal in English',
       siCardTitle: 'සිංහලෙන් පිවිසෙන්න',
       siCardSub: 'සියලුම විස්තර සහ පන්ති තොරතුරු සිංහල භාෂාවෙන්',
+      // Shown above the cards in both languages (the visitor hasn't picked yet)
+      pickHint: 'Tap a card to continue',
+      pickHintSi: 'ඉදිරියට යාමට එකක් තෝරන්න',
       note: 'You can switch languages anytime from the top navigation bar.',
     },
     // First-visit maths question shown after choosing a language, then the loader
@@ -406,6 +409,8 @@ const RAW_CONTENT = {
       enCardSub: 'View classes, philosophy & LMS portal in English',
       siCardTitle: 'සිංහලෙන් පිවිසෙන්න',
       siCardSub: 'සියලුම විස්තර සහ පන්ති තොරතුරු සිංහල භාෂාවෙන්',
+      pickHint: 'Tap a card to continue',
+      pickHintSi: 'ඉදිරියට යාමට එකක් තෝරන්න',
       note: 'ඉහළ මෙනුවෙන් ඕනෑම මොහොතක භාෂාව මාරු කළ හැක.',
     },
     mathCheck: {

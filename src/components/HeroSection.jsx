@@ -254,7 +254,7 @@ export default function HeroSection({ lang }) {
                     </picture>
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070f20]/85 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-[to_top] from-[#070f20]/85 to-transparent"
                     />
 
                     {/* Floating formula chips, anchored to the photo so they never cover the caption */}
