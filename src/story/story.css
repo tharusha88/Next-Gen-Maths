@@ -1,0 +1,165 @@
+/* Story page (src/story/). Motion here is transform/opacity only, and every
+   looping animation is off for people who ask for reduced motion. */
+
+/* A chapter at least one screen tall. 100vh first for older phone browsers
+   that don't know svh (Lightning CSS keeps the fallback for them). */
+.story-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Stars: three groups breathing out of step */
+@keyframes storyTwinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-twinkle-0 {
+    animation: storyTwinkle 4.2s ease-in-out infinite;
+  }
+  .story-twinkle-1 {
+    animation: storyTwinkle 5.6s ease-in-out 1.4s infinite;
+  }
+  .story-twinkle-2 {
+    animation: storyTwinkle 3.4s ease-in-out 2.2s infinite;
+  }
+}
+
+/* Sir's photo melts into the night: every edge fades fully out, so the teal
+   studio backdrop never shows as a box. Two fades, kept where both overlap. */
+.story-photo-fade {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 76%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* The cut-out of Sir: his sweater runs out of the bottom of the photo, so
+   only the bottom fades into the night */
+.story-photo-cutout {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 98%);
+}
+
+/* The glow breathing around the orb in Sir's hands */
+.story-orb-glow {
+  background: radial-gradient(circle, rgba(207, 250, 254, 0.8) 0%, rgba(34, 211, 238, 0.32) 38%, transparent 70%);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes storyOrbBreathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-orb-glow {
+    animation: storyOrbBreathe 3.6s ease-in-out infinite;
+  }
+}
+
+/* "Scroll to begin the climb" chevron */
+@keyframes storyHint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-hint-arrow {
+    animation: storyHint 1.6s ease-in-out infinite;
+  }
+}
+
+/* Sunrise cards: warm glass under dark text, so the words stay readable
+   whatever part of the sky or mountain is behind them */
+.story-card-dawn {
+  background: linear-gradient(160deg, rgba(255, 251, 240, 0.82) 0%, rgba(255, 241, 214, 0.74) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 40px -18px rgba(120, 53, 15, 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Big lines: room for Astro 11's tall and deep glyphs inside the clip that
+   uncovers the line as it rises (the padding is cancelled by the margin) */
+.story-rise {
+  padding: 0.16em 0.08em;
+  margin: -0.16em -0.08em;
+}
+
+/* The light passing across a big line once it has risen. The text is painted
+   by its background (a band of light on the text colour), moved by
+   framer-motion from right to left. Inline, so on several lines the band
+   travels in reading order. Browsers that cannot clip a background to text
+   keep the plain text colour. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .story-glint {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-repeat: no-repeat;
+    background-size: 300% 100%;
+    background-position: 100% 0%;
+    -webkit-box-decoration-break: slice;
+    box-decoration-break: slice;
+  }
+
+  .story-glint-light {
+    background-image: linear-gradient(
+      100deg,
+      #ffffff 0%,
+      #ffffff 45%,
+      #a5f3fc 48%,
+      #fffbea 50%,
+      #fde68a 52%,
+      #ffffff 55%,
+      #ffffff 100%
+    );
+  }
+
+  .story-glint-dark {
+    background-image: linear-gradient(
+      100deg,
+      #2a1606 0%,
+      #2a1606 45%,
+      #9a3412 48%,
+      #ea580c 50%,
+      #9a3412 52%,
+      #2a1606 55%,
+      #2a1606 100%
+    );
+  }
+}
+
+/* Captions on Sir's video: Sinhala needs its own font, and a dark box keeps
+   them readable over the bright studio and the video's own titles */
+.story-video::cue {
+  font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.5;
+  color: #ffffff;
+  background-color: rgba(10, 6, 2, 0.78);
+}

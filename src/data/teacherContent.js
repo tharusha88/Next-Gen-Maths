@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * NEXTGEN MATHS — CENTRAL CONFIGURATION & BILINGUAL CONTENT (EN + SI)
- * Educator: Sashika Lakmal Dahanayake
+ * Educator: Sashika Dahanayake
  * Powered by clazz.lk Hybrid LMS
  *
  * HOW TO EDIT LATER:
@@ -20,8 +20,8 @@ const RAW_SITE_CONFIG = {
     si: 'සශික දහනායක',
   },
   teacherFullName: {
-    en: 'Sashika Lakmal Dahanayake',
-    si: 'සශික ලක්මාල් දහනායක',
+    en: 'Sashika Dahanayake',
+    si: 'සශික දහනායක',
   },
   // Photos live in public/images/. BASE_URL keeps the paths working when the
   // site is served from a sub-folder (GitHub Pages) as well as a domain root.
@@ -188,7 +188,7 @@ const RAW_CONTENT = {
       badge: 'Welcome to Nextgen Maths',
       titleEn: 'Choose Your Preferred Language',
       titleSi: 'ඔබ කැමති භාෂාව තෝරන්න',
-      subtitle: 'Grade 6 – 11 (G.C.E. O/L) Mathematics by Sashika Lakmal Dahanayake',
+      subtitle: 'Grade 6 – 11 (G.C.E. O/L) Mathematics by Sashika Dahanayake',
       enCardTitle: 'Continue in English',
       enCardSub: 'View classes, philosophy & LMS portal in English',
       siCardTitle: 'සිංහලෙන් පිවිසෙන්න',
@@ -206,10 +206,10 @@ const RAW_CONTENT = {
       submit: 'Enter the site',
       empty: 'Type your answer in the box.',
       wrong: 'Not quite. Try again.',
-      right: 'Correct!',
+      right: 'You\'ve lit the light. Let\'s begin.',
       newQuestion: 'New question',
       back: 'Change language',
-      loading: 'Connecting to mathematics…',
+      loading: 'Lighting the way…',
     },
     hero: {
       eyebrow: 'Grade 6 – 11 (G.C.E. O/L) · Sinhala & English Medium',
@@ -218,7 +218,7 @@ const RAW_CONTENT = {
       headlineAccent: 'Formula',
       headlinePost: 'for Success.',
       subheadline:
-        'From "I Can\'t" to "I Understand" — concept-driven Mathematics with Sashika Lakmal Dahanayake.',
+        'From "I Can\'t" to "I Understand" — concept-driven Mathematics with Sashika Dahanayake.',
       primaryCta: 'Login to Student LMS',
       secondaryCta: 'View Class Timetable',
       whatsappCta: 'Ask on WhatsApp',
@@ -404,7 +404,7 @@ const RAW_CONTENT = {
       badge: 'Nextgen Maths වෙත සාදරයෙන් පිළිගනිමු',
       titleEn: 'Choose Your Preferred Language',
       titleSi: 'ඔබ කැමති භාෂාව තෝරන්න',
-      subtitle: '6 – 11 ශ්‍රේණි (අ.පො.ස. සාමාන්‍ය පෙළ) ගණිතය — සශික ලක්මාල් දහනායක',
+      subtitle: '6 – 11 ශ්‍රේණි (අ.පො.ස. සාමාන්‍ය පෙළ) ගණිතය — සශික දහනායක',
       enCardTitle: 'Continue in English',
       enCardSub: 'View classes, philosophy & LMS portal in English',
       siCardTitle: 'සිංහලෙන් පිවිසෙන්න',
@@ -420,10 +420,10 @@ const RAW_CONTENT = {
       submit: 'ඇතුළු වන්න',
       empty: 'පිළිතුර කොටුවේ ලියන්න.',
       wrong: 'නිවැරදි නැත. නැවත උත්සාහ කරන්න.',
-      right: 'නිවැරදියි!',
+      right: 'ඔබ ආලෝකය දැල්වූවා. අපි ගමන අරඹමු.',
       newQuestion: 'වෙනත් ප්‍රශ්නයක්',
       back: 'භාෂාව වෙනස් කරන්න',
-      loading: 'ගණිතයට සම්බන්ධ වෙමින්…',
+      loading: 'මාවත ආලෝකමත් කරමින්…',
     },
     hero: {
       eyebrow: '6 – 11 ශ්‍රේණි (සා/පෙළ) · සිංහල සහ English',

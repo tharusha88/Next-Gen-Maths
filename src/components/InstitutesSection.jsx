@@ -3,8 +3,9 @@ import { MapPin, ExternalLink } from 'lucide-react';
 import { CONTENT, INSTITUTES } from '../data/teacherContent';
 import SectionHeader from './SectionHeader';
 
-export default function InstitutesSection({ lang }) {
-  const t = CONTENT[lang].institutes;
+export default function InstitutesSection({ lang, heading }) {
+  // heading: optional eyebrow / title words from the story page
+  const t = { ...CONTENT[lang].institutes, ...heading };
   const isSi = lang === 'si';
 
   return (

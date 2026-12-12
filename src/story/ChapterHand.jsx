@@ -1,0 +1,79 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
+import { SITE_CONFIG } from '../data/teacherContent';
+import { BigLine, Reveal } from './StoryParts';
+
+/**
+ * Chapter 3, A hand held out (night, first glow). Sir's portrait stays put on
+ * one side while the words move past it; behind, the first stretch of the
+ * path up the mountain lights. Keeps the id "about" the nav links to.
+ */
+export default function ChapterHand({ t, isSi }) {
+  const portrait = SITE_CONFIG.teacherAboutPhoto;
+
+  return (
+    <section
+      id="about"
+      data-chapter="hand"
+      aria-labelledby="hand-title"
+      className="relative z-10 px-6 py-24 sm:px-10 sm:py-32 lg:px-12"
+    >
+      <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28">
+          <Reveal className="relative mx-auto w-full max-w-[15rem] sm:max-w-sm">
+            <span
+              aria-hidden="true"
+              className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,rgba(253,224,71,0.22),transparent_70%)]"
+            />
+            <picture className="relative block overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
+              <source type="image/webp" srcSet={portrait.replace(/\.jpe?g$/i, '.webp')} />
+              <img
+                src={portrait}
+                alt={isSi ? 'සශික දහනායක' : 'An illustration of Sashika Dahanayake teaching maths'}
+                width="682"
+                height="1024"
+                loading="lazy"
+                className="h-auto w-full"
+              />
+            </picture>
+          </Reveal>
+        </div>
+
+        <div className="space-y-10 lg:pt-10">
+          <BigLine id="hand-title" isSi={isSi} className="text-4xl text-white sm:text-5xl lg:text-6xl">
+            {t.bigLine}
+          </BigLine>
+
+          <Reveal as="p" style={{ textWrap: 'pretty' }} className="text-xl leading-body text-slate-100 sm:text-2xl">
+            {t.message}
+          </Reveal>
+
+          <Reveal
+            as="p"
+            style={{ textWrap: 'pretty' }}
+            className="border-l-2 border-amber-300/60 pl-5 text-base leading-body text-slate-300 sm:text-lg"
+          >
+            {t.journey}
+          </Reveal>
+
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {t.facts.map((fact, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ type: 'spring', duration: 0.7, bounce: 0, delay: 0.1 * i }}
+                className="flex items-start gap-3 rounded-2xl glass-surface p-4 text-sm font-semibold leading-body text-slate-100"
+              >
+                <Sparkles aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <span>{fact}</span>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

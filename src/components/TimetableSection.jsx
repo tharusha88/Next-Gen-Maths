@@ -4,8 +4,9 @@ import { Calendar, Clock, MapPin, MessageCircle, ExternalLink } from 'lucide-rea
 import { CONTENT, SITE_CONFIG, TIMETABLE_ITEMS } from '../data/teacherContent';
 import SectionHeader from './SectionHeader';
 
-export default function TimetableSection({ lang }) {
-  const t = CONTENT[lang].timetable;
+export default function TimetableSection({ lang, heading }) {
+  // heading: optional eyebrow / title words from the story page
+  const t = { ...CONTENT[lang].timetable, ...heading };
   const isSi = lang === 'si';
   const [selectedFilter, setSelectedFilter] = useState('all');
 

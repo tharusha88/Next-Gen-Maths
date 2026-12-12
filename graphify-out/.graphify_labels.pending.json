@@ -1,15 +1,15 @@
 {
   "0": "package.json",
-  "1": "App",
-  "2": "astroSinhala.jsx",
-  "3": "P2: Layout, spacing and consistency",
+  "1": "StoryPage.jsx",
+  "2": "SirVideo.jsx",
+  "3": "StorySky.jsx",
   "4": "Nextgen Maths: UI/UX Audit",
   "5": "App.jsx",
-  "6": "MathCheck.jsx",
+  "6": "orbScene.js",
   "7": "Nextgen Maths — H.M. Sashika Lakmal Dahanayake",
   "8": "steps",
-  "9": "deploy.yml",
-  "10": "MathBackdrop.jsx",
-  "11": "dependencies",
-  "13": "MathLoader.jsx"
+  "9": "HeroOrb.jsx",
+  "10": "caption-timer.js",
+  "11": "walkerPath.js",
+  "12": "Captions for Sir's video"
 }

@@ -88,7 +88,8 @@ dialog::backdrop {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Default: crisp Unicode Noto Sans Sinhala everywhere */
+  /* Sinhala text is real Unicode text in Noto Sans Sinhala. Only headings
+     (h1, h2, .astro-display) swap to Astro 11, below. */
   .si-astro {
     display: none;
   }
@@ -98,14 +99,16 @@ dialog::backdrop {
     font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
-  /* Once the legacy fonts load, every Sinhala run shows its converted ASCII
-     twin: Sara Pramesha for text, Astro 11 for display headings. The glyph
-     run is not selectable, so copying text yields the real Unicode from the
-     visually hidden .si-clean twin. */
-  .astro-ready .si-astro {
+  /* Once Astro 11 loads, a heading's Sinhala runs show their converted ASCII
+     twin in it. The glyph run is not selectable, so copying a heading yields
+     the real Unicode from the visually hidden .si-clean twin. */
+  .astro-ready :is(h1, h2, .astro-display) .si-astro {
     display: inline;
-    font-family: 'SaraPramesha', 'Noto Sans Sinhala', sans-serif;
+    font-family: 'Astro11', 'Noto Sans Sinhala', sans-serif;
+    font-weight: 400;
     font-style: normal;
+    font-synthesis: none;
+    font-size: 1.08em;
     /* The ASCII run is glyph codes, not letters: case changes, tracking and
        OpenType features would swap or split the glyphs */
     text-transform: none;
@@ -116,23 +119,7 @@ dialog::backdrop {
     -webkit-user-select: none;
   }
 
-  /* Sara Pramesha draws about 60% as tall as Noto Sans Sinhala at the same
-     size. line-height: 1 keeps the larger run from stretching the lines, and
-     its half-em space is narrowed to a normal word gap. */
-  .astro-ready .si-astro:not(:is(h1, h2, .astro-display) *) {
-    font-size: 1.4em;
-    line-height: 1;
-    word-spacing: -0.2em;
-  }
-
-  .astro-ready :is(h1, h2, .astro-display) .si-astro {
-    font-family: 'Astro11', 'Noto Sans Sinhala', sans-serif;
-    font-weight: 400;
-    font-synthesis: none;
-    font-size: 1.08em;
-  }
-
-  .astro-ready .si-clean {
+  .astro-ready :is(h1, h2, .astro-display) .si-clean {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -231,49 +218,6 @@ dialog::backdrop {
     background-image:
       linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
-  }
-}
-
-/* Opt-in Gentle Floating Animations for Reduced-Motion Compliance */
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(1.5deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .animate-float-slow {
-    animation: floatGentle 5.4s ease-in-out infinite;
-  }
-  .animate-float-delayed {
-    animation: floatGentle 6.2s ease-in-out 1.4s infinite;
-  }
-}
-
-/* Background equations (FloatingEquations.jsx): each drifts by its own
-   --eq-dx/--eq-dy and tilts between two angles. Transform only, so it stays
-   on the compositor. Reduced-motion users get them still, at the first angle. */
-@keyframes equationDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--eq-rot-a, 0deg));
-  }
-  50% {
-    transform: translate3d(var(--eq-dx, 0px), var(--eq-dy, 0px), 0) rotate(var(--eq-rot-b, 0deg));
-  }
-}
-
-.floating-equation {
-  transform: rotate(var(--eq-rot-a, 0deg));
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .floating-equation {
-    animation: equationDrift var(--eq-dur, 26s) ease-in-out var(--eq-delay, 0s) infinite;
-    will-change: transform;
   }
 }
 

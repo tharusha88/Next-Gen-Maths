@@ -1,2 +1,4 @@
 node_modules
 dist
+# Raw client media (large videos and photos); compressed copies go in public/
+source-media

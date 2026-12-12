@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, Youtube, Facebook, MessageCircle, ExternalLink, MapPin } from 'lucide-react';
 import { CONTENT, SITE_CONFIG } from '../data/teacherContent';
+import { STORY } from '../data/storyContent';
 
 // 40 px rows on phones for touch, 32 px from md up to keep the footer compact
 const linkRow = 'inline-flex min-h-10 md:min-h-8 items-center gap-2.5 transition-colors';
@@ -40,7 +41,7 @@ export default function Footer({ lang }) {
               </div>
             </div>
 
-            <p className="text-sm text-slate-400 leading-body max-w-sm">{t.tagline}</p>
+            <p className="text-sm text-slate-400 leading-body max-w-sm">{STORY[lang].footerLine}</p>
 
             <div className="flex items-center gap-2 text-sm text-slate-300">
               <MapPin aria-hidden="true" className="w-4 h-4 text-amber-300 shrink-0" />

@@ -40,11 +40,11 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
   const onSolvedRef = useRef(onSolved);
   onSolvedRef.current = onSolved;
 
-  // A short pause on "Correct!" before entering the site. Keyed on status only
+  // A pause on the correct-answer line (long enough to read) before entering the site. Keyed on status only
   // (callback kept in a ref), so parent re-renders can't restart or repeat it.
   useEffect(() => {
     if (status !== 'right') return undefined;
-    const timer = setTimeout(() => onSolvedRef.current(), reduceMotion ? 150 : 550);
+    const timer = setTimeout(() => onSolvedRef.current(), reduceMotion ? 900 : 1100);
     return () => clearTimeout(timer);
   }, [status, reduceMotion]);
 

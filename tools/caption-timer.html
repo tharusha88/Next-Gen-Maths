@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Caption timer · Sir's video</title>
+    <!-- A development tool only: open it at /tools/caption-timer.html while
+         `npm run dev` is running. It is not part of the built site. -->
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1020;
+        --panel: #131a30;
+        --line: #26304f;
+        --text: #e5e9f5;
+        --muted: #98a2c3;
+        --accent: #67e8f9;
+        --warn: #fbbf24;
+        font-family: 'Noto Sans Sinhala', 'Segoe UI', system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); }
+      main { max-width: 1280px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+      h1 { font-size: 1.4rem; margin: 0; }
+      p, li { color: var(--muted); line-height: 1.6; margin: 0; }
+      ol { margin: 8px 0 0; padding-left: 1.3rem; }
+      kbd {
+        border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px;
+        padding: 0 6px; font-family: inherit; font-size: 0.85em; color: var(--text);
+      }
+      .grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+      @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+      section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; }
+      .player { position: relative; border-radius: 10px; overflow: hidden; background: #000; }
+      video { display: block; width: 100%; }
+      #preview {
+        position: absolute; left: 50%; bottom: 20%; transform: translateX(-50%);
+        max-width: 90%; text-align: center; font-size: 1.15rem; line-height: 1.5;
+        background: rgba(10, 6, 2, 0.78); padding: 2px 10px; border-radius: 4px; white-space: pre-line;
+      }
+      #preview:empty { display: none; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      button, select {
+        font: inherit; color: var(--text); background: #1d2747; border: 1px solid var(--line);
+        border-radius: 8px; padding: 8px 14px; cursor: pointer; min-height: 40px;
+      }
+      button.primary { background: #0e7490; border-color: #22d3ee; }
+      button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
+        outline: 2px solid var(--accent); outline-offset: 2px;
+      }
+      textarea {
+        width: 100%; font: inherit; line-height: 1.6; color: var(--text); background: #0e1428;
+        border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+      }
+      #status { color: var(--accent); font-weight: 600; min-height: 1.6em; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+      td.num { width: 2.2rem; color: var(--muted); text-align: right; }
+      td.time { width: 9.5rem; white-space: nowrap; }
+      td.time input { width: 4.2rem; font: inherit; color: var(--text); background: #0e1428; border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
+      tr.now td { background: rgba(103, 232, 249, 0.12); }
+      tr.next td.text { color: var(--accent); }
+      .warn { color: var(--warn); font-size: 0.85rem; display: block; }
+      .lines { max-height: 460px; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Caption timer for “A message from Sir”</h1>
+        <ol>
+          <li>Type or paste what Sir says, <strong>one caption per line</strong> (a short phrase, up to about 80 characters).</li>
+          <li>Press <strong>Start timing</strong>. While the video plays, press <kbd>Space</kbd> the moment each line starts.
+            Press <kbd>Enter</kbd> when Sir stops talking and there is a pause or music; the line ends there.</li>
+          <li>Made a mistake? <kbd>Backspace</kbd> undoes the last tap and jumps back a few seconds. <kbd>K</kbd> plays or pauses,
+            <kbd>←</kbd> <kbd>→</kbd> skip 3 seconds. You can also fix any time in the list.</li>
+          <li>Watch it through with the preview, then <strong>Download .vtt</strong> and put the file in
+            <code>src/story/captions/</code>. The site picks it up on its own.</li>
+        </ol>
+      </header>
+
+      <div class="grid">
+        <section aria-label="Video">
+          <div class="player">
+            <video id="video" src="/video/sir-message-480p.mp4" controls playsinline preload="auto"></video>
+            <div id="preview" aria-live="off"></div>
+          </div>
+          <div class="row">
+            <button id="start" class="primary" type="button">Start timing</button>
+            <button id="tap" type="button">Line starts now <kbd>Space</kbd></button>
+            <button id="end" type="button">Line ends now <kbd>Enter</kbd></button>
+            <button id="undo" type="button">Undo <kbd>Backspace</kbd></button>
+          </div>
+          <p id="status" role="status"></p>
+        </section>
+
+        <section aria-label="Caption lines">
+          <div class="row">
+            <label for="lang">Language</label>
+            <select id="lang">
+              <option value="si">Sinhala (සිංහල)</option>
+              <option value="en">English</option>
+            </select>
+            <button id="copy-times" type="button" hidden>Use the Sinhala timings</button>
+          </div>
+          <label for="text">What Sir says, one caption per line</label>
+          <textarea id="text" rows="8" spellcheck="false"></textarea>
+          <div class="lines">
+            <table>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section aria-label="Captions file">
+        <div class="row">
+          <button id="download" class="primary" type="button">Download .vtt</button>
+          <button id="copy" type="button">Copy text</button>
+          <p id="file-note"></p>
+        </div>
+        <textarea id="vtt" rows="8" readonly aria-label="The captions file"></textarea>
+      </section>
+    </main>
+    <script type="module" src="./caption-timer.js"></script>
+  </body>
+</html>

@@ -28,5 +28,8 @@ export default defineConfig({
     // Minify CSS with Lightning CSS for the same browsers the JS supports
     // (Chrome 87, Safari 14...): adds plain RGB fallbacks for oklch colours
     cssMinify: 'lightningcss',
+    // three.js (the hero's 3D orb, about 530 KB, 133 KB gzipped) is its own
+    // chunk, loaded only on devices that can run it, after the page is up
+    chunkSizeWarningLimit: 600,
   },
 });

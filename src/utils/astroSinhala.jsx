@@ -1,13 +1,14 @@
 import React, { useSyncExternalStore } from 'react';
 
 /**
- * Astro 11 (headings) and Sara Pramesha (all other text) are legacy FM /
- * Wijesekara fonts: their glyphs sit on ASCII code points and both use the same
- * key layout, so one converted ASCII run serves either font. The real Unicode
- * text is kept beside it (visually hidden) for screen readers, copy-paste and
- * search. Until the fonts load, Unicode Noto Sans Sinhala is shown instead.
+ * Sinhala text is Unicode Noto Sans Sinhala. Headings (h1, h2, .astro-display)
+ * use Astro 11, a legacy FM / Wijesekara font whose glyphs sit on ASCII code
+ * points, so each Sinhala run also gets a converted ASCII twin that CSS shows
+ * only inside headings. The real Unicode text stays beside it (visually
+ * hidden there) for screen readers, copy-paste and search. Until the font
+ * loads, headings show Noto Sans Sinhala too.
  *
- * Both fonts and the 35 KB glyph map load only when Sinhala is shown.
+ * The font and the 35 KB glyph map load only when Sinhala is shown.
  */
 
 // A run is a Sinhala word plus any Sinhala words that follow it after spaces,
@@ -33,7 +34,7 @@ export function convertSinhalaRunToAstro(run) {
     .replace(/\u200D/g, '');
 }
 
-/** Loads Astro 11, Sara Pramesha and the glyph map once. Safe to call repeatedly. */
+/** Loads Astro 11 and the glyph map once. Safe to call repeatedly. */
 export function ensureAstroFont() {
   if (loadPromise) return loadPromise;
   if (typeof window === 'undefined' || typeof FontFace === 'undefined') return null;
@@ -42,12 +43,10 @@ export function ensureAstroFont() {
   const fontDir = `${import.meta.env.BASE_URL}fonts/`;
   const faceOptions = { weight: '400', style: 'normal', display: 'block' };
   const headingFace = new FontFace('Astro11', `url(${fontDir}Astro11.ttf)`, faceOptions);
-  const bodyFace = new FontFace('SaraPramesha', `url(${fontDir}sara-pramesha.woff)`, faceOptions);
 
-  loadPromise = Promise.all([headingFace.load(), bodyFace.load(), import('./astroMap.js')])
-    .then(([loadedHeading, loadedBody, mod]) => {
+  loadPromise = Promise.all([headingFace.load(), import('./astroMap.js')])
+    .then(([loadedHeading, mod]) => {
       document.fonts.add(loadedHeading);
-      document.fonts.add(loadedBody);
       astroMap = Object.fromEntries(mod.ASTRO_PAIRS);
       astroPattern = new RegExp(mod.ASTRO_PAIRS.map(([k]) => escapeRegex(k)).join('|'), 'g');
       isAstroFontLoaded = true;
@@ -55,7 +54,7 @@ export function ensureAstroFont() {
       listeners.forEach((fn) => fn());
     })
     .catch((err) => {
-      console.error('Failed to load the Sinhala fonts:', err);
+      console.error('Failed to load the Astro 11 heading font:', err);
     });
 
   return loadPromise;
@@ -88,7 +87,11 @@ export function AstroText({ text }) {
           return (
             <React.Fragment key={idx}>
               <span className="si-astro" aria-hidden="true">
-                {convertSinhalaRunToAstro(part)}
+                {/* Astro 11's codes include punctuation, where a line could
+                    break inside a word: keep each word whole */}
+                {convertSinhalaRunToAstro(part)
+                  .split(/(\s+)/)
+                  .map((word, i) => (/\S/.test(word) ? <span key={i} className="whitespace-nowrap">{word}</span> : word))}
               </span>
               <span className="si-clean">{part}</span>
             </React.Fragment>

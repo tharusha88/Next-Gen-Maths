@@ -1,4 +1,4 @@
-# Nextgen Maths — H.M. Sashika Lakmal Dahanayake
+# Nextgen Maths — Sashika Dahanayake
 
 Official bilingual (**Sinhala & English**) landing page for **Nextgen Maths** (Grade 6–11 G.C.E. O/L Mathematics), powered by **clazz.lk Hybrid LMS**.
 

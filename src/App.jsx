@@ -1,16 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { startTransition, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
-import MathBackdrop from './components/MathBackdrop';
 import LanguageGate from './components/LanguageGate';
 import MathLoader from './components/MathLoader';
 import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import PhilosophySection from './components/PhilosophySection';
-import OfferingsSection from './components/OfferingsSection';
-import TimetableSection from './components/TimetableSection';
-import InstitutesSection from './components/InstitutesSection';
+import StoryPage from './story/StoryPage';
 import Footer from './components/Footer';
 import { CONTENT, SITE_CONFIG } from './data/teacherContent';
 import { si, ensureAstroFont } from './utils/astroSinhala';
@@ -42,6 +36,26 @@ export default function App() {
   const [pastHero, setPastHero] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
 
+  // The story is built once the language page has painted and the browser is
+  // idle, not before: on a slow phone, laying out every chapter first held
+  // the language page back by about a second. If the visitor is through the
+  // language page sooner, it is built straight away.
+  const [storyMounted, setStoryMounted] = useState(false);
+  useEffect(() => {
+    if (storyMounted) return undefined;
+    const mount = () => startTransition(() => setStoryMounted(true));
+    if (gate === null) {
+      mount();
+      return undefined;
+    }
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(mount, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(mount, 400);
+    return () => window.clearTimeout(timer);
+  }, [gate, storyMounted]);
+
   useEffect(() => {
     document.documentElement.lang = lang === 'si' ? 'si' : 'en';
   }, [lang]);
@@ -65,7 +79,7 @@ export default function App() {
     const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
     observer.observe(footer);
     return () => observer.disconnect();
-  }, []);
+  }, [storyMounted]);
 
   const handleSelectLanguage = (chosen) => {
     const valid = chosen === 'si' ? 'si' : 'en';
@@ -90,9 +104,6 @@ export default function App() {
       transition={{ type: 'spring', duration: 0.35, bounce: 0 }}
     >
       <div className="relative min-h-screen overflow-x-clip">
-        {/* Interactive Mathematical Coordinate Blueprint & Spotlight */}
-        <MathBackdrop />
-
         {/* First-visit Bilingual Welcome (<dialog> Top-Layer Modal) */}
         <LanguageGate
           isOpen={gate !== null}
@@ -114,16 +125,13 @@ export default function App() {
           onReopenGate={() => setGate('switch')}
         />
 
-        <main>
-          <HeroSection lang={lang} />
-          <AboutSection lang={lang} />
-          <PhilosophySection lang={lang} />
-          <OfferingsSection lang={lang} />
-          <TimetableSection lang={lang} />
-          <InstitutesSection lang={lang} />
-        </main>
-
-        <Footer lang={lang} />
+        {/* The story: night sky behind, chapters 1–6 in <main> */}
+        {storyMounted && (
+          <>
+            <StoryPage lang={lang} ready={gate === null && !loading} />
+            <Footer lang={lang} />
+          </>
+        )}
 
         {/* Floating WhatsApp button: after the hero, hidden over the footer */}
         {pastHero && !footerVisible && (

@@ -57,7 +57,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
     <header ref={headerRef} className="sticky top-0 z-40 px-3 pt-3 sm:px-8 sm:pt-4 pointer-events-none">
       {/* Same padding in both states so the sticky bar never changes height on scroll */}
       <div
-        className={`pointer-events-auto mx-auto max-w-6xl rounded-2xl px-4 py-3 sm:px-6 transition-colors duration-200 ${
+        className={`pointer-events-auto mx-auto max-w-[90rem]rounded-2xl px-4 py-3 sm:px-6 transition-colors duration-200 ${
           scrolled
             ? 'glass-surface border-cyan-400/20'
             : 'border border-white/10 bg-slate-950/55 backdrop-blur-md'
