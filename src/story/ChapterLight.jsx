@@ -64,8 +64,7 @@ export default function ChapterLight({ t, isSi, ready }) {
             {t.brand}
           </motion.p>
 
-          {/* The headline sits on the left, only as wide as its longer line;
-              the shorter line is centred under it. */}
+          {/* The headline sits on the left, one line per entry in t.tagline */}
           <motion.h1
             id="light-title"
             custom={2}
@@ -74,7 +73,7 @@ export default function ChapterLight({ t, isSi, ready }) {
             animate={state}
             className={`astro-display ${
               isSi ? 'font-display-si' : 'font-display-en'
-            } w-fit text-center text-4xl font-extrabold leading-heading text-white sm:text-5xl lg:text-[length:min(5.5rem,5.6vw,12vh)]`}
+            } text-4xl font-extrabold leading-heading text-white sm:text-5xl lg:text-[length:min(5.5rem,5.6vw,12vh)]`}
           >
             {t.tagline.map((line, i) => (
               <span key={i} className="block">
