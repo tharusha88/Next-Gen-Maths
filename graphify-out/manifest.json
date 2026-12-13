@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "src/components/Footer.jsx": {
-    "mtime": 1797162970.993685,
-    "seen": 1797163171.8342896,
-    "ast_hash": "542ee7d0fdde398ef0e66647fd337466",
+    "mtime": 1797167483.46496,
+    "seen": 1797167843.716815,
+    "ast_hash": "690ed7bbd97f6819a6917353ae83cf7c",
     "semantic_hash": ""
   },
   "src/components/InstitutesSection.jsx": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/data/teacherContent.js": {
-    "mtime": 1797162970.9925241,
-    "seen": 1797163171.8343546,
-    "ast_hash": "a88bdfd791d3f381eb1733656986b6d4",
+    "mtime": 1797167518.3701842,
+    "seen": 1797167843.7168343,
+    "ast_hash": "93e1492fc2cf4731f9af5a0571efac89",
     "semantic_hash": ""
   },
   "src/main.jsx": {

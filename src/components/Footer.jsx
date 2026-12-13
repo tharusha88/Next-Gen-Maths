@@ -138,7 +138,7 @@ export default function Footer({ lang }) {
               rel="noopener noreferrer"
               className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 text-sm font-semibold text-cyan-300 hover:bg-cyan-400/20 transition-colors"
             >
-              <span>clazz.lk</span>
+              <span>onelms</span>
               <ExternalLink aria-hidden="true" className="w-3 h-3" />
             </a>
           </div>

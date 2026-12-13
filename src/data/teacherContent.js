@@ -32,7 +32,7 @@ const RAW_SITE_CONFIG = {
   // clazz.lk Hybrid LMS Links — update to Sir's dedicated LMS URL when live (e.g. 'https://lms.nextgenmaths.lk' or '/lms')
   lmsLoginUrl: 'https://clazz.lk',
   lmsRegisterUrl: 'https://clazz.lk',
-  poweredByUrl: 'https://clazz.lk',
+  poweredByUrl: 'https://onelms.lk',
 
   contacts: {
     primaryDisplay: '070 393 1801',
