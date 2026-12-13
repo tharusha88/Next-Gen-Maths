@@ -38,6 +38,7 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
   const [pendingLang, setPendingLang] = useState('en');
   const [picked, setPicked] = useState(null); // card just tapped, before the question opens
   const pickTimer = useRef(null);
+  const [keyboardUsed, setKeyboardUsed] = useState(false); // stops the looping cues
   const reduceMotion = useReducedMotion();
 
   useEffect(() => () => clearTimeout(pickTimer.current), []);
@@ -57,6 +58,7 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
       clearTimeout(pickTimer.current);
       setPicked(null);
       setStep('lang');
+      setKeyboardUsed(false);
     }
   }, [isOpen]);
 
@@ -110,9 +112,10 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
       aria-labelledby="lang-gate-heading"
       onCancel={handleCancel}
       onClose={handleClose}
-      className="m-auto w-[min(92vw,42rem)] rounded-3xl bg-transparent p-0 text-slate-50 outline-none"
+      onKeyDown={() => setKeyboardUsed(true)}
+      className="m-auto max-h-[90vh] max-h-[90dvh] w-[min(92vw,42rem)] rounded-3xl bg-transparent p-0 text-slate-50 outline-none"
     >
-      <div className="relative overflow-hidden rounded-3xl p-5 sm:p-8 glass-surface border-cyan-400/25">
+      <div className="relative flex max-h-[90vh] max-h-[90dvh] flex-col overflow-hidden rounded-3xl glass-surface border-cyan-400/25">
         {/* Decorative Ambient Glow & Watermark */}
         <div
           aria-hidden="true"
@@ -126,6 +129,11 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
           ∑
         </span>
 
+        {/* Scrolls when the screen is short or zoomed; keyed so each step starts at the top */}
+        <div
+          key={step}
+          className={`relative z-10 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-8 ${keyboardUsed ? 'is-keyboard' : ''}`}
+        >
         {step === 'check' ? (
           <MathCheck
             copy={CONTENT[pendingLang].mathCheck}
@@ -237,6 +245,7 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
         </p>
         </>
         )}
+        </div>
       </div>
     </dialog>
   );

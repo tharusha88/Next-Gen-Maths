@@ -102,14 +102,14 @@ export default function ChapterLight({ t, isSi, ready }) {
             variants={rise}
             initial="hidden"
             animate={state}
-            className="mt-8 grid grid-cols-3 gap-3 sm:mt-10 sm:gap-4"
+            className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-3 sm:mt-10 sm:gap-4"
           >
             {t.stats.map((stat) => (
-              <li key={stat.value} className="rounded-2xl glass-surface p-3 sm:p-5">
+              <li key={stat.value} className="flex items-baseline gap-3 rounded-2xl glass-surface p-3 min-[420px]:block sm:p-5">
                 <span className="block font-display-en text-2xl font-extrabold leading-none text-gradient-quantum sm:text-3xl">
                   {stat.value}
                 </span>
-                <span className="mt-2.5 block text-xs leading-body text-slate-300 sm:text-sm">{stat.label}</span>
+                <span className="block text-xs min-[420px]:mt-2.5 leading-body text-slate-300 sm:text-sm">{stat.label}</span>
               </li>
             ))}
           </motion.ul>

@@ -71,7 +71,7 @@ export default function Footer({ lang }) {
                 <li>
                   <a href={`tel:${SITE_CONFIG.contacts.primaryTel}`} className={`${linkRow} font-tabular hover:text-cyan-300`}>
                     <Phone aria-hidden="true" className="w-4 h-4 text-cyan-300 shrink-0" />
-                    <span>{SITE_CONFIG.contacts.primaryDisplay} (Sir)</span>
+                    <span>{SITE_CONFIG.contacts.primaryDisplay} {lang === 'si' ? '(සර්)' : '(Sir)'}</span>
                   </a>
                 </li>
                 <li>
@@ -127,7 +127,7 @@ export default function Footer({ lang }) {
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-slate-400">
           <p className="leading-body">
             © {year} <span className="text-slate-200 font-medium">{SITE_CONFIG.brandName}</span> —{' '}
-            {SITE_CONFIG.teacherFullName.en}. {t.rights}
+            {SITE_CONFIG.teacherFullName[lang]}. {t.rights}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2">

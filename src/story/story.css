@@ -163,3 +163,52 @@
   color: #ffffff;
   background-color: rgba(10, 6, 2, 0.78);
 }
+
+/* Native <details> disclosures for program offerings & WhatsApp support:
+   hides default browser triangle and animates height where supported while
+   keeping closed copy searchable via Find-in-Page. */
+.story-disclosure > summary {
+  list-style: none;
+}
+
+.story-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.story-disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.story-disclosure:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-disclosure::details-content {
+    transition-property: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Base camp's heading backing: the chapter's own blue, faded at both edges, so
+   its white text never sits on the gold sunrise sky */
+.story-camp-head {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 47, 102, 0) 0,
+    rgba(10, 47, 102, 0.45) 3rem,
+    rgba(10, 47, 102, 0.93) var(--camp-fade, 6rem),
+    rgba(10, 47, 102, 0.93) calc(100% - 4rem),
+    rgba(10, 47, 102, 0) 100%
+  );
+}
+
+@media (min-width: 640px) {
+  .story-camp-head {
+    --camp-fade: 8rem;
+  }
+}

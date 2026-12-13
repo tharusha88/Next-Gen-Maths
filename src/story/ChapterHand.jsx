@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Sparkles } from 'lucide-react';
 import { SITE_CONFIG } from '../data/teacherContent';
+import AboutBioModal from './AboutBioModal';
 import { BigLine, Reveal } from './StoryParts';
 
 /**
@@ -11,6 +12,7 @@ import { BigLine, Reveal } from './StoryParts';
  */
 export default function ChapterHand({ t, isSi }) {
   const portrait = SITE_CONFIG.teacherAboutPhoto;
+  const bioModalRef = useRef(null);
 
   return (
     <section
@@ -72,8 +74,26 @@ export default function ChapterHand({ t, isSi }) {
               </motion.li>
             ))}
           </ul>
+
+          <Reveal className="pt-1">
+            <button
+              type="button"
+              onClick={() => bioModalRef.current?.open()}
+              className="group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-2xl border border-cyan-400/30 bg-slate-900/70 px-5 py-3 text-sm font-semibold text-cyan-200 shadow-lg backdrop-blur-md outline-none transition-colors hover:border-cyan-300/60 hover:bg-slate-900/95 hover:text-white focus-visible:ring-2 focus-visible:ring-cyan-400 sm:text-base"
+              style={{ boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)' }}
+            >
+              <BookOpen aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />
+              <span>{t.readMoreBtn}</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 text-amber-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </button>
+          </Reveal>
         </div>
       </div>
+
+      <AboutBioModal ref={bioModalRef} bio={t.bioModal} isSi={isSi} />
     </section>
   );
 }

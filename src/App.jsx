@@ -11,36 +11,37 @@ import { si, ensureAstroFont } from './utils/astroSinhala';
 
 const STORAGE_KEY = 'nextgen_maths_lang';
 
-/**
- * The page behind the language dialog starts in the last language chosen,
- * else the browser's language. The dialog itself opens on every page load.
- */
-function getInitialLanguage() {
+/** The language chosen on an earlier visit; null on a first visit or without storage. */
+function getSavedLanguage() {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'si' || saved === 'en') return saved;
+    return saved === 'si' || saved === 'en' ? saved : null;
   } catch {
-    // Storage unavailable (private browsing): fall back to the browser language
+    return null; // Storage unavailable (private browsing)
   }
+}
+
+/** What a first visit starts in, behind the language dialog. */
+function getBrowserLanguage() {
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
   return languages.some((l) => /^si\b/i.test(l || '')) ? 'si' : 'en';
 }
 
 export default function App() {
-  const [lang, setLang] = useState(getInitialLanguage);
-  // Every page load (opening the link, a new tab, a refresh) starts at the
-  // language dialog. 'welcome': opened on load; 'switch': reopened from the
-  // nav. Both ask the maths question.
-  const [gate, setGate] = useState('welcome');
+  const [savedLang] = useState(getSavedLanguage);
+  const [lang, setLang] = useState(() => savedLang ?? getBrowserLanguage());
+  // 'welcome': the language dialog on a first visit; 'switch': reopened from
+  // the nav; null: closed, as it is from the start for a returning visitor.
+  const [gate, setGate] = useState(savedLang ? null : 'welcome');
   const [loading, setLoading] = useState(false);
   const [pastHero, setPastHero] = useState(false);
-  const [footerVisible, setFooterVisible] = useState(false);
+  const [ctaInView, setCtaInView] = useState(false);
 
-  // The story is built once the language page has painted and the browser is
-  // idle, not before: on a slow phone, laying out every chapter first held
-  // the language page back by about a second. If the visitor is through the
-  // language page sooner, it is built straight away.
-  const [storyMounted, setStoryMounted] = useState(false);
+  // A returning visitor gets the story on the first render, so a refresh or a
+  // link like /#timetable finds its place. On a first visit it is built once
+  // the language page has painted and the browser is idle: on a slow phone,
+  // laying out every chapter first held that page back by about a second.
+  const [storyMounted, setStoryMounted] = useState(savedLang !== null);
   useEffect(() => {
     if (storyMounted) return undefined;
     const mount = () => startTransition(() => setStoryMounted(true));
@@ -72,12 +73,19 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Hide the floating button over the footer, which has its own WhatsApp link
+  // Hide the floating button over base camp and the footer, which have their own WhatsApp links
   useEffect(() => {
-    const footer = document.querySelector('footer');
-    if (!footer || typeof IntersectionObserver === 'undefined') return undefined;
-    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
-    observer.observe(footer);
+    const targets = document.querySelectorAll('[data-chapter="base-camp"], footer');
+    if (!targets.length || typeof IntersectionObserver === 'undefined') return undefined;
+    const inView = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      });
+      setCtaInView(inView.size > 0);
+    });
+    targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, [storyMounted]);
 
@@ -133,8 +141,8 @@ export default function App() {
           </>
         )}
 
-        {/* Floating WhatsApp button: after the hero, hidden over the footer */}
-        {pastHero && !footerVisible && (
+        {/* Floating WhatsApp button: after the hero, hidden over base camp and the footer */}
+        {pastHero && !ctaInView && (
           <a
             href={SITE_CONFIG.contacts.whatsappUrl}
             target="_blank"

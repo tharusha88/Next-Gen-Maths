@@ -70,7 +70,7 @@ export default function SirVideo({ title, button, captionsNote, isSi }) {
             type="button"
             onClick={() => setSource(pickSource())}
             aria-describedby="sir-video-title"
-            className="group absolute inset-0 h-full w-full cursor-pointer"
+            className="group absolute inset-0 h-full w-full cursor-pointer rounded-2xl outline-none"
           >
             <picture>
               <source type="image/webp" srcSet={POSTER_WEBP} />
@@ -85,11 +85,13 @@ export default function SirVideo({ title, button, captionsNote, isSi }) {
             </picture>
             <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-4 text-left sm:p-6">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-300 text-[#2a1606] shadow-[0_0_0_6px_rgba(253,224,71,0.3)] transition-transform group-hover:scale-105 sm:h-16 sm:w-16">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-300 text-[#2a1606] shadow-[0_0_0_6px_rgba(253,224,71,0.3)] transition-transform group-hover:scale-105 group-focus-visible:scale-105 sm:h-16 sm:w-16">
                 <Play aria-hidden="true" className="ml-1 h-6 w-6 fill-current" />
               </span>
               <span className="text-base font-semibold text-white sm:text-lg">{button}</span>
             </span>
+            {/* Drawn inside, above the poster: the frame's overflow clips an outer outline */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl ring-inset ring-amber-300 group-focus-visible:ring-4" />
             {CAPTIONS.length > 0 && (
               <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white sm:right-4 sm:top-4">
                 <Captions aria-hidden="true" className="h-4 w-4" />

@@ -13,6 +13,8 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
   const toggleRef = useRef(null);
   const t = CONTENT[lang].nav;
   const otherLang = lang === 'si' ? 'en' : 'si';
+  // Plain strings: CONTENT's Sinhala values are elements and can't go in attributes
+  const isSi = lang === 'si';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -57,7 +59,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
     <header ref={headerRef} className="sticky top-0 z-40 px-3 pt-3 sm:px-8 sm:pt-4 pointer-events-none">
       {/* Same padding in both states so the sticky bar never changes height on scroll */}
       <div
-        className={`pointer-events-auto mx-auto max-w-[90rem]rounded-2xl px-4 py-3 sm:px-6 transition-colors duration-200 ${
+        className={`pointer-events-auto mx-auto max-w-[90rem] rounded-2xl px-4 py-3 sm:px-6 transition-colors duration-200 ${
           scrolled
             ? 'glass-surface border-cyan-400/20'
             : 'border border-white/10 bg-slate-950/55 backdrop-blur-md'
@@ -87,7 +89,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
           </a>
 
           {/* Desktop Navigation (from 1280px so long Sinhala labels never wrap) */}
-          <nav aria-label="Primary" className="hidden xl:flex items-center gap-1">
+          <nav aria-label={isSi ? 'ප්‍රධාන මෙනුව' : 'Primary'} className="hidden xl:flex items-center gap-1">
             {navLinks.map((item) => (
               <a
                 key={item.href}
@@ -114,7 +116,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
             {/* Tablet & Desktop: segmented language toggle */}
             <div
               role="group"
-              aria-label="Select website language"
+              aria-label={isSi ? 'වෙබ් අඩවියේ භාෂාව තෝරන්න' : 'Select website language'}
               className="hidden sm:flex items-center rounded-xl border border-white/12 bg-slate-900/85 p-0.5 text-xs"
             >
               {['si', 'en'].map((code) => {
@@ -144,11 +146,11 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
               <button
                 type="button"
                 onClick={onReopenGate}
-                title="Open Language Selector"
-                aria-label="Open language selection dialog"
+                title={isSi ? 'භාෂා තේරීම විවෘත කරන්න' : 'Open language selector'}
+                aria-label={isSi ? 'භාෂා තේරීම් කවුළුව විවෘත කරන්න' : 'Open language selection dialog'}
                 className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-slate-400 transition-colors hover:text-cyan-300 cursor-pointer"
               >
-                <Languages className="h-4 w-4" />
+                <Languages aria-hidden="true" className="h-4 w-4" />
               </button>
             </div>
 
@@ -170,25 +172,31 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={
+                mobileOpen
+                  ? isSi ? 'මෙනුව වසන්න' : 'Close navigation menu'
+                  : isSi ? 'මෙනුව විවෘත කරන්න' : 'Open navigation menu'
+              }
               className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/12 bg-slate-900/80 text-slate-200 transition-colors hover:bg-white/10 cursor-pointer"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
             </button>
           </div>
         </div>
+      </div>
 
-        {/* Expandable Drawer (phones, tablets & small laptops) */}
+        {/* Expandable Drawer (phones, tablets & small laptops). It floats below
+            the bar, so closing it never shifts the section just jumped to. */}
         <AnimatePresence initial={false}>
           {mobileOpen && (
             <motion.nav
               id="mobile-nav"
-              aria-label="Mobile navigation"
+              aria-label={isSi ? 'ජංගම මෙනුව' : 'Mobile navigation'}
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="xl:hidden mt-3 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-3"
+              className="pointer-events-auto absolute inset-x-3 top-full mt-2 grid max-h-[calc(100vh-7rem)] max-h-[calc(100dvh-7rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-2xl border border-cyan-400/20 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-md sm:inset-x-8 xl:hidden"
             >
               {navLinks.map((item) => (
                 <a
@@ -212,7 +220,6 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
             </motion.nav>
           )}
         </AnimatePresence>
-      </div>
     </header>
   );
 }

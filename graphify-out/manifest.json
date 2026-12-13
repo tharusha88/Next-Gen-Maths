@@ -6,15 +6,15 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1797098398.250911,
-    "seen": 1797098607.8166382,
-    "ast_hash": "308888faa56b29309198db3f286ee1b9",
+    "mtime": 1797162970.9946866,
+    "seen": 1797163171.8342805,
+    "ast_hash": "410ebdd8b74a9beec84a36cb999ef8f3",
     "semantic_hash": ""
   },
   "src/components/Footer.jsx": {
-    "mtime": 1797080668.5832493,
-    "seen": 1797080980.5538542,
-    "ast_hash": "72779c2ced57b43b0c8212d7c56aada4",
+    "mtime": 1797162970.993685,
+    "seen": 1797163171.8342896,
+    "ast_hash": "542ee7d0fdde398ef0e66647fd337466",
     "semantic_hash": ""
   },
   "src/components/InstitutesSection.jsx": {
@@ -24,27 +24,27 @@
     "semantic_hash": ""
   },
   "src/components/LanguageGate.jsx": {
-    "mtime": 1796967309.209012,
-    "seen": 1797080980.55386,
-    "ast_hash": "e5d61e79564ccc94d6b72dc9c3d829b5",
+    "mtime": 1797162970.9459255,
+    "seen": 1797163171.834304,
+    "ast_hash": "dd3f98d2c3f0f0f63a1b42c262ef2d6a",
     "semantic_hash": ""
   },
   "src/components/Navbar.jsx": {
-    "mtime": 1797103542.8078995,
-    "seen": 1797103667.6389308,
-    "ast_hash": "4eec08b9f9fb5528abfe07cfb5d40e8f",
+    "mtime": 1797162970.9509306,
+    "seen": 1797163171.8343234,
+    "ast_hash": "a77ce0d45a854e526ff8b08971067e10",
     "semantic_hash": ""
   },
   "src/components/TimetableSection.jsx": {
-    "mtime": 1797080650.770653,
-    "seen": 1797080980.553873,
-    "ast_hash": "cc53683c649438a2c70aa367696c4049",
+    "mtime": 1797162970.9519265,
+    "seen": 1797163171.834337,
+    "ast_hash": "d55e6c40c52c64eeee968a7353f4e596",
     "semantic_hash": ""
   },
   "src/data/teacherContent.js": {
-    "mtime": 1797080430.1576064,
-    "seen": 1797080980.553878,
-    "ast_hash": "627657cb817db3086a26ad2a9748279e",
+    "mtime": 1797162970.9925241,
+    "seen": 1797163171.8343546,
+    "ast_hash": "a88bdfd791d3f381eb1733656986b6d4",
     "semantic_hash": ""
   },
   "src/main.jsx": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797098193.8476532,
-    "seen": 1797098607.8167381,
-    "ast_hash": "69f0a74f24ed2c160850345bf12163b5",
+    "mtime": 1797162970.9539258,
+    "seen": 1797163171.834559,
+    "ast_hash": "304cfed1ab231a3721f5d815ad2dc15e",
     "semantic_hash": ""
   },
   "public/images/teacher-about.jpg": {
@@ -138,9 +138,9 @@
     "semantic_hash": ""
   },
   "src/data/storyContent.js": {
-    "mtime": 1797111733.0537555,
-    "seen": 1797111792.2695184,
-    "ast_hash": "deb3445ae81d09a96f995a8dd58dff45",
+    "mtime": 1797162970.9913063,
+    "seen": 1797163171.8343427,
+    "ast_hash": "b052d3cfbe620b48cfc22a226be01524",
     "semantic_hash": ""
   },
   "src/data/storyReviews.js": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "src/story/ChapterBaseCamp.jsx": {
-    "mtime": 1797085850.714024,
-    "seen": 1797086068.4048052,
-    "ast_hash": "14aca7a9103bb54d495a6614b4edd4a7",
+    "mtime": 1797162970.948929,
+    "seen": 1797163171.8343742,
+    "ast_hash": "0440940500807545e96ed769dd536969",
     "semantic_hash": ""
   },
   "src/story/ChapterCant.jsx": {
@@ -162,21 +162,21 @@
     "semantic_hash": ""
   },
   "src/story/ChapterClimb.jsx": {
-    "mtime": 1797085850.714024,
-    "seen": 1797086068.4048138,
-    "ast_hash": "dcba0090bd4fd2f0fdca60fc04de5a77",
+    "mtime": 1797162970.948929,
+    "seen": 1797163171.8343866,
+    "ast_hash": "7297790cab3db782182ccd9fdce3b0ba",
     "semantic_hash": ""
   },
   "src/story/ChapterHand.jsx": {
-    "mtime": 1797085850.715026,
-    "seen": 1797086068.4048176,
-    "ast_hash": "df03470a2e8a2edc3e09b3e61552f58f",
+    "mtime": 1797162970.9957902,
+    "seen": 1797163171.8343923,
+    "ast_hash": "956fcb46aa50693c48086282988e8028",
     "semantic_hash": ""
   },
   "src/story/ChapterLight.jsx": {
-    "mtime": 1797112988.667203,
-    "seen": 1797113077.7390532,
-    "ast_hash": "c33893bacc38014cc54ad3b42d21e66a",
+    "mtime": 1797162970.9529247,
+    "seen": 1797163171.8343978,
+    "ast_hash": "876afbd5d0917cdbbd68c02345f314f4",
     "semantic_hash": ""
   },
   "src/story/ChapterSunrise.jsx": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "src/story/MathMountain.jsx": {
-    "mtime": 1797103447.9375408,
-    "seen": 1797103667.6390154,
-    "ast_hash": "46fca65da0c2a191446c078cfdc60da5",
+    "mtime": 1797162970.955432,
+    "seen": 1797163171.834411,
+    "ast_hash": "506c96da226f1d133f5f5b95e8f5226e",
     "semantic_hash": ""
   },
   "src/story/ReviewWall.jsx": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/story/SirVideo.jsx": {
-    "mtime": 1797097307.347633,
-    "seen": 1797097481.15102,
-    "ast_hash": "926d82cf461ad7853f1b9654bc0d6da4",
+    "mtime": 1797162970.9469252,
+    "seen": 1797163171.8344328,
+    "ast_hash": "5c6ea8b00010621ee4250c1ba2c76679",
     "semantic_hash": ""
   },
   "src/story/StoryPage.jsx": {
@@ -327,6 +327,18 @@
     "mtime": 1797097921.2964897,
     "seen": 1797098607.8167458,
     "ast_hash": "84e8852771e86917c614059193747e5c",
+    "semantic_hash": ""
+  },
+  "src/story/AboutBioModal.jsx": {
+    "mtime": 1797162970.9419253,
+    "seen": 1797163171.8343678,
+    "ast_hash": "be3b0f80ffbb9fe0fca619541b54ccc6",
+    "semantic_hash": ""
+  },
+  "src/story/SirLetterDialog.jsx": {
+    "mtime": 1797162970.943928,
+    "seen": 1797163171.8344243,
+    "ast_hash": "a7ecd22c464da5808963ecdb893b2b2d",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -150,6 +150,8 @@ export default function MathMountain() {
   // The rise and base camp follow the story position; the sink before sunrise
   // follows the scroll, so it is stretched over a whole screen
   const sinkPosition = useTransform([position, sinking], ([story, sunk]) => {
+    // Reduced motion: no drifting with the scroll, only one step to each rest
+    if (reduceMotion) return story >= 4.5 ? 5 : story >= 3.5 ? 4 : 1;
     if (story >= 4) return story;
     return sunk > 0 ? 3.2 + (SUMMIT_REACHED - 0.05 - 3.2) * sunk : Math.min(story, 3.2);
   });
@@ -157,7 +159,7 @@ export default function MathMountain() {
   const opacity = useTransform(position, [0, 0.6, 4.4, 5], [0, 1, 1, 0.55]);
   // A zero-length line with round ends still draws a dot: hide it until it grows
   const climbShown = useTransform(climb, [0, 0.01], [0, 1]);
-  const sunY = useTransform(position, ...SUN_STEPS);
+  const sunY = useTransform(position, SUN_STEPS[0], reduceMotion ? [-20, -20] : SUN_STEPS[1]);
   const sunOpacity = useTransform(position, [3, 3.5, 4.5, 5], [0, 1, 1, 0]);
 
   // The light from Sir's hands falls to the foot of the path after "I can't",
@@ -171,7 +173,7 @@ export default function MathMountain() {
       walker: walkerRef.current,
       trail: trailRef.current,
       climbed,
-      sunY: sunYAt(value),
+      sunY: reduceMotion ? -20 : sunYAt(value),
       summitX: SUMMIT_X,
     });
     placeStudent(value, { path, student: studentRef.current, climbed });

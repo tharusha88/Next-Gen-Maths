@@ -123,7 +123,7 @@ export default function TimetableSection({ lang, heading }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-describedby={`${cls.id}-grade ${cls.id}-day`}
-                    className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 px-3.5 text-sm font-semibold text-slate-100 transition-colors motion-safe:active:scale-[0.96]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl py-2 text-left leading-snug bg-white/8 hover:bg-white/15 border border-white/12 px-3.5 text-sm font-semibold text-slate-100 transition-colors motion-safe:active:scale-[0.96]"
                   >
                     <MessageCircle aria-hidden="true" className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>{t.enrollBtn}</span>

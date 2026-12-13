@@ -9,19 +9,7 @@
 :root {
   /* Semantic Color System — Celestial Cobalt, Quantum Cyan & Prestige Gold */
   --color-bg-canvas: #040814;
-  --color-bg-surface: #0b1224;
-  --color-bg-elevated: #111b35;
-  --color-border-subtle: rgba(148, 163, 184, 0.14);
-  --color-border-glow: rgba(34, 211, 238, 0.32);
-
-  --color-accent-cobalt: #2563eb;
-  --color-accent-cyan: #06b6d4;
-  --color-accent-gold: #f59e0b;
-  --color-accent-gold-light: #fde047;
-
   --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
 }
 
 /* Sinhala's stacked vowel signs need one extra step of size and more line height */
@@ -452,6 +440,11 @@ dialog::backdrop {
 .lang-choices.is-picked .lang-sheen,
 .lang-choices.is-picked .lang-card-icon,
 .lang-choices.is-picked .lang-cue-arrow {
+  animation: none;
+}
+
+/* A key was pressed: the looping cues stop for keyboard users */
+.is-keyboard :is(.lang-card, .lang-cue, .lang-sheen, .lang-card-icon, .lang-cue-arrow, .lang-hint-arrow) {
   animation: none;
 }
 

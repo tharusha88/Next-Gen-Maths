@@ -1,28 +1,44 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
+  ArrowUpRight,
   BookOpen,
+  ChevronDown,
+  ClipboardList,
   FileText,
   GraduationCap,
   Languages,
   MessageCircle,
   MonitorSmartphone,
-  RefreshCw,
+  ScrollText,
   Users,
 } from 'lucide-react';
 import { FEATURED_REVIEW, SHOW_REVIEWS } from '../data/storyReviews';
+import { SITE_CONFIG } from '../data/teacherContent';
 import { BigLine, Reveal } from './StoryParts';
+import SirLetterDialog from './SirLetterDialog';
 
 /**
  * Chapter 4, The climb (pre-dawn). Sir's three beliefs are the steps of the
- * path; the line joining them draws itself as you scroll. Sithumini's real
- * climb sits beside them, then what helps a student climb. Keeps the ids
- * "philosophy" and "programs" the nav links to.
+ * path; the line joining them draws itself as you scroll. Sir's complete
+ * letter to parents & students opens in a native top-layer glass modal so
+ * the mountain climb stays uncluttered. Keeps the ids "philosophy" and
+ * "programs" the nav links to.
  */
-const HELP_ICONS = [GraduationCap, Languages, MonitorSmartphone, Users, RefreshCw, FileText, BookOpen, MessageCircle];
+const HELP_ICONS = [
+  GraduationCap,
+  Languages,
+  Users,
+  MonitorSmartphone,
+  FileText,
+  ClipboardList,
+  BookOpen,
+];
 
 export default function ChapterClimb({ t, isSi }) {
+  const [letterOpen, setLetterOpen] = useState(false);
   const stepsRef = useRef(null);
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: stepsRef, offset: ['start 75%', 'end 55%'] });
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
@@ -41,6 +57,26 @@ export default function ChapterClimb({ t, isSi }) {
           <Reveal as="p" style={{ textWrap: 'pretty' }} className="text-lg leading-body text-violet-100 sm:text-xl">
             {t.intro}
           </Reveal>
+
+          {/* Compact trigger pill for Sir's full personal letter */}
+          <Reveal delay={0.08}>
+            <button
+              type="button"
+              onClick={() => setLetterOpen(true)}
+              className="group inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl border border-amber-300/35 bg-amber-400/10 px-4 py-2.5 text-left text-sm font-semibold text-amber-100 backdrop-blur-md transition-colors hover:border-amber-300/65 hover:bg-amber-400/18 focus-visible:ring-2 focus-visible:ring-amber-300 outline-none cursor-pointer"
+            >
+              <ScrollText aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-300" />
+              <span className="text-amber-200/95">{t.letter.triggerGreeting}</span>
+              <span aria-hidden="true" className="hidden sm:inline text-amber-300/45">·</span>
+              <span className="inline-flex items-center gap-1 text-white underline decoration-amber-300/60 underline-offset-4 group-hover:decoration-amber-200">
+                <span>{t.letter.triggerCta}</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-4 w-4 text-amber-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </span>
+            </button>
+          </Reveal>
         </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
@@ -49,7 +85,7 @@ export default function ChapterClimb({ t, isSi }) {
             <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-0.5 rounded-full bg-white/15 sm:left-6" />
             <motion.span
               aria-hidden="true"
-              style={{ scaleY: lineScale }}
+              style={{ scaleY: reduceMotion ? 1 : lineScale }}
               className="absolute bottom-6 left-5 top-6 w-0.5 origin-top rounded-full bg-linear-to-b from-cyan-300 to-amber-300 sm:left-6"
             />
             {t.steps.map((step, i) => (
@@ -81,37 +117,100 @@ export default function ChapterClimb({ t, isSi }) {
           )}
         </div>
 
-        {/* What helps you climb */}
+        {/* What helps you climb (Learning Opportunities & Student Support) */}
         <div id="programs" className="mt-20">
-          <Reveal as="h3" className="text-2xl font-bold text-white sm:text-3xl">
-            {t.helpTitle}
-          </Reveal>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="max-w-3xl space-y-2.5">
+            <Reveal as="h3" className="text-2xl font-bold text-white sm:text-3xl">
+              {t.helpTitle}
+            </Reveal>
+            <Reveal as="p" delay={0.05} style={{ textWrap: 'pretty' }} className="text-base leading-body text-slate-300">
+              {t.helpIntro}
+            </Reveal>
+          </div>
+
+          <ul className="mt-6 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {t.helpItems.map((item, i) => {
               const Icon = HELP_ICONS[i] || BookOpen;
+              const isLast = i === t.helpItems.length - 1;
               return (
                 <Reveal
                   as="li"
                   key={i}
                   delay={0.04 * i}
-                  className="flex min-h-16 items-center gap-3 rounded-2xl glass-surface px-4 py-3 text-sm font-semibold leading-body text-slate-100"
+                  className={isLast ? 'sm:col-span-2 lg:col-span-2' : ''}
                 >
-                  <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-cyan-300" />
-                  <span>{item}</span>
+                  <details className="story-disclosure group rounded-2xl glass-surface transition-colors hover:border-cyan-300/30 open:border-cyan-300/40">
+                    <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm font-semibold leading-body text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                      <span className="flex items-center gap-3">
+                        <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-cyan-300" />
+                        <span>{item.title}</span>
+                      </span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180 group-open:text-cyan-300"
+                      />
+                    </summary>
+                    <p
+                      style={{ textWrap: 'pretty' }}
+                      className="border-t border-white/8 px-4 pb-3.5 pt-2.5 text-sm leading-body text-slate-300"
+                    >
+                      {item.desc}
+                    </p>
+                  </details>
                 </Reveal>
               );
             })}
           </ul>
 
-          <Reveal
-            as="p"
-            className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-300/30 bg-emerald-400/10 p-5 text-base leading-body text-emerald-50"
-          >
-            <MessageCircle aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-emerald-300" />
-            <span>{t.whatsappWords}</span>
+          {/* Continuous WhatsApp Support — compact by default, expands for full message */}
+          <Reveal className="mt-6">
+            <details className="story-disclosure group rounded-2xl border border-emerald-400/35 bg-slate-950/75 text-emerald-50 backdrop-blur-md transition-colors hover:border-emerald-300/50 open:border-emerald-300/55">
+              <summary className="flex cursor-pointer items-start gap-3 rounded-2xl p-5 text-base leading-body outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+                <MessageCircle aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-emerald-300" />
+                <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <strong className="font-bold text-emerald-200">{t.whatsappSupport.title}:</strong>
+                  <span>
+                    {t.whatsappSupport.lead} {t.whatsappSupport.closing}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/35 bg-emerald-400/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-200">
+                    <span>{t.whatsappSupport.moreLabel}</span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-open:rotate-180"
+                    />
+                  </span>
+                </span>
+              </summary>
+
+              <div className="space-y-3 border-t border-emerald-300/20 px-5 pb-5 pt-3.5 pl-13 text-sm leading-body text-emerald-50/90 sm:text-base">
+                {t.whatsappSupport.paragraphs.map((para, idx) => (
+                  <p key={idx} style={{ textWrap: 'pretty' }}>
+                    {para}
+                  </p>
+                ))}
+                <div className="pt-1">
+                  <a
+                    href={SITE_CONFIG.contacts.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-emerald-200 underline decoration-emerald-300/60 underline-offset-4 hover:text-white"
+                  >
+                    <span>{t.whatsappSupport.ctaLabel}</span>
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </details>
           </Reveal>
         </div>
       </div>
+
+      <SirLetterDialog
+        isOpen={letterOpen}
+        onClose={() => setLetterOpen(false)}
+        letter={t.letter}
+        isSi={isSi}
+      />
     </section>
   );
 }
