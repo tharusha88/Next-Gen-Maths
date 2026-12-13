@@ -29,8 +29,10 @@ html {
   scroll-padding-block-start: 7.5rem;
 }
 
+/* Smooth only once loaded (main.jsx adds the class): while loading it cancels
+   the browser's own jump to a #link or to the place held before a refresh */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html.smooth-scroll {
     scroll-behavior: smooth;
   }
 }
