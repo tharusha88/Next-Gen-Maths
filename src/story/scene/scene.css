@@ -1,0 +1,100 @@
+/* The rendered scenery behind the story (src/story/scene/) */
+
+/* The sun: --sun is 100 picture units in pixels, set by Sun.jsx */
+.story-sun {
+  position: absolute;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+/* Air lit for a long way around it, falling off as light really does */
+.story-sun-sky {
+  width: calc(var(--sun) * 11);
+  height: calc(var(--sun) * 11);
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 240, 1) 0%,
+    rgba(255, 244, 212, 0.85) 5%,
+    rgba(255, 228, 170, 0.52) 12%,
+    rgba(255, 200, 126, 0.24) 24%,
+    rgba(255, 182, 106, 0.1) 42%,
+    rgba(255, 170, 96, 0) 68%
+  );
+}
+
+/* The disc, overexposed: white to its rim, then a tight bloom */
+.story-sun-disc {
+  width: calc(var(--sun) * 1.5);
+  height: calc(var(--sun) * 1.5);
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #fffef8 30%,
+    rgba(255, 252, 234, 0.82) 37%,
+    rgba(255, 244, 210, 0.36) 50%,
+    rgba(255, 236, 188, 0) 70%
+  );
+}
+
+/* Light spilling over the summit in front of it */
+.story-sun-glare {
+  width: calc(var(--sun) * 6);
+  height: calc(var(--sun) * 6);
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 190, 0) 0%,
+    rgba(255, 236, 190, 0) 6%,
+    rgba(255, 222, 160, 0.34) 13%,
+    rgba(255, 204, 134, 0.2) 24%,
+    rgba(255, 184, 110, 0.08) 44%,
+    rgba(255, 176, 100, 0) 68%
+  );
+}
+
+/* Mist lying between the ridges. The strip repeats, so sliding it by one
+   repeat loops without a seam. */
+.story-mist {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  background-image: url('/images/scene/mist.webp');
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+}
+
+.story-mist-far {
+  bottom: 26%;
+  height: 38%;
+}
+
+.story-mist-near {
+  bottom: 2%;
+  height: 40%;
+}
+
+@keyframes storyMist {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-mist-far {
+    animation: storyMist 190s linear infinite;
+  }
+  .story-mist-near {
+    animation: storyMist 120s linear infinite reverse;
+  }
+}
+
+/* On large screens each picture, and the path drawn over it, gets its own GPU
+   layer, so moving the student never redraws the mountain. Phones manage well
+   without, and save the memory. */
+@media (min-width: 768px) {
+  .story-ridge-picture {
+    will-change: opacity;
+  }
+  .story-ridge-path {
+    will-change: transform;
+  }
+}

@@ -9,6 +9,7 @@ import ChapterClimb from './ChapterClimb';
 import ChapterSunrise from './ChapterSunrise';
 import ChapterBaseCamp from './ChapterBaseCamp';
 import './story.css';
+import './scene/scene.css';
 
 /**
  * "A hand held out": one page, night to sunrise, from "I can't" to

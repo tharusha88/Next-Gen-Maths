@@ -190,8 +190,8 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
           >
             <CardEffects isPicked={picked === 'si'} />
             <div className="flex items-center justify-between w-full mb-3">
-              <span aria-hidden="true" className="lang-card-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-quantum font-display-si text-lg font-extrabold text-white shadow-md">
-                {si('සිං')}
+              <span aria-hidden="true" className="lang-card-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-quantum font-math italic text-lg font-bold text-white shadow-md">
+                f(x)
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-cyan-400/10 border border-cyan-400/25 px-2.5 py-0.5 font-tabular text-xs text-cyan-300">
                 {si('සිංහල')}
