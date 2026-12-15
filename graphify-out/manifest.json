@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/components/LanguageGate.jsx": {
-    "mtime": 1797162970.9459255,
-    "seen": 1797163171.834304,
-    "ast_hash": "dd3f98d2c3f0f0f63a1b42c262ef2d6a",
+    "mtime": 1797348873.6112604,
+    "seen": 1797348881.1717277,
+    "ast_hash": "fd834f00ec695cb6ce6f2acec78583e0",
     "semantic_hash": ""
   },
   "src/components/Navbar.jsx": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/data/teacherContent.js": {
-    "mtime": 1797167518.3701842,
-    "seen": 1797167843.7168343,
-    "ast_hash": "93e1492fc2cf4731f9af5a0571efac89",
+    "mtime": 1797345530.057353,
+    "seen": 1797347868.0067654,
+    "ast_hash": "f289658f9292472d9fd70fa313592e46",
     "semantic_hash": ""
   },
   "src/main.jsx": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797005408.8128767,
-    "seen": 1797080980.5539098,
-    "ast_hash": "67ee0dac0bfa40e4202256fda8175b2e",
+    "mtime": 1797347853.6167395,
+    "seen": 1797347868.0068922,
+    "ast_hash": "2a2d64f0ce787c4b64fed2d7630b1a85",
     "semantic_hash": ""
   },
   "index.html": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/story/ChapterHand.jsx": {
-    "mtime": 1797162970.9957902,
-    "seen": 1797163171.8343923,
-    "ast_hash": "956fcb46aa50693c48086282988e8028",
+    "mtime": 1797345530.0589626,
+    "seen": 1797347868.0067909,
+    "ast_hash": "5ba5fabd9a006b0d6842371262efb41c",
     "semantic_hash": ""
   },
   "src/story/ChapterLight.jsx": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "src/story/MathMountain.jsx": {
-    "mtime": 1797162970.955432,
-    "seen": 1797163171.834411,
-    "ast_hash": "506c96da226f1d133f5f5b95e8f5226e",
+    "mtime": 1797347750.0227191,
+    "seen": 1797347868.0068038,
+    "ast_hash": "2cb608f4a55a6bfde24329a53d9fe743",
     "semantic_hash": ""
   },
   "src/story/ReviewWall.jsx": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/story/StoryPage.jsx": {
-    "mtime": 1797103447.4501216,
-    "seen": 1797103667.639036,
-    "ast_hash": "32efae87776732aa6e4d19dd99d90812",
+    "mtime": 1797345453.5888543,
+    "seen": 1797347868.0068212,
+    "ast_hash": "9e6908a336cbb3d599f3e18194f81ba2",
     "semantic_hash": ""
   },
   "src/story/StoryParts.jsx": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "src/story/StorySky.jsx": {
-    "mtime": 1797080508.7303445,
-    "seen": 1797080980.5538998,
-    "ast_hash": "45bbdd85b18ac46408d7cb98fd7c9623",
+    "mtime": 1797347150.850878,
+    "seen": 1797347868.0068262,
+    "ast_hash": "691ee4cc97f3af3e4c028c045ce6c6e5",
     "semantic_hash": ""
   },
   "src/story/storyPosition.js": {
@@ -258,45 +258,45 @@
     "semantic_hash": ""
   },
   "src/story/orb/orbHelpers.js": {
-    "mtime": 1797083833.295366,
-    "seen": 1797084066.415491,
+    "mtime": 1797345968.5958495,
+    "seen": 1797347868.0068367,
     "ast_hash": "1cfcabb53977c6afee4afeb8541c5ce0",
     "semantic_hash": ""
   },
   "src/story/orb/orbMaterials.js": {
-    "mtime": 1797083476.7052474,
-    "seen": 1797084066.4154935,
-    "ast_hash": "f166a9747750aef820158b9cd7feceac",
+    "mtime": 1797345968.5962107,
+    "seen": 1797347868.006839,
+    "ast_hash": "8d45ec670d3d539f2f5e2c81c1e5e93f",
     "semantic_hash": ""
   },
   "src/story/orb/orbScene.js": {
-    "mtime": 1797083833.2963524,
-    "seen": 1797084066.4154952,
-    "ast_hash": "e6960f2b715a007c7cc7c1a32e5115ce",
+    "mtime": 1797345968.5964942,
+    "seen": 1797347868.0068412,
+    "ast_hash": "fe81d7fea4c9c7faf1571b82d82f1995",
     "semantic_hash": ""
   },
   "src/story/orb/orbSupport.js": {
-    "mtime": 1797083255.2437255,
-    "seen": 1797084066.4154973,
+    "mtime": 1797345968.5967956,
+    "seen": 1797347868.0068433,
     "ast_hash": "1c9d9861a98b27cf5cd72106563e5cfd",
     "semantic_hash": ""
   },
   "src/story/walkerPath.js": {
-    "mtime": 1797083736.444867,
-    "seen": 1797084066.4155018,
-    "ast_hash": "1755e4d3bcbab66fcf618560b90eeff3",
+    "mtime": 1797345968.6007316,
+    "seen": 1797347868.0068636,
+    "ast_hash": "8f22e4d875481c429f5e3a1e861d6034",
     "semantic_hash": ""
   },
   "src/story/StudentFigure.jsx": {
-    "mtime": 1797085930.2525222,
-    "seen": 1797086068.4048507,
-    "ast_hash": "33d585661807d4fb03d8449e827e3a86",
+    "mtime": 1797346399.8622668,
+    "seen": 1797347868.0068288,
+    "ast_hash": "8fe97be1ad438d9a64a47c9be25264fa",
     "semantic_hash": ""
   },
   "src/story/studentPath.js": {
-    "mtime": 1797085790.775272,
-    "seen": 1797086068.4048777,
-    "ast_hash": "212e4e515fddb5260de5b45722549c18",
+    "mtime": 1797345386.608043,
+    "seen": 1797347868.006862,
+    "ast_hash": "fa51bec5c3743dfca61b8357fc2f29da",
     "semantic_hash": ""
   },
   "public/images/teacher-hero-cutout.webp": {
@@ -339,6 +339,222 @@
     "mtime": 1797162970.943928,
     "seen": 1797163171.8344243,
     "ast_hash": "a7ecd22c464da5808963ecdb893b2b2d",
+    "semantic_hash": ""
+  },
+  "src/story/orb/orbGlass.js": {
+    "mtime": 1797345968.594102,
+    "seen": 1797347868.0068343,
+    "ast_hash": "25a9dc7b1d8d4bcfa59667ba1836e6a8",
+    "semantic_hash": ""
+  },
+  "src/story/scene/RidgeLayer.jsx": {
+    "mtime": 1797347750.0217185,
+    "seen": 1797347868.0068457,
+    "ast_hash": "46cd871b417f6a0c1a5e028b96726669",
+    "semantic_hash": ""
+  },
+  "src/story/scene/StarField.jsx": {
+    "mtime": 1797345968.5975738,
+    "seen": 1797347868.006848,
+    "ast_hash": "a65681cdf059e36f6bb326e210b65649",
+    "semantic_hash": ""
+  },
+  "src/story/scene/Sun.jsx": {
+    "mtime": 1797347150.8518798,
+    "seen": 1797347868.0068502,
+    "ast_hash": "9fc34662196ac4a6c692c6f2ed096643",
+    "semantic_hash": ""
+  },
+  "src/story/scene/near-skyline.json": {
+    "mtime": 1797346272.3499856,
+    "seen": 1797347868.0068526,
+    "ast_hash": "e464c292e3d6632e40a6c0a0f22d55fc",
+    "semantic_hash": ""
+  },
+  "src/story/scene/sceneImages.js": {
+    "mtime": 1797345968.6000662,
+    "seen": 1797347868.0068548,
+    "ast_hash": "37ff97ab0b95aaa6003589234a9e1ead",
+    "semantic_hash": ""
+  },
+  "src/story/scene/skyline.js": {
+    "mtime": 1797346273.4313023,
+    "seen": 1797347868.0068567,
+    "ast_hash": "6adfb8959494218e2e9cc6e3282d01ad",
+    "semantic_hash": ""
+  },
+  "tools/scenery/encode.py": {
+    "mtime": 1797346732.0835485,
+    "seen": 1797347868.0068736,
+    "ast_hash": "2f943312ec08291953337c0e80b70ee3",
+    "semantic_hash": ""
+  },
+  "tools/scenery/looks.mjs": {
+    "mtime": 1797345955.4278271,
+    "seen": 1797347868.0068758,
+    "ast_hash": "934ca115f7ac5673c95942f9b0102ab8",
+    "semantic_hash": ""
+  },
+  "tools/scenery/noise.mjs": {
+    "mtime": 1797344503.5614197,
+    "seen": 1797347868.0068777,
+    "ast_hash": "69d9fc6684dc4633f4f8cbe160ab4472",
+    "semantic_hash": ""
+  },
+  "tools/scenery/render-ridges.mjs": {
+    "mtime": 1797345290.6769235,
+    "seen": 1797347868.0068798,
+    "ast_hash": "83a4242388dbe5fadf994431ef4bc558",
+    "semantic_hash": ""
+  },
+  "tools/scenery/render-sky.mjs": {
+    "mtime": 1797346399.8632486,
+    "seen": 1797347868.0068815,
+    "ast_hash": "673958ab1a2c4f16c6adf712d22d471c",
+    "semantic_hash": ""
+  },
+  "tools/scenery/render-student.mjs": {
+    "mtime": 1797345001.248413,
+    "seen": 1797347868.0068836,
+    "ast_hash": "9e2752c13162777838c2c9f7dd1387e3",
+    "semantic_hash": ""
+  },
+  "tools/scenery/ridges.mjs": {
+    "mtime": 1797345955.4288301,
+    "seen": 1797347868.0068853,
+    "ast_hash": "67536cf27ccd85480704f34d1049e88e",
+    "semantic_hash": ""
+  },
+  "tools/scenery/terrain.mjs": {
+    "mtime": 1797344761.7304225,
+    "seen": 1797347868.0068874,
+    "ast_hash": "c30d5dba8f79244d7d25ba7598a156ba",
+    "semantic_hash": ""
+  },
+  "public/images/scene/far-dawn-sm.webp": {
+    "mtime": 1797346739.3835838,
+    "seen": 1797347868.006907,
+    "ast_hash": "46a59f5ceb0dfb0fa8bcd1b14146afdc",
+    "semantic_hash": ""
+  },
+  "public/images/scene/far-dawn.webp": {
+    "mtime": 1797346739.1345496,
+    "seen": 1797347868.0069091,
+    "ast_hash": "d7f82edbceb32883fb72eca27f39dc39",
+    "semantic_hash": ""
+  },
+  "public/images/scene/far-night-sm.webp": {
+    "mtime": 1797346738.164674,
+    "seen": 1797347868.0069113,
+    "ast_hash": "11d2ae5f2306a404e2385464baa956f0",
+    "semantic_hash": ""
+  },
+  "public/images/scene/far-night.webp": {
+    "mtime": 1797346737.906005,
+    "seen": 1797347868.006913,
+    "ast_hash": "b689259d24f45ce4fe8865300068ede5",
+    "semantic_hash": ""
+  },
+  "public/images/scene/middle-dawn-sm.webp": {
+    "mtime": 1797346737.0640004,
+    "seen": 1797347868.0069149,
+    "ast_hash": "8e0f70992a7d88cb2f27cec731ee5eb5",
+    "semantic_hash": ""
+  },
+  "public/images/scene/middle-dawn.webp": {
+    "mtime": 1797346736.8625946,
+    "seen": 1797347868.0069168,
+    "ast_hash": "1a18184fd690e07143b20924f8c3efdd",
+    "semantic_hash": ""
+  },
+  "public/images/scene/middle-night-sm.webp": {
+    "mtime": 1797346736.0846152,
+    "seen": 1797347868.0069194,
+    "ast_hash": "e9460f594782dd05013d9d7f985b8d9b",
+    "semantic_hash": ""
+  },
+  "public/images/scene/middle-night.webp": {
+    "mtime": 1797346735.8526332,
+    "seen": 1797347868.0069213,
+    "ast_hash": "e4aa97f2bf78a56281857e77ceaee613",
+    "semantic_hash": ""
+  },
+  "public/images/scene/mist.webp": {
+    "mtime": 1797346742.0045345,
+    "seen": 1797347868.0069232,
+    "ast_hash": "7606c0d1c3b64a97b7a661735372373a",
+    "semantic_hash": ""
+  },
+  "public/images/scene/near-dawn-sm.webp": {
+    "mtime": 1797346735.079584,
+    "seen": 1797347868.0069258,
+    "ast_hash": "13a708b677d68363c945e2be6579e010",
+    "semantic_hash": ""
+  },
+  "public/images/scene/near-dawn.webp": {
+    "mtime": 1797346734.8494358,
+    "seen": 1797347868.0069277,
+    "ast_hash": "56d7851d6534070d4e0f3822e6454201",
+    "semantic_hash": ""
+  },
+  "public/images/scene/near-night-sm.webp": {
+    "mtime": 1797346734.1481535,
+    "seen": 1797347868.0069296,
+    "ast_hash": "f982e8beb4089c06d1e166f9be916d3b",
+    "semantic_hash": ""
+  },
+  "public/images/scene/near-night.webp": {
+    "mtime": 1797346733.8940296,
+    "seen": 1797347868.0069315,
+    "ast_hash": "caa78f5a8cb44eb61c359b231f0ad7a8",
+    "semantic_hash": ""
+  },
+  "public/images/scene/sky-milkyway.webp": {
+    "mtime": 1797346740.202469,
+    "seen": 1797347868.0069332,
+    "ast_hash": "a83bfe4a57ca6339d768e1cf428c7601",
+    "semantic_hash": ""
+  },
+  "public/images/scene/sky-morning.webp": {
+    "mtime": 1797346741.5803957,
+    "seen": 1797347868.0069385,
+    "ast_hash": "50c1a5ba1c05646ee12dea6f4cde5148",
+    "semantic_hash": ""
+  },
+  "public/images/scene/sky-predawn.webp": {
+    "mtime": 1797346740.699483,
+    "seen": 1797347868.0069404,
+    "ast_hash": "7ec9ccf12536b089768c0c6da90759ac",
+    "semantic_hash": ""
+  },
+  "public/images/scene/sky-sunrise.webp": {
+    "mtime": 1797346741.1985168,
+    "seen": 1797347868.006943,
+    "ast_hash": "d2ab7abfbec50f33f5455f7ea1dad542",
+    "semantic_hash": ""
+  },
+  "public/images/scene/student-dawn.webp": {
+    "mtime": 1797346741.8696792,
+    "seen": 1797347868.0069454,
+    "ast_hash": "8deaf831578f30fd92ef6d2ae28f8016",
+    "semantic_hash": ""
+  },
+  "public/images/scene/student-night.webp": {
+    "mtime": 1797346741.726425,
+    "seen": 1797347868.0069473,
+    "ast_hash": "52104d452df534e7441308cb456c743c",
+    "semantic_hash": ""
+  },
+  "public/images/teacher-portrait.jpg": {
+    "mtime": 1797345526.8087273,
+    "seen": 1797347868.0069644,
+    "ast_hash": "38da1e14c4e1dc77e6a57b5428db2b01",
+    "semantic_hash": ""
+  },
+  "public/images/teacher-portrait.webp": {
+    "mtime": 1797345527.2185802,
+    "seen": 1797347868.0069664,
+    "ast_hash": "f377f198dc7730d532849b684cd0c1a2",
     "semantic_hash": ""
   },
   "package-lock.json": {

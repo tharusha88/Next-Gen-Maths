@@ -4,22 +4,24 @@ import { SUMMIT_REACHED, useStoryPosition, useStoryScroll } from './storyPositio
 import { placeWalker } from './walkerPath';
 import { placeStudent } from './studentPath';
 import StudentFigure from './StudentFigure';
+import RidgeLayer from './scene/RidgeLayer';
+import Sun from './scene/Sun';
+import { useLaterScenes } from './scene/sceneImages';
+import { skylineAt } from './scene/skyline';
 
 /**
- * The mountain is drawn from maths: the far ridges are sums of sine waves and
- * the peak is a bell curve, y = e^(−x²). A lit path climbs the near ridge as
- * the story moves on, and the sun rises behind the summit at sunrise.
- * Coordinates are in a 1440 × 640 viewBox, y pointing down.
+ * The mountain the student climbs, with two ridges of misty hills behind it:
+ * terrain shaped by simulated erosion and rendered at night and at dawn (see
+ * tools/scenery/). A worn path follows the near mountain's real skyline; its
+ * lamps come on as the light passes, and the sun rises behind the summit.
+ * Coordinates are in the pictures' own 1440 × 640 units, y pointing down.
  */
 const W = 1440;
 const H = 640;
 const SUMMIT_X = 720;
 
-const ridges = {
-  far: (x) => 300 - 70 * Math.sin(x / 190 + 0.6) - 35 * Math.cos(x / 83),
-  middle: (x) => 405 - 60 * Math.sin(x / 150 + 2.1) - 25 * Math.sin(x / 57),
-  near: (x) => H - 540 * Math.exp(-(((x - SUMMIT_X) / 340) ** 2)) - 10 * Math.sin(x / 31),
-};
+// Feet and lamps sit just below the skyline, on the ground rather than its edge
+const groundAt = (x) => skylineAt(x) + 3;
 
 function linePoints(fn, from, to, step = 12) {
   const points = [];
@@ -27,23 +29,8 @@ function linePoints(fn, from, to, step = 12) {
   return points;
 }
 
-// A ridge filled down to the bottom edge
-function ridgeShape(fn) {
-  return `M0,${H} L${linePoints(fn, 0, W).join(' L')} L${W},${H} Z`;
-}
-
-const SHAPES = {
-  far: ridgeShape(ridges.far),
-  middle: ridgeShape(ridges.middle),
-  near: ridgeShape(ridges.near),
-};
-
-// Each ridge's top edge alone, for the faint light along it
-const EDGES = {
-  far: `M${linePoints(ridges.far, 0, W).join(' L')}`,
-  middle: `M${linePoints(ridges.middle, 0, W).join(' L')}`,
-  near: `M${linePoints(ridges.near, 0, W).join(' L')}`,
-};
+// The ground below the skyline, so the light on it never spills into the sky
+const GROUND = `M0,${H} L${linePoints(skylineAt, 0, W, 8).join(' L')} L${W},${H} Z`;
 
 // The climb: up the near ridge's left slope to the summit. It starts at
 // x = 240 when the whole mountain is on screen; on a narrow phone, where the
@@ -52,14 +39,17 @@ const EDGES = {
 const CLIMB_FROM = 240;
 const STEP = 8;
 function climbPath(fromX) {
-  return `M${linePoints((x) => ridges.near(x) - 4, fromX, SUMMIT_X, STEP).join(' L')}`;
+  return `M${linePoints(groundAt, fromX, SUMMIT_X, STEP).join(' L')}`;
 }
 
-// The x where the climb starts for a mountain box of this size. The SVG
-// covers the box (slice), centred, so a narrow box crops both sides.
+// The pictures cover the box, centred and resting on its bottom edge, so a
+// narrow box crops both sides: the size of one picture unit in pixels
+const unitFor = (width, height) => Math.max(width / W, height / H);
+
+// The x where the climb starts for a mountain box of this size
 function climbStartFor(width, height) {
   if (!width || !height) return CLIMB_FROM;
-  const scale = Math.max(width / W, height / H);
+  const scale = unitFor(width, height);
   const visibleLeft = SUMMIT_X - width / scale / 2;
   const wanted = Math.max(CLIMB_FROM, visibleLeft + 50);
   // Snap to the step so the path still ends exactly on the summit
@@ -68,13 +58,13 @@ function climbStartFor(width, height) {
 
 // At sunrise the mountain sinks until the summit rests low on the screen,
 // leaving the sky above it clear for the chapter's dark words: dark words
-// over the dark mountain can't be read. The SVG covers its box, so on a wide
+// over the dark mountain can't be read. The picture covers its box, so on a wide
 // screen it is drawn far taller than the box and the summit sits much higher
 // than on a phone; the sink is worked out in pixels for each screen.
 function sinkFor(width, height, screenHeight) {
   if (!width || !height || !screenHeight) return null;
-  const scale = Math.max(width / W, height / H);
-  const summitInBox = height - H * scale + ridges.near(SUMMIT_X) * scale;
+  const scale = unitFor(width, height);
+  const summitInBox = height - H * scale + skylineAt(SUMMIT_X) * scale;
   const summitOnScreen = screenHeight - height + summitInBox;
   const rest = screenHeight * (screenHeight < 720 ? 0.9 : 0.86);
   const sunrise = Math.max(height * 0.5, rest - summitOnScreen);
@@ -120,17 +110,23 @@ export default function MathMountain() {
   const walkerRef = useRef(null);
   const studentRef = useRef(null);
   const trailRef = useRef(null);
+  const lampsRef = useRef(null);
+  const poolRef = useRef(null);
+  const later = useLaterScenes(position);
 
   const [climbFrom, setClimbFrom] = useState(CLIMB_FROM);
   const [sink, setSink] = useState(null);
+  const [box, setBox] = useState({ width: 0, height: 0 });
   const climbD = useMemo(() => climbPath(climbFrom), [climbFrom]);
   useLayoutEffect(() => {
-    const box = boxRef.current;
-    if (!box) return undefined;
+    const holder = boxRef.current;
+    if (!holder) return undefined;
     const measure = () => {
-      const screenHeight = box.parentElement?.clientHeight || window.innerHeight;
-      setClimbFrom(climbStartFor(box.clientWidth, box.clientHeight));
-      setSink(sinkFor(box.clientWidth, box.clientHeight, screenHeight));
+      const { clientWidth: width, clientHeight: height } = holder;
+      const screenHeight = holder.parentElement?.clientHeight || window.innerHeight;
+      setBox((old) => (old.width === width && old.height === height ? old : { width, height }));
+      setClimbFrom(climbStartFor(width, height));
+      setSink(sinkFor(width, height, screenHeight));
     };
     measure();
     if (typeof ResizeObserver === 'undefined') {
@@ -138,14 +134,13 @@ export default function MathMountain() {
       return () => window.removeEventListener('resize', measure);
     }
     const watcher = new ResizeObserver(measure);
-    watcher.observe(box);
+    watcher.observe(holder);
     return () => watcher.disconnect();
   }, []);
 
   const farScale = useTransform(position, PULL_BACK, reduceMotion ? [1, 1] : [DEPTH.far, 1]);
   const middleScale = useTransform(position, PULL_BACK, reduceMotion ? [1, 1] : [DEPTH.middle, 1]);
   const nearScale = useTransform(position, PULL_BACK, reduceMotion ? [1, 1] : [DEPTH.near, 1]);
-  const labelOpacity = useTransform(position, [0.7, 1], [0, 1]);
 
   // The rise and base camp follow the story position; the sink before sunrise
   // follows the scroll, so it is stretched over a whole screen
@@ -161,6 +156,13 @@ export default function MathMountain() {
   const climbShown = useTransform(climb, [0, 0.01], [0, 1]);
   const sunY = useTransform(position, SUN_STEPS[0], reduceMotion ? [-20, -20] : SUN_STEPS[1]);
   const sunOpacity = useTransform(position, [3, 3.5, 4.5, 5], [0, 1, 1, 0]);
+  // Its glare spills over the summit only once the sun has cleared it
+  const glareOpacity = useTransform(position, [3.72, 3.9, 4.5, 5], [0, 1, 1, 0]);
+  // Dawn light on the ridges: a hint of it before the climb, all of it by the
+  // summit, and back to cool shade under the morning sky
+  const dawn = useTransform(position, [2, 3, 3.9, 4.4, 5], [0, 0.22, 1, 1, 0]);
+  const mist = useTransform(position, [0.5, 1, 3, 4, 5], [0, 0.2, 0.26, 0.5, 0.2]);
+  const lampGlow = useTransform(position, [3.4, 4], [1, 0.35]);
 
   // The light from Sir's hands falls to the foot of the path after "I can't",
   // climbs with the student, then rises into the sun; the student follows it
@@ -172,6 +174,8 @@ export default function MathMountain() {
       path,
       walker: walkerRef.current,
       trail: trailRef.current,
+      lamps: lampsRef.current,
+      pool: poolRef.current,
       climbed,
       sunY: reduceMotion ? -20 : sunYAt(value),
       summitX: SUMMIT_X,
@@ -181,7 +185,11 @@ export default function MathMountain() {
   useMotionValueEvent(position, 'change', place);
   useMotionValueEvent(climb, 'change', place);
   // Place them again when the path itself changes (a phone turned sideways)
-  useEffect(() => place(), [climbD]);
+  useEffect(() => place(), [climbD, box]);
+
+  const unit = unitFor(box.width, box.height);
+  const small = box.width < 768;
+  const ridge = { dawn, small, later };
 
   return (
     <motion.div
@@ -190,107 +198,86 @@ export default function MathMountain() {
       className="absolute inset-x-0 bottom-0 h-[52vh] sm:h-[60vh] will-change-transform"
       style={{ y, opacity }}
     >
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="xMidYMax slice"
-        className="h-full w-full overflow-visible"
-      >
-        <defs>
-          <radialGradient id="story-sun" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#fffbea" />
-            <stop offset="30%" stopColor="#fde68a" />
-            <stop offset="55%" stopColor="#fbbf24" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="story-walker" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop data-tint offset="35%" stopColor="#a5f3fc" stopOpacity="0.55" />
-            <stop data-tint offset="100%" stopColor="#a5f3fc" stopOpacity="0" />
-          </radialGradient>
-          {/* In the light's own units: a straight line has no width for the gradient to stretch over */}
-          <linearGradient id="story-trail" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-90" y2="0">
-            <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0" />
-            <stop offset="100%" stopColor="#e0faff" stopOpacity="0.9" />
-          </linearGradient>
-          <linearGradient id="story-climb" x1="0" x2="1" y1="1" y2="0">
-            <stop offset="0%" stopColor="#22d3ee" />
-            <stop offset="100%" stopColor="#fde047" />
-          </linearGradient>
-        </defs>
-
-        {/* The sun, behind every ridge */}
-        <motion.g style={{ y: sunY, opacity: sunOpacity }}>
-          <circle cx={SUMMIT_X} cy="0" r="330" fill="url(#story-sun)" opacity="0.45" />
-          <circle cx={SUMMIT_X} cy="0" r="120" fill="url(#story-sun)" />
-        </motion.g>
-
-        {/* Graph-paper axes, faint, so the ridges read as plotted curves */}
-        <g stroke="#e2e8f0" strokeOpacity="0.12" strokeWidth="1.5">
-          <line x1="0" x2={W} y1={H - 24} y2={H - 24} />
-          <line x1="64" x2="64" y1="140" y2={H} />
-          {Array.from({ length: 12 }, (_, i) => (
-            <line key={i} x1={64 + i * 120} x2={64 + i * 120} y1={H - 32} y2={H - 16} />
-          ))}
-        </g>
-
-        {/* Each ridge scales from its bottom centre for the pull-back */}
-        <motion.g style={{ scale: farScale, originX: 0.5, originY: 1 }}>
-          <path d={SHAPES.far} fill="#18234f" fillOpacity="0.7" />
-          <path d={EDGES.far} fill="none" stroke="#a5b4fc" strokeOpacity="0.22" strokeWidth="1.5" />
-        </motion.g>
-        <motion.g style={{ scale: middleScale, originX: 0.5, originY: 1 }}>
-          <path d={SHAPES.middle} fill="#0e1738" fillOpacity="0.88" />
-          <path d={EDGES.middle} fill="none" stroke="#a5b4fc" strokeOpacity="0.26" strokeWidth="1.5" />
-        </motion.g>
-
-        <motion.g
-          className="font-math"
-          fill="#e2e8f0"
-          fillOpacity="0.3"
-          fontSize="26"
-          fontStyle="italic"
-          style={{ opacity: labelOpacity }}
+      {unit > 0 && (
+        <div
+          className="absolute bottom-0"
+          style={{ width: W * unit, height: H * unit, left: (box.width - W * unit) / 2 }}
         >
-          <text x="1150" y="205">y = sin x</text>
-          <text x="905" y="170">
-            y = e
-            <tspan dy="-12" fontSize="18">−x²</tspan>
-          </text>
-        </motion.g>
+          <Sun part="sky" x={SUMMIT_X} y={sunY} unit={unit} opacity={sunOpacity} />
+          <RidgeLayer ridge="far" scale={farScale} {...ridge} />
+          <motion.div className="story-mist story-mist-far" style={{ opacity: mist }} />
+          <RidgeLayer ridge="middle" scale={middleScale} {...ridge} />
+          <motion.div className="story-mist story-mist-near" style={{ opacity: mist }} />
 
-        {/* The near ridge carries the path, the light and the student, so they
-            all move together in the pull-back */}
-        <motion.g style={{ scale: nearScale, originX: 0.5, originY: 1 }}>
-          <path d={SHAPES.near} fill="#060a1c" fillOpacity="0.97" />
-          <path d={EDGES.near} fill="none" stroke="#c7d2fe" strokeOpacity="0.32" strokeWidth="2" />
+          {/* The near ridge carries the path, the light and the student, so
+              they all move together in the pull-back */}
+          <RidgeLayer ridge="near" scale={nearScale} {...ridge}>
+            <svg viewBox={`0 0 ${W} ${H}`} className="story-ridge-path absolute inset-0 h-full w-full overflow-visible">
+              <defs>
+                <radialGradient id="story-walker" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+                  <stop data-tint offset="12%" stopColor="#a5f3fc" stopOpacity="0.6" />
+                  <stop data-tint offset="40%" stopColor="#a5f3fc" stopOpacity="0.16" />
+                  <stop data-tint offset="100%" stopColor="#a5f3fc" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="story-pool" cx="50%" cy="50%" r="50%">
+                  <stop data-tint offset="0%" stopColor="#a5f3fc" stopOpacity="0.42" />
+                  <stop data-tint offset="35%" stopColor="#a5f3fc" stopOpacity="0.14" />
+                  <stop data-tint offset="100%" stopColor="#a5f3fc" stopOpacity="0" />
+                </radialGradient>
+                {/* In the light's own units: a straight line has no width for the gradient to stretch over */}
+                <linearGradient id="story-trail" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-90" y2="0">
+                  <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#e0faff" stopOpacity="0.8" />
+                </linearGradient>
+                <clipPath id="story-ground">
+                  <path d={GROUND} />
+                </clipPath>
+                <clipPath id="story-lamps">
+                  <rect ref={lampsRef} x="0" y="-60" width="0" height={H + 60} />
+                </clipPath>
+              </defs>
 
-          {/* The lit path and its glow */}
-          <motion.path
-            d={climbD}
-            fill="none"
-            stroke="url(#story-climb)"
-            strokeOpacity="0.35"
-            strokeWidth="14"
-            strokeLinecap="round"
-            style={{ pathLength: climb, opacity: climbShown }}
-          />
-          <motion.path
-            ref={climbRef}
-            d={climbD}
-            fill="none"
-            stroke="url(#story-climb)"
-            strokeWidth="4"
-            strokeLinecap="round"
-            style={{ pathLength: climb, opacity: climbShown }}
-          />
-          <StudentFigure ref={studentRef} />
-          <g ref={walkerRef} style={{ opacity: 0 }}>
-            <line ref={trailRef} x1="0" y1="-90" x2="0" y2="0" stroke="url(#story-trail)" strokeWidth="5" strokeLinecap="round" opacity="0" />
-            <circle data-glow r="30" fill="url(#story-walker)" />
-            <circle r="6.5" fill="#ffffff" />
-          </g>
-        </motion.g>
-      </svg>
+              {/* The worn path, faintly lit behind the student */}
+              <motion.path
+                ref={climbRef}
+                d={climbD}
+                fill="none"
+                stroke="#ffd9a0"
+                strokeOpacity="0.28"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                style={{ pathLength: climb, opacity: climbShown }}
+              />
+              {/* Its lamps: a dot every few steps, each with a soft halo */}
+              <motion.g
+                clipPath="url(#story-lamps)"
+                fill="none"
+                stroke="#ffc878"
+                strokeLinecap="round"
+                strokeDasharray="0.01 27"
+                style={{ opacity: lampGlow }}
+              >
+                <path d={climbD} strokeWidth="17" strokeOpacity="0.07" />
+                <path d={climbD} strokeWidth="9" strokeOpacity="0.14" />
+                <path d={climbD} strokeWidth="4.6" strokeOpacity="0.4" />
+                <path d={climbD} strokeWidth="2.2" stroke="#fff3d6" />
+              </motion.g>
+
+              <g clipPath="url(#story-ground)">
+                <circle ref={poolRef} r="120" fill="url(#story-pool)" style={{ opacity: 0 }} />
+              </g>
+              <StudentFigure ref={studentRef} />
+              <g ref={walkerRef} style={{ opacity: 0 }}>
+                <line ref={trailRef} x1="0" y1="-90" x2="0" y2="0" stroke="url(#story-trail)" strokeWidth="2.4" strokeLinecap="round" opacity="0" />
+                <circle data-glow r="34" fill="url(#story-walker)" />
+                <circle r="3" fill="#ffffff" />
+              </g>
+            </svg>
+          </RidgeLayer>
+          <Sun part="glare" x={SUMMIT_X} y={sunY} unit={unit} opacity={glareOpacity} />
+        </div>
+      )}
     </motion.div>
   );
 }

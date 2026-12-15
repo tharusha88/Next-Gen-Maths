@@ -8,8 +8,8 @@ import { Captions, Play } from 'lucide-react';
  * screens the 26 MB 720p one. Both start playing before they finish loading.
  */
 const BASE = import.meta.env.BASE_URL;
-const POSTER = `${BASE}images/sir-message-poster.jpg`;
-const POSTER_WEBP = `${BASE}images/sir-message-poster.webp`;
+const POSTER = `${BASE}images/sir-message-thumb.jpg`;
+const POSTER_WEBP = `${BASE}images/sir-message-thumb.webp`;
 
 // Captions: WebVTT files dropped into ./captions, named sir-message.si.vtt
 // (Sinhala) and sir-message.en.vtt (English), are picked up by the build on

@@ -2,6 +2,8 @@ import React from 'react';
 import { motion, useTransform } from 'framer-motion';
 import { useStoryPosition } from './storyPosition';
 import MathMountain from './MathMountain';
+import StarField from './scene/StarField';
+import { sceneImage, useLaterScenes } from './scene/sceneImages';
 
 /**
  * The fixed sky behind the whole story: night → deep night → first glow →
@@ -24,62 +26,51 @@ const SKIES = [
   'linear-gradient(180deg, #0a2f66 0%, #0f4c8a 55%, #14609f 100%)',
 ];
 
-// Stars from a fixed seed, so they sit in the same place on every visit
-function makeStars(count, seed) {
-  let s = seed;
-  const random = () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-  return Array.from({ length: count }, () => ({
-    x: random() * 100,
-    y: random() * 70,
-    r: 0.6 + random() * 1.2,
-    o: 0.35 + random() * 0.6,
-  }));
-}
+// Rendered clouds (tools/scenery/render-sky.mjs) over the gradients from the
+// climb on; the gradient shows until each picture has loaded
+const CLOUDS = { 3: 'sky-predawn', 4: 'sky-sunrise', 5: 'sky-morning' };
 
-const STAR_GROUPS = [makeStars(36, 7), makeStars(30, 19), makeStars(24, 41)];
-
-function SkyLayer({ index, position }) {
+function SkyLayer({ index, position, later }) {
   // Layer 0 is always shown; layer n fades in as the story reaches chapter n+1
   const opacity = useTransform(position, [index - 1, index], [0, 1]);
+  // Only the one or two skies that can be seen are drawn: not those still
+  // clear, nor those the next one covers completely
+  const visibility = useTransform(position, (at) =>
+    (index === 0 || at > index - 1) && (index === SKIES.length - 1 || at < index + 1) ? 'visible' : 'hidden'
+  );
   return (
     <motion.div
       className="absolute inset-0"
-      style={{ backgroundImage: SKIES[index], opacity: index === 0 ? 1 : opacity }}
-    />
+      style={{ backgroundImage: SKIES[index], opacity: index === 0 ? 1 : opacity, visibility }}
+    >
+      {later && CLOUDS[index] && (
+        <img
+          src={sceneImage(CLOUDS[index])}
+          alt=""
+          decoding="async"
+          fetchpriority="low"
+          draggable="false"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+    </motion.div>
   );
 }
 
 export default function StorySky() {
   const position = useStoryPosition();
-  const starOpacity = useTransform(position, [0, 2.4, 3.4], [1, 1, 0]);
+  const later = useLaterScenes(position);
+  const starsShown = useTransform(position, (at) => (at < 3.5 ? 'visible' : 'hidden'));
+  const starOpacity = useTransform(position, [0, 1, 2, 3, 3.5], [1, 1, 0.75, 0.3, 0]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {SKIES.map((_, index) => (
-        <SkyLayer key={index} index={index} position={position} />
+        <SkyLayer key={index} index={index} position={position} later={later} />
       ))}
 
-      <motion.div className="absolute inset-0" style={{ opacity: starOpacity }}>
-        {STAR_GROUPS.map((stars, group) => (
-          <div key={group} className={`story-twinkle story-twinkle-${group} absolute inset-0`}>
-            {stars.map((star, i) => (
-              <span
-                key={i}
-                className="absolute rounded-full bg-slate-50"
-                style={{
-                  left: `${star.x}%`,
-                  top: `${star.y}%`,
-                  width: `${star.r * 2}px`,
-                  height: `${star.r * 2}px`,
-                  opacity: star.o,
-                }}
-              />
-            ))}
-          </div>
-        ))}
+      <motion.div className="absolute inset-0" style={{ opacity: starOpacity, visibility: starsShown }}>
+        <StarField />
       </motion.div>
 
       <MathMountain />

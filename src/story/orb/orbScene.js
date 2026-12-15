@@ -1,10 +1,8 @@
 import {
   BoxGeometry,
   DodecahedronGeometry,
-  EdgesGeometry,
   Group,
   IcosahedronGeometry,
-  LineSegments,
   Mesh,
   MeshBasicMaterial,
   OctahedronGeometry,
@@ -15,14 +13,15 @@ import {
   TetrahedronGeometry,
   WebGLRenderer,
 } from 'three';
-import { createEdgeMaterial, createGlowMaterial, createOrbMaterial, createSolidMaterial } from './orbMaterials';
+import { createGlowMaterial, createOrbMaterial } from './orbMaterials';
+import { createGlassMaterial, loadPhoto } from './orbGlass';
 import { createWatchdog, followPointerAndTilt, smoothstep } from './orbHelpers';
 
 /**
  * The one WebGL scene: the light in Sir's hands. The canvas covers the hero
  * photo exactly, and the camera is set up so the 3D orb (radius 1) lands on
- * the orb painted in the photo. The five Platonic solids circle it, lit by
- * it. As the photo scrolls up the screen they drift outwards and fade, and
+ * the orb painted in the photo. The five Platonic solids circle it in
+ * clear glass that bends its light (orbGlass.js). As the photo scrolls up the screen they drift outwards and fade, and
  * a drop of light falls from his hands: the light that later lands at the
  * foot of the mountain and climbs it (see walkerPath.js).
  */
@@ -79,28 +78,26 @@ export function createOrbScene(container, { onReady, onFail }) {
   orbGlow.renderOrder = 2;
   scene.add(orbGlow);
 
-  const faceMaterial = keep(createSolidMaterial());
-  const edgeMaterial = keep(createEdgeMaterial());
+  const photo = keep(loadPhoto());
   const solids = SOLIDS.map((def, i) => {
     const geometry = keep(def.make());
+    const glass = keep(createGlassMaterial(geometry, photo));
     const body = new Group();
-    const faces = new Mesh(geometry, faceMaterial);
-    const edges = new LineSegments(keep(new EdgesGeometry(geometry)), edgeMaterial);
+    const faces = new Mesh(geometry, glass);
     faces.renderOrder = 3;
-    edges.renderOrder = 4;
-    body.add(faces, edges);
+    body.add(faces);
     body.rotation.set(i * 0.7, i * 1.3, 0);
     const pivot = new Group();
     pivot.rotation.set(def.tilt[0], 0, def.tilt[1]);
     pivot.add(body);
     tiltGroup.add(pivot);
-    return { ...def, body };
+    return { ...def, body, glass };
   });
 
   // The drop of light that falls from his hands as the visitor scrolls on
   const spark = new Group();
   const sparkCoreMaterial = keep(new MeshBasicMaterial({ color: 0xffffff, transparent: true }));
-  const sparkCore = new Mesh(keep(new SphereGeometry(0.11, 16, 12)), sparkCoreMaterial);
+  const sparkCore = new Mesh(keep(new SphereGeometry(0.06, 16, 12)), sparkCoreMaterial);
   const sparkGlowMaterial = keep(createGlowMaterial([0.75, 0.97, 1.0]));
   const sparkGlow = new Mesh(plane, sparkGlowMaterial);
   sparkGlow.scale.setScalar(1.5);
@@ -150,6 +147,7 @@ export function createOrbScene(container, { onReady, onFail }) {
     const tilt = pointer.update(delta);
     tiltGroup.rotation.set(tilt.x + 0.06 * Math.sin(time * 0.4), tilt.y + 0.08 * Math.sin(time * 0.3), 0);
     orb.rotation.y = time * 0.18;
+    orbMaterial.uniforms.uTime.value = time;
     orbGlowMaterial.uniforms.uStrength.value = 0.62 + 0.14 * Math.sin(time * 1.6);
 
     // How far the visitor has scrolled past the hero: 0 while the orb is in
@@ -162,14 +160,13 @@ export function createOrbScene(container, { onReady, onFail }) {
 
     // Solids drift outwards and fade
     const spread = 1 + 0.3 * leaving;
-    faceMaterial.uniforms.uOpacity.value = 1 - leaving;
-    edgeMaterial.opacity = 0.85 * (1 - leaving);
     for (const solid of solids) {
       solid.angle += solid.speed * delta * (1 + 1.5 * leaving);
       solid.body.position.set(Math.cos(solid.angle) * solid.radius * spread, 0, Math.sin(solid.angle) * solid.radius * spread);
       solid.body.rotation.x += delta * 0.5;
       solid.body.rotation.y += delta * 0.35;
       solid.body.visible = leaving < 1;
+      solid.glass.uniforms.uOpacity.value = 1 - leaving;
     }
 
     // The drop leaves the bottom of the orb and falls between his hands,

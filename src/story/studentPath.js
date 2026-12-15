@@ -1,20 +1,25 @@
+import { STUDENT_FRAMES, showStudentFrame } from './StudentFigure';
+
 /**
  * Where the student is for a given story position (see StudentFigure.jsx):
  * - up to 1.2: standing at the foot of the path, facing the mountain, while
  *   "I can't" is read; the light then lands at their feet
- * - 1.2 → 3.9: following the light up the path, a few steps behind it, with
- *   a small bob for each step
+ * - 1.2 → 3.9: following the light up the path, a few steps behind it. Each
+ *   bit of path is one frame of the walk, so the feet never slide; when the
+ *   scrolling stops they stand and wait
  * - 3.9 → 4.0: the last steps to the summit as the light rises into the sun
  * - from 4.0: on the summit, arms raised: "Now I understand"
- * The figure is pale at night and turns into a dark silhouette as the sky
+ * The figure is moonlit at night and turns into a near silhouette as the sky
  * turns gold behind it.
  */
 const CLIMB_START = 1.2;
 const CLIMB_END = 3.9;
 const ARRIVE = 4.0;
 const LAG = 30;
-const NIGHT = [219, 234, 254];
-const SUNRISE = [28, 15, 6];
+const FRAME_STEP = 4.4; // path units walked for each frame
+const REST_MS = 240;
+
+let restTimer = 0;
 
 function clamp01(x) {
   return Math.min(1, Math.max(0, x));
@@ -23,11 +28,6 @@ function clamp01(x) {
 function smooth(x) {
   const t = clamp01(x);
   return t * t * (3 - 2 * t);
-}
-
-function mix(from, to, amount) {
-  const channel = (i) => Math.round(from[i] + (to[i] - from[i]) * amount);
-  return `rgb(${channel(0)}, ${channel(1)}, ${channel(2)})`;
 }
 
 export function placeStudent(position, { path, student, climbed }) {
@@ -43,16 +43,20 @@ export function placeStudent(position, { path, student, climbed }) {
   along = Math.min(total, Math.max(0, along));
 
   const point = path.getPointAtLength(along);
-  const walking = position > CLIMB_START && position < ARRIVE;
-  const bob = walking ? -1.4 * Math.abs(Math.sin(along / 5)) : 0;
-  student.setAttribute('transform', `translate(${point.x.toFixed(1)} ${(point.y + bob).toFixed(1)})`);
+  const walking = position > CLIMB_START && position < ARRIVE && along > 0;
+  student.setAttribute('transform', `translate(${point.x.toFixed(1)} ${point.y.toFixed(1)})`);
 
-  const cheering = position >= ARRIVE;
-  const stand = student.querySelector('[data-pose="stand"]');
-  const cheer = student.querySelector('[data-pose="cheer"]');
-  if (stand) stand.style.display = cheering ? 'none' : '';
-  if (cheer) cheer.style.display = cheering ? '' : 'none';
+  window.clearTimeout(restTimer);
+  if (position >= ARRIVE) {
+    showStudentFrame(student, STUDENT_FRAMES.cheer);
+  } else if (walking) {
+    showStudentFrame(student, Math.floor(along / FRAME_STEP) % STUDENT_FRAMES.walk);
+    restTimer = window.setTimeout(() => showStudentFrame(student, STUDENT_FRAMES.stand), REST_MS);
+  } else {
+    showStudentFrame(student, STUDENT_FRAMES.stand);
+  }
 
-  student.style.color = mix(NIGHT, SUNRISE, smooth((position - 3.4) / 0.55));
+  const dawn = smooth((position - 3.4) / 0.55);
+  student.querySelector('[data-look="dawn"]')?.setAttribute('opacity', dawn.toFixed(3));
   student.style.opacity = '1';
 }

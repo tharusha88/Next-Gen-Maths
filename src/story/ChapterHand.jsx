@@ -32,9 +32,9 @@ export default function ChapterHand({ t, isSi }) {
               <source type="image/webp" srcSet={portrait.replace(/\.jpe?g$/i, '.webp')} />
               <img
                 src={portrait}
-                alt={isSi ? 'සශික දහනායක' : 'An illustration of Sashika Dahanayake teaching maths'}
-                width="682"
-                height="1024"
+                alt={isSi ? 'සශික දහනායක' : 'Sashika Dahanayake at his desk, smiling'}
+                width="896"
+                height="1200"
                 loading="lazy"
                 className="h-auto w-full"
               />

@@ -27,7 +27,7 @@ const RAW_SITE_CONFIG = {
   // site is served from a sub-folder (GitHub Pages) as well as a domain root.
   // If a photo is missing, the 3D Mathematical Stage is shown instead.
   teacherPhoto: `${import.meta.env.BASE_URL}images/teacher-hero.jpg`,
-  teacherAboutPhoto: `${import.meta.env.BASE_URL}images/teacher-about.jpg`,
+  teacherAboutPhoto: `${import.meta.env.BASE_URL}images/teacher-portrait.jpg`,
 
   // clazz.lk Hybrid LMS Links — update to Sir's dedicated LMS URL when live (e.g. 'https://lms.nextgenmaths.lk' or '/lms')
   lmsLoginUrl: 'https://clazz.lk',
