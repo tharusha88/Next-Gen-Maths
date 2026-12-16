@@ -1,6 +1,6 @@
 {
   "0": "package.json",
-  "1": "ChapterSunrise.jsx",
+  "1": "walkerPath.js",
   "2": "render-ridges.mjs",
   "3": "MathMountain.jsx",
   "4": "Nextgen Maths: UI/UX Audit",
@@ -8,9 +8,8 @@
   "6": "orbScene.js",
   "7": "Nextgen Maths — H.M. Sashika Lakmal Dahanayake",
   "8": "steps",
-  "9": "HeroOrb.jsx",
   "10": "caption-timer.js",
   "11": "encode.py",
   "12": "Captions for Sir's video",
-  "13": "walkerPath.js"
+  "14": "App.jsx"
 }

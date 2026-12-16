@@ -68,7 +68,9 @@ export function useStoryPositionSource() {
 
     const update = () => {
       frame = 0;
-      const viewport = window.innerHeight;
+      // Not window.innerHeight: on phones that changes as the address bar slides
+      // away, which would nudge the sky and the climb in the middle of a scroll
+      const viewport = document.documentElement.clientHeight;
       const probe = window.scrollY + viewport / 2;
       const half = (viewport * BAND) / 2;
       let next = 0;

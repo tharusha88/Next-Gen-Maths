@@ -104,6 +104,10 @@ export function placeWalker(position, { path, walker, trail, lamps, pool, climbe
   trail.setAttribute('opacity', trailOpacity.toFixed(3));
   trail.setAttribute('transform', trailDown ? 'rotate(180)' : '');
   glow?.setAttribute('r', (GLOW_RADIUS * glowScale).toFixed(1));
+  // Only when it has really changed: each new colour repaints the gradients
   const colour = tint(warmth);
-  walker.ownerSVGElement?.querySelectorAll('[data-tint]').forEach((stop) => stop.setAttribute('stop-color', colour));
+  if (walker.dataset.colour !== colour) {
+    walker.dataset.colour = colour;
+    walker.ownerSVGElement?.querySelectorAll('[data-tint]').forEach((stop) => stop.setAttribute('stop-color', colour));
+  }
 }

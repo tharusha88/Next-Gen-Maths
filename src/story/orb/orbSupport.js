@@ -3,7 +3,7 @@
  * photo, which already tells the story. The 3D scene is skipped when:
  * - the visitor asked for less motion,
  * - data saver is on or the connection is 2G/3G,
- * - the phone is very weak (under 2 GB memory or under 4 cores),
+ * - the phone is weak (about 2 GB of memory or less, or under 4 cores),
  * - there is no hardware WebGL 2 (three.js needs it; older Safari and
  *   software renderers lack it),
  * - an earlier attempt this visit ran too slowly.
@@ -23,7 +23,7 @@ function onSlowConnection() {
 function isWeakDevice() {
   const memory = navigator.deviceMemory;
   const cores = navigator.hardwareConcurrency;
-  return (memory !== undefined && memory < 2) || (cores !== undefined && cores < 4);
+  return (memory !== undefined && memory <= 2) || (cores !== undefined && cores < 4);
 }
 
 function hasHardwareWebGL2() {

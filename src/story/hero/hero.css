@@ -1,0 +1,128 @@
+/* The hero's two screens (ChapterLight.jsx, ClassroomSlide.jsx). Imported by
+   index.css into Tailwind's components layer: outside it, Tailwind's reset, as
+   built for older browsers, outranks plain margins and paddings.
+
+   Phones and tablets: Sir above, words below, on both screens. --photo-h is
+   the height of his picture and --words-top where the words start, the same on
+   both, so the dots (HeroControls.jsx) always sit beside the brand line. It is
+   sized so that the headline and the buttons are on the first screen of a phone
+   with its address bar showing (svh). */
+[data-chapter='light'] {
+  --hero-top: 0.5rem;
+  --photo-h: min(40vh, 84vw);
+  --words-top: calc(var(--hero-top) + var(--photo-h) - 0.25rem);
+}
+
+@supports (height: 1svh) {
+  [data-chapter='light'] {
+    --photo-h: min(41svh, 84vw);
+  }
+}
+
+.story-hero-controls {
+  top: calc(var(--words-top) - 0.5rem);
+  right: 1rem;
+}
+
+/* Screen 1. Sir's photo is 824 x 1024 and its last 14% fades away: the words
+   start there. One column, in the order a visitor in a hurry needs. */
+@media (max-width: 1023px) {
+  .story-hero-light {
+    display: flex;
+    flex-direction: column;
+  }
+  .story-hero-light > .story-hero-words {
+    display: contents;
+  }
+  .story-hero-light > .story-hero-words > * {
+    position: relative;
+    z-index: 10;
+  }
+  .story-hero-photo {
+    --full-h: calc((var(--photo-h) - 0.25rem) / 0.86);
+    position: relative;
+    order: -1;
+    align-self: center;
+    height: var(--full-h);
+    width: calc(var(--full-h) * 0.8047);
+    margin-bottom: calc(var(--full-h) * -0.14);
+  }
+  /* Grades and mediums: after the buttons, just above the figures */
+  .story-hero-topline {
+    order: 1;
+    margin-top: 1.5rem;
+  }
+  .story-hero-stats {
+    order: 2;
+  }
+}
+
+/* Screen 2. The picture is 1632 x 908 with Sir 64% across; its own edges are
+   already see-through. Phones and tablets: it is wider than the screen and set
+   so that he stands in the middle. */
+.story-classroom-photo {
+  top: var(--hero-top);
+  left: calc(50% - var(--photo-h) * 1.15);
+  width: calc(var(--photo-h) * 1.797);
+  height: var(--photo-h);
+}
+
+.story-classroom-words {
+  padding-top: calc(var(--photo-h) - 0.25rem);
+}
+
+/* The studio light of screen 1, very faint, behind his shoulders */
+.story-classroom-glow {
+  left: 30%;
+  top: 4%;
+  width: 68%;
+  height: 92%;
+  background: radial-gradient(closest-side, rgba(45, 180, 200, 0.2) 0%, rgba(37, 99, 235, 0.09) 52%, transparent 100%);
+}
+
+/* A phone held sideways: too short for Sir above the words, so he stands
+   beside them, as on wide screens */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) {
+  [data-chapter='light'] {
+    --photo-h: calc(100vh - 5.5rem);
+    --words-top: calc(var(--hero-top) + 0.75rem);
+  }
+  .story-hero-controls {
+    right: calc(42% + 1rem);
+  }
+  .story-hero-light,
+  .story-classroom-words {
+    padding-top: 0.75rem;
+    padding-right: 42%;
+  }
+  .story-hero-photo {
+    --full-h: var(--photo-h);
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
+  .story-classroom-photo {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Wide screens: from under the top bar down to the fold, against the right
+   edge, and never so wide that he reaches the words */
+@media (min-width: 1024px) {
+  .story-hero-controls {
+    top: 1.25rem;
+    right: 2rem;
+  }
+  .story-classroom-photo {
+    --photo-h: min(calc(100vh - 8.5rem), 44.5vw);
+    top: auto;
+    left: auto;
+    right: 0;
+    bottom: calc(100% - 100vh + 5.5rem);
+  }
+  .story-classroom-words {
+    padding-top: 0;
+  }
+}

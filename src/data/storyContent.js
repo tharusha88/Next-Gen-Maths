@@ -26,6 +26,8 @@ const RAW_STORY = {
       whatsapp: 'Join on WhatsApp',
       lms: 'Student LMS',
       scrollHint: 'Scroll to begin the climb',
+      // Second hero screen, under Sir's name
+      classroom: { subject: 'Maths, Grade 6–11', medium: 'English medium' },
     },
     cant: {
       bigLine: '“I can’t.”',
@@ -189,6 +191,7 @@ const RAW_STORY = {
       whatsapp: 'WhatsApp හරහා එක්වන්න',
       lms: 'LMS පිවිසුම',
       scrollHint: 'ගමන අරඹන්න, පහළට යන්න',
+      classroom: { subject: 'ගණිතය, 6–11 ශ්‍රේණි', medium: 'ඉංග්‍රීසි මාධ්‍යය' },
     },
     cant: {
       bigLine: '“මට බැහැ.”',

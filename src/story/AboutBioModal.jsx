@@ -67,7 +67,7 @@ const AboutBioModal = forwardRef(function AboutBioModal({ bio, isSi }, ref) {
       aria-labelledby={titleId}
       className="m-auto max-h-[88vh] max-h-[88dvh] w-[min(92vw,44rem)] rounded-3xl bg-transparent p-0 text-slate-50 outline-none"
     >
-      <div className="relative flex max-h-[88vh] max-h-[88dvh] flex-col overflow-hidden rounded-3xl glass-surface border-cyan-400/25">
+      <div className="relative flex max-h-[88vh] max-h-[88dvh] flex-col overflow-hidden supports-[overflow:clip]:overflow-clip rounded-3xl glass-surface border-cyan-400/25">
         {/* Decorative Ambient Glow & Watermark */}
         <div
           aria-hidden="true"
@@ -85,7 +85,7 @@ const AboutBioModal = forwardRef(function AboutBioModal({ bio, isSi }, ref) {
         <div className="relative z-10 flex shrink-0 items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-8 sm:py-5">
           <div className="flex min-w-0 items-center gap-3.5">
             <picture className="block h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-amber-300/35 shadow-md sm:h-14 sm:w-14">
-              <source type="image/webp" srcSet={portrait.replace(/\.jpe?g$/i, '.webp')} />
+              <source type="image/webp" srcSet={portrait.replace(/\.jpe?g$/i, '-sm.webp')} />
               <img
                 src={portrait}
                 alt={isSi ? 'සශික දහනායක' : 'Sashika Dahanayake'}
@@ -138,7 +138,7 @@ const AboutBioModal = forwardRef(function AboutBioModal({ bio, isSi }, ref) {
                 className={
                   index === 0
                     ? 'text-base font-medium leading-body text-white sm:text-lg'
-                    : 'text-sm leading-body text-slate-200 sm:text-base'
+                    : 'text-base leading-body text-slate-200'
                 }
               >
                 {paragraph}
@@ -164,7 +164,7 @@ const AboutBioModal = forwardRef(function AboutBioModal({ bio, isSi }, ref) {
                 <p
                   key={index}
                   style={{ textWrap: 'pretty' }}
-                  className="text-sm leading-body text-slate-100 sm:text-base"
+                  className="text-base leading-body text-slate-100"
                 >
                   {paragraph}
                 </p>
@@ -182,7 +182,7 @@ const AboutBioModal = forwardRef(function AboutBioModal({ bio, isSi }, ref) {
           <form method="dialog">
             <button
               type="submit"
-              className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/8 px-5 text-sm font-semibold text-slate-100 outline-none transition-colors hover:border-cyan-400/40 hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/8 px-5 text-sm font-semibold text-slate-100 outline-none transition-colors hover:border-cyan-400/40 hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               {bio.closeLabel}
             </button>

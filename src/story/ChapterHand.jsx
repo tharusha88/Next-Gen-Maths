@@ -19,9 +19,9 @@ export default function ChapterHand({ t, isSi }) {
       id="about"
       data-chapter="hand"
       aria-labelledby="hand-title"
-      className="relative z-10 px-6 py-24 sm:px-10 sm:py-32 lg:px-12"
+      className="relative z-10 px-5 py-20 sm:px-10 sm:py-32 short:py-16 lg:px-12"
     >
-      <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 short:grid-cols-[12rem_1fr] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28">
           <Reveal className="relative mx-auto w-full max-w-[15rem] sm:max-w-sm">
             <span
@@ -29,6 +29,12 @@ export default function ChapterHand({ t, isSi }) {
               className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,rgba(253,224,71,0.22),transparent_70%)]"
             />
             <picture className="relative block overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
+              {/* Shown 240px wide on phones: they get the small copy */}
+              <source
+                type="image/webp"
+                media="(max-width: 639px), (max-width: 1023px) and (max-height: 500px)"
+                srcSet={portrait.replace(/\.jpe?g$/i, '-sm.webp')}
+              />
               <source type="image/webp" srcSet={portrait.replace(/\.jpe?g$/i, '.webp')} />
               <img
                 src={portrait}
@@ -42,7 +48,7 @@ export default function ChapterHand({ t, isSi }) {
           </Reveal>
         </div>
 
-        <div className="space-y-10 lg:pt-10">
+        <div className="space-y-8 sm:space-y-10 lg:pt-10">
           <BigLine id="hand-title" isSi={isSi} className="text-4xl text-white sm:text-5xl lg:text-6xl">
             {t.bigLine}
           </BigLine>
@@ -79,7 +85,7 @@ export default function ChapterHand({ t, isSi }) {
             <button
               type="button"
               onClick={() => bioModalRef.current?.open()}
-              className="group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-2xl border border-cyan-400/30 bg-slate-900/70 px-5 py-3 text-sm font-semibold text-cyan-200 shadow-lg backdrop-blur-md outline-none transition-colors hover:border-cyan-300/60 hover:bg-slate-900/95 hover:text-white focus-visible:ring-2 focus-visible:ring-cyan-400 sm:text-base"
+              className="group inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-2xl border border-cyan-400/30 bg-slate-900/70 px-5 py-3 text-sm font-semibold text-cyan-200 shadow-lg md:backdrop-blur-md outline-none transition-colors hover:border-cyan-300/60 hover:bg-slate-900/95 hover:text-white focus-visible:ring-2 focus-visible:ring-cyan-400 sm:text-base"
               style={{ boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)' }}
             >
               <BookOpen aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-300" />

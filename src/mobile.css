@@ -1,0 +1,67 @@
+/* Phones and small tablets: the same look for far less work. Imported by
+   index.css as the last layer, so these rules win over the utility classes.
+
+   A frosted panel (backdrop-filter) makes the phone blur everything behind it
+   again on every frame of a scroll, and the sky behind this page always moves.
+   The panels are nearly solid already, so here they are simply a little more so. */
+@media (max-width: 767px), (max-width: 1023px) and (max-height: 500px) {
+  .glass-surface,
+  .glass-surface-gold,
+  .story-card-dawn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-surface {
+    background: linear-gradient(180deg, rgba(16, 26, 52, 0.88) 0%, rgba(10, 16, 34, 0.93) 100%);
+  }
+
+  .glass-surface-gold {
+    background: linear-gradient(145deg, rgba(62, 47, 36, 0.94) 0%, rgba(11, 18, 36, 0.94) 65%);
+  }
+
+  .story-card-dawn {
+    background: linear-gradient(160deg, rgba(255, 250, 238, 0.95) 0%, rgba(255, 241, 216, 0.93) 100%);
+  }
+
+  /* The top bar: text passes right behind it */
+  .site-bar {
+    background: rgba(9, 15, 33, 0.96);
+  }
+
+  dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: radial-gradient(circle at 50% 30%, rgba(11, 23, 54, 0.95), rgba(3, 6, 16, 0.97));
+  }
+}
+
+/* The sky behind the story is as tall as the screen with the address bar
+   hidden. With "inset: 0" it changed height each time the bar slid away, and
+   the whole scene was resized in the middle of a scroll. */
+.story-sky {
+  height: 100vh;
+  height: 100lvh;
+}
+
+/* A row of cards to swipe through, running to both edges of the screen */
+@media (max-width: 639px) {
+  .swipe-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-row > * {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+}

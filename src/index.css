@@ -1,4 +1,10 @@
 @import "tailwindcss";
+@import "./story/hero/hero.css" layer(components);
+@import "./mobile.css" layer(phone);
+
+/* A phone held sideways: wide, but only about 360px tall. Not a portrait phone
+   with its keyboard open (those are narrower). */
+@custom-variant short (@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px));
 
 /* Design tokens — one type rhythm, one radius scale (rounded-xl 12 · 2xl 16 · 3xl 24 · full) */
 @theme {
@@ -21,12 +27,25 @@
   --leading-heading: 1.3;
 }
 
+/* Phones: the smallest labels one step up, readable at arm's length */
+@media (max-width: 639px) {
+  :root {
+    --text-xs: 0.8125rem;
+  }
+  :root:lang(si) {
+    --text-xs: 0.875rem;
+  }
+}
+
 html {
   background-color: var(--color-bg-canvas);
   color: var(--color-text-primary);
   font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
   font-optical-sizing: auto;
   scroll-padding-block-start: 7.5rem;
+  /* Keep our own text sizes when a phone is turned sideways */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 /* Smooth only once loaded (main.jsx adds the class): while loading it cancels
@@ -42,11 +61,13 @@ dialog:modal {
   overscroll-behavior: contain;
 }
 
-dialog::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-  background: radial-gradient(circle at 50% 30%, rgba(14, 30, 68, 0.82), rgba(3, 6, 16, 0.94));
-  backdrop-filter: blur(16px);
+@layer components {
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: radial-gradient(circle at 50% 30%, rgba(14, 30, 68, 0.82), rgba(3, 6, 16, 0.94));
+    backdrop-filter: blur(16px);
+  }
 }
 
 /*
@@ -71,6 +92,11 @@ dialog::backdrop {
   .font-display-si {
     font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
     letter-spacing: 0;
+  }
+
+  /* A lone Sinhala word on the English page: no web font for it */
+  .font-system-si {
+    font-family: 'Noto Sans Sinhala UI', 'Sinhala Sangam MN', 'Nirmala UI', 'Iskoola Pota', system-ui, sans-serif;
   }
 
   .font-tabular {

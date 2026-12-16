@@ -6,6 +6,14 @@ import { si } from '../utils/astroSinhala';
 
 const DESKTOP_NAV_QUERY = '(min-width: 1280px)';
 
+/**
+ * "සිං" on the English page, in the phone's own Sinhala font: the web font
+ * would be a 150 KB download for this one word.
+ */
+function SinhalaLabel() {
+  return <span className="font-system-si">සිං</span>;
+}
+
 export default function Navbar({ lang, onChangeLang, onReopenGate }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -56,20 +64,25 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
   ];
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 px-3 pt-3 sm:px-8 sm:pt-4 pointer-events-none">
+    // A phone held sideways is only about 360px tall: the bar stays at the top
+    // of the page there instead of covering a fifth of the screen
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 px-3 pt-3 sm:px-8 sm:pt-4 short:relative short:pt-2 pointer-events-none"
+    >
       {/* Same padding in both states so the sticky bar never changes height on scroll */}
       <div
-        className={`pointer-events-auto mx-auto max-w-[90rem] rounded-2xl px-4 py-3 sm:px-6 transition-colors duration-200 ${
+        className={`pointer-events-auto mx-auto max-w-[90rem] rounded-2xl px-3.5 py-2.5 sm:px-6 sm:py-3 short:py-1.5 transition-colors duration-200 ${
           scrolled
-            ? 'glass-surface border-cyan-400/20'
-            : 'border border-white/10 bg-slate-950/55 backdrop-blur-md'
+            ? 'site-bar glass-surface border-cyan-400/20'
+            : 'border border-white/10 bg-slate-950/55 md:backdrop-blur-md'
         }`}
       >
         <div className="flex items-center justify-between gap-3">
           {/* Brand Lockup (shrinks and truncates before anything else is pushed off-screen) */}
           <a
             href="#"
-            className="flex min-w-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl outline-none sm:gap-2.5 focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <span
               aria-hidden="true"
@@ -79,7 +92,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
               ∑
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="block truncate font-display-en text-base font-extrabold tracking-tight text-slate-50 sm:text-lg">
+              <span className="block truncate font-display-en text-[length:min(1rem,4.4vw)] font-extrabold tracking-tight text-slate-50 sm:text-lg">
                 Nextgen <span className="font-bold text-cyan-300">Maths</span>
               </span>
               <span className="block truncate text-xs text-slate-400">
@@ -108,9 +121,9 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
               onClick={() => onChangeLang(otherLang)}
               lang={otherLang}
               aria-label={otherLang === 'si' ? 'සිංහල භාෂාවට මාරු වන්න' : 'Switch to English'}
-              className="sm:hidden inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-white/12 bg-slate-900/85 px-3 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/40 cursor-pointer"
+              className="sm:hidden inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-white/12 bg-slate-900/85 px-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-400/40 cursor-pointer"
             >
-              {otherLang === 'si' ? si('සිං') : 'EN'}
+              {otherLang === 'si' ? <SinhalaLabel /> : 'EN'}
             </button>
 
             {/* Tablet & Desktop: segmented language toggle */}
@@ -128,7 +141,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
                     onClick={() => onChangeLang(code)}
                     aria-pressed={active}
                     lang={code}
-                    className={`relative z-10 inline-flex h-9 min-w-10 items-center justify-center rounded-[10px] px-2.5 font-semibold transition-colors cursor-pointer ${
+                    className={`relative z-10 inline-flex h-10 min-w-11 items-center justify-center rounded-[10px] px-2.5 xl:h-9 xl:min-w-10 font-semibold transition-colors cursor-pointer ${
                       active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -139,7 +152,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
                         className="absolute inset-0 -z-10 rounded-[10px] bg-gradient-quantum"
                       />
                     )}
-                    {code === 'si' ? si('සිං') : 'EN'}
+                    {code === 'si' ? (isSi ? si('සිං') : <SinhalaLabel />) : 'EN'}
                   </button>
                 );
               })}
@@ -148,7 +161,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
                 onClick={onReopenGate}
                 title={isSi ? 'භාෂා තේරීම විවෘත කරන්න' : 'Open language selector'}
                 aria-label={isSi ? 'භාෂා තේරීම් කවුළුව විවෘත කරන්න' : 'Open language selection dialog'}
-                className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-slate-400 transition-colors hover:text-cyan-300 cursor-pointer"
+                className="hidden md:inline-flex h-10 w-11 items-center xl:h-9 xl:w-9 justify-center rounded-[10px] text-slate-400 transition-colors hover:text-cyan-300 cursor-pointer"
               >
                 <Languages aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -159,7 +172,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
               href={SITE_CONFIG.lmsLoginUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-specular bg-gradient-quantum hidden sm:inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 text-sm font-semibold text-white"
+              className="btn-specular bg-gradient-quantum hidden sm:inline-flex h-11 items-center xl:h-10 gap-1.5 whitespace-nowrap rounded-xl px-4 text-sm font-semibold text-white"
             >
               <span>{t.lmsLogin}</span>
               <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 stroke-[2.2]" />
@@ -196,14 +209,14 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="pointer-events-auto absolute inset-x-3 top-full mt-2 grid max-h-[calc(100vh-7rem)] max-h-[calc(100dvh-7rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-2xl border border-cyan-400/20 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-md sm:inset-x-8 xl:hidden"
+              className="pointer-events-auto absolute inset-x-3 top-full mt-2 grid max-h-[calc(100vh-7rem)] max-h-[calc(100dvh-7rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-2xl border border-cyan-400/20 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-md sm:inset-x-8 short:grid-cols-3 short:max-h-[calc(100dvh-5rem)] xl:hidden"
             >
               {navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/8"
+                  className="flex min-h-12 items-center rounded-xl px-3 text-base font-medium text-slate-200 sm:text-sm transition-colors hover:bg-white/8"
                 >
                   {item.label}
                 </a>
@@ -212,7 +225,7 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
                 href={SITE_CONFIG.lmsLoginUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sm:hidden col-span-2 mt-1.5 btn-specular bg-gradient-quantum inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white"
+                className="sm:hidden col-span-2 mt-1.5 btn-specular bg-gradient-quantum inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white"
               >
                 <span>{t.lmsLogin}</span>
                 <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 stroke-[2.2]" />

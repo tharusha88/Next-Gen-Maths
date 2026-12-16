@@ -84,24 +84,24 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
 
   return (
     <div className="relative z-10 flex flex-col items-center text-center">
-      <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-medium text-amber-200">
+      <div className="inline-flex short:hidden items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-medium text-amber-200">
         <Sigma aria-hidden="true" className="w-3.5 h-3.5 text-amber-300" />
         <span>{copy.eyebrow}</span>
       </div>
 
       <h1
         id="lang-gate-heading"
-        className={`mt-4 text-2xl sm:text-3xl text-slate-50 leading-heading ${
+        className={`mt-4 short:mt-0 text-2xl sm:text-3xl short:text-2xl text-slate-50 leading-heading ${
           isSi ? 'astro-display font-bold' : 'font-display-en font-extrabold'
         }`}
       >
         {copy.title}
       </h1>
-      <p id="math-check-prompt" className="mt-2 text-sm text-slate-400 leading-body">
+      <p id="math-check-prompt" className="mt-2 short:mt-0.5 text-sm text-slate-400 leading-body">
         {copy.prompt}
       </p>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-6 flex w-full flex-col items-center">
+      <form onSubmit={handleSubmit} noValidate className="mt-6 short:mt-3 flex w-full flex-col items-center">
         <div
           ref={scope}
           className="flex items-center justify-center gap-3 sm:gap-4 font-math text-4xl sm:text-5xl text-white"
@@ -145,7 +145,7 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
               aria-describedby="math-check-prompt math-check-feedback"
               aria-invalid={isWrong || undefined}
               placeholder="?"
-              className={`relative h-16 w-24 sm:h-20 sm:w-28 rounded-2xl border-2 bg-slate-950/60 text-center font-math text-4xl sm:text-5xl caret-cyan-300 outline-none transition-colors placeholder:text-slate-600 focus-visible:ring-4 ${
+              className={`relative h-16 w-24 sm:h-20 sm:w-28 short:h-14 rounded-2xl border-2 bg-slate-950/60 text-center font-math text-4xl sm:text-5xl caret-cyan-300 outline-none transition-colors placeholder:text-slate-600 focus-visible:ring-4 ${
                 isRight
                   ? 'border-emerald-400 text-emerald-300 ring-emerald-400/25'
                   : isWrong
@@ -168,7 +168,7 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
           id="math-check-feedback"
           role="status"
           aria-live="polite"
-          className={`mt-3 min-h-7 text-sm font-medium ${
+          className={`mt-3 short:mt-1 min-h-7 text-sm font-medium ${
             isRight ? 'text-emerald-300' : isWrong ? 'text-rose-300' : 'text-slate-400'
           }`}
         >
@@ -180,7 +180,7 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
         <button
           type="submit"
           disabled={isRight}
-          className="btn-specular bg-gradient-quantum mt-3 inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-8 text-base font-semibold text-white disabled:opacity-80"
+          className="btn-specular bg-gradient-quantum mt-3 short:mt-1 inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-8 text-base font-semibold text-white disabled:opacity-80"
         >
           <span>{copy.submit}</span>
           <ArrowRight
@@ -190,7 +190,7 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
         </button>
       </form>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 text-sm">
+      <div className="mt-4 short:mt-1 flex flex-wrap items-center justify-center gap-x-6 text-sm">
         <button
           type="button"
           onClick={onBack}

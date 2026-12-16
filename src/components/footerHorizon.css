@@ -1,0 +1,58 @@
+/* The photo behind the footer (FooterHorizon.jsx).
+   --rise: how far it reaches up into the empty sky under the last cards
+   --head: the footer's room above its first row, where the climbers show
+   Padding and max-width are utilities in the JSX: Tailwind's reset, as built for
+   older browsers, outranks plain rules here. */
+.site-footer {
+  --rise: 4.5rem;
+  --head: 8.5rem;
+  --photo: 36rem;
+  --photo-top: 1rem;
+}
+
+.footer-horizon {
+  position: absolute;
+  inset: calc(var(--rise) * -1) 0 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Never a line where the footer starts */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5rem);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 5rem);
+}
+
+/* Centred between the held-out hand and the sun (44% across the photo) */
+.footer-horizon-photo {
+  position: absolute;
+  top: var(--photo-top);
+  left: 50%;
+  width: var(--photo);
+  transform: translateX(-44%);
+}
+
+/* Night falls only at the climbers' feet, just above the first row of text, so
+   they stand clear on top of the footer. From there the words keep the plain navy they had, with only a trace of rock in it */
+.footer-horizon::after {
+  --text: calc(var(--rise) + var(--head));
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(3, 6, 17, 0) calc(var(--text) - 5rem),
+    rgba(3, 6, 17, 0.14) calc(var(--text) - 3.5rem),
+    rgba(3, 6, 17, 0.46) calc(var(--text) - 1.75rem),
+    rgba(3, 6, 17, 0.78) calc(var(--text) - 0.25rem),
+    rgba(3, 6, 17, 0.9) calc(var(--text) + 1.5rem),
+    rgba(3, 6, 17, 0.96) calc(var(--text) + 9rem)
+  );
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    --rise: 5.5rem;
+    --head: 11rem;
+    --photo: 62rem;
+    --photo-top: -1rem;
+  }
+}

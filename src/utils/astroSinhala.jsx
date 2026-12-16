@@ -42,7 +42,12 @@ export function ensureAstroFont() {
   // BASE_URL so the fonts are found when the site is served from a sub-folder
   const fontDir = `${import.meta.env.BASE_URL}fonts/`;
   const faceOptions = { weight: '400', style: 'normal', display: 'block' };
-  const headingFace = new FontFace('Astro11', `url(${fontDir}Astro11.ttf)`, faceOptions);
+  // Half the size as WOFF2; the original TTF is there for very old browsers
+  const headingFace = new FontFace(
+    'Astro11',
+    `url(${fontDir}Astro11.woff2) format('woff2'), url(${fontDir}Astro11.ttf) format('truetype')`,
+    faceOptions,
+  );
 
   loadPromise = Promise.all([headingFace.load(), import('./astroMap.js')])
     .then(([loadedHeading, mod]) => {

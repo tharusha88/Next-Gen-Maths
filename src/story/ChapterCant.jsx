@@ -21,7 +21,7 @@ export default function ChapterCant({ t, isSi }) {
       id="cant"
       data-chapter="cant"
       aria-labelledby="cant-title"
-      className="story-screen relative z-10 flex items-center px-6 py-24 sm:px-10"
+      className="story-screen relative z-10 flex items-center px-5 py-20 sm:px-10 sm:py-24"
     >
       <div ref={ref} className="mx-auto max-w-3xl text-center">
         <BigLine id="cant-title" isSi={isSi} show={shown} className="text-5xl text-white sm:text-7xl lg:text-8xl">
