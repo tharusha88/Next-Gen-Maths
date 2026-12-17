@@ -4,7 +4,7 @@ import { SHOW_REVIEWS } from '../data/storyReviews';
 import { SUMMIT_REACHED, useStoryPosition } from './storyPosition';
 import { BigLine, Reveal } from './StoryParts';
 import SirVideo from './SirVideo';
-import ReviewWall from './ReviewWall';
+import ReviewWall from './reviews/ReviewWall';
 
 /**
  * Chapter 5, Sunrise (gold dawn). The sun clears the summit and the page
@@ -64,8 +64,8 @@ export default function ChapterSunrise({ t, isSi, name }) {
         </div>
 
         {SHOW_REVIEWS && (
-          <div className="mx-auto mt-14 max-w-6xl sm:mt-20">
-            <ReviewWall title={t.reviewsTitle} />
+          <div id="reviews" className="mx-auto mt-14 max-w-6xl sm:mt-20">
+            <ReviewWall title={t.reviewsTitle} t={t.reviews} isSi={isSi} />
           </div>
         )}
       </div>

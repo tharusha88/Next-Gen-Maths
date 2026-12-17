@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "src/components/Navbar.jsx": {
-    "mtime": 1797396857.593874,
-    "seen": 1797399784.6821265,
-    "ast_hash": "84a15940d84edeb9cb895f5663efe48e",
+    "mtime": 1797540710.4593978,
+    "seen": 1797542554.5139217,
+    "ast_hash": "56b4bfc9f24909a5176c057352bafb98",
     "semantic_hash": ""
   },
   "src/components/TimetableSection.jsx": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/data/teacherContent.js": {
-    "mtime": 1797345530.057353,
-    "seen": 1797347868.0067654,
-    "ast_hash": "f289658f9292472d9fd70fa313592e46",
+    "mtime": 1797538207.2897782,
+    "seen": 1797538274.2790146,
+    "ast_hash": "a6cd33e0770d815c2baa651901c0c61f",
     "semantic_hash": ""
   },
   "src/main.jsx": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "vite.config.js": {
-    "mtime": 1797083967.7516236,
-    "seen": 1797084066.415509,
-    "ast_hash": "b3b6da5b94babaf48bdd1e2b10a5c71d",
+    "mtime": 1797543537.1177108,
+    "seen": 1797543578.7966747,
+    "ast_hash": "c1afd05d2d2dea9ad93d749cfe32eac4",
     "semantic_hash": ""
   },
   "README.md": {
@@ -138,15 +138,15 @@
     "semantic_hash": ""
   },
   "src/data/storyContent.js": {
-    "mtime": 1797364000.569012,
-    "seen": 1797364291.3758674,
-    "ast_hash": "b4dd328eba11b07e0fbb10256094d7a6",
+    "mtime": 1797542188.0615838,
+    "seen": 1797542554.5139418,
+    "ast_hash": "af222fa262d94bf398762f9d55c38f04",
     "semantic_hash": ""
   },
   "src/data/storyReviews.js": {
-    "mtime": 1797080417.9251442,
-    "seen": 1797080980.5538762,
-    "ast_hash": "bd2c145e428b29e655aefe3bfaba1523",
+    "mtime": 1797535540.6367438,
+    "seen": 1797535553.6223438,
+    "ast_hash": "5fecd23ad51ee47c404bc06fed5f5361",
     "semantic_hash": ""
   },
   "src/story/ChapterBaseCamp.jsx": {
@@ -174,27 +174,21 @@
     "semantic_hash": ""
   },
   "src/story/ChapterLight.jsx": {
-    "mtime": 1797397114.9563122,
-    "seen": 1797399784.682148,
-    "ast_hash": "47bdfef170f564b08b61c20f9f1022c2",
+    "mtime": 1797543001.425045,
+    "seen": 1797543071.132762,
+    "ast_hash": "43e2bfbafc93a0927bfa96d474203a4f",
     "semantic_hash": ""
   },
   "src/story/ChapterSunrise.jsx": {
-    "mtime": 1797396793.0221865,
-    "seen": 1797399784.6821496,
-    "ast_hash": "19d724c6b868a195649a1fde75d34aa8",
+    "mtime": 1797535218.1439104,
+    "seen": 1797535553.6223655,
+    "ast_hash": "38016951581a382fd3f63d0cf79212a7",
     "semantic_hash": ""
   },
   "src/story/MathMountain.jsx": {
     "mtime": 1797347750.0227191,
     "seen": 1797347868.0068038,
     "ast_hash": "2cb608f4a55a6bfde24329a53d9fe743",
-    "semantic_hash": ""
-  },
-  "src/story/ReviewWall.jsx": {
-    "mtime": 1797396793.0223193,
-    "seen": 1797399784.6821532,
-    "ast_hash": "f5211b22dd46f33578954e0e3fc6aa71",
     "semantic_hash": ""
   },
   "src/story/SirVideo.jsx": {
@@ -558,9 +552,9 @@
     "semantic_hash": ""
   },
   "src/story/hero/ClassroomSlide.jsx": {
-    "mtime": 1797396693.4875002,
-    "seen": 1797399784.6821651,
-    "ast_hash": "6f93daca82d9a446bc847d51ae45ff37",
+    "mtime": 1797543217.7862504,
+    "seen": 1797543359.5065126,
+    "ast_hash": "462b3eebbcc4bd871a7bfb9499ee26ba",
     "semantic_hash": ""
   },
   "src/story/hero/HeroControls.jsx": {
@@ -576,15 +570,9 @@
     "semantic_hash": ""
   },
   "src/story/hero/useHeroSlides.js": {
-    "mtime": 1797365356.2931902,
-    "seen": 1797365872.7566185,
-    "ast_hash": "a34d56c9f88af040396f98d60a53198d",
-    "semantic_hash": ""
-  },
-  "tools/scenery/footer-photo.py": {
-    "mtime": 1797364999.551283,
-    "seen": 1797365106.4385788,
-    "ast_hash": "f039684d5ca69e2c43915d7748062780",
+    "mtime": 1797542188.0615838,
+    "seen": 1797542554.514002,
+    "ast_hash": "d7d026c64e14f2772858ff093861ff68",
     "semantic_hash": ""
   },
   "Sashika resources/10.jpeg": {
@@ -641,12 +629,6 @@
     "ast_hash": "60c6c854e1ba0324ea74b2b54e2f5296",
     "semantic_hash": ""
   },
-  "public/images/footer-climbers.webp": {
-    "mtime": 1797365016.8737485,
-    "seen": 1797365106.4387262,
-    "ast_hash": "cd9cf8caabfb237e330dec77e85fcbe0",
-    "semantic_hash": ""
-  },
   "public/images/hero-classroom.jpg": {
     "mtime": 1797365547.5937746,
     "seen": 1797365872.7568803,
@@ -678,9 +660,9 @@
     "semantic_hash": ""
   },
   "src/components/FooterHorizon.jsx": {
-    "mtime": 1797396857.5998902,
-    "seen": 1797399784.682118,
-    "ast_hash": "f2361fe1b8b5b78eb92acff69c58ee45",
+    "mtime": 1797538209.2845855,
+    "seen": 1797538274.2789967,
+    "ast_hash": "c1bd4def401eb640590a35a5b76cd80d",
     "semantic_hash": ""
   },
   "tools/scenery/hero-classroom.py": {
@@ -702,27 +684,183 @@
     "semantic_hash": ""
   },
   "tools/scenery/phone-sizes.py": {
-    "mtime": 1797396693.2687945,
-    "seen": 1797399784.6822326,
-    "ast_hash": "36dad4a667a8e8b0c874be36fb8bfe71",
-    "semantic_hash": ""
-  },
-  "public/images/footer-climbers-sm.webp": {
-    "mtime": 1797396636.6322904,
-    "seen": 1797399784.6822917,
-    "ast_hash": "46122e1c93fd3772f925cedcb96efcd8",
+    "mtime": 1797542124.9265862,
+    "seen": 1797542554.5140765,
+    "ast_hash": "d42de782700babe9e84e5526a35a3d0e",
     "semantic_hash": ""
   },
   "public/images/hero-classroom-sm.webp": {
-    "mtime": 1797396635.8797717,
-    "seen": 1797399784.6822953,
+    "mtime": 1797538208.3275578,
+    "seen": 1797538274.2791371,
     "ast_hash": "ae817e498773cb3cd5cb6975edc48fdc",
     "semantic_hash": ""
   },
   "public/images/teacher-portrait-sm.webp": {
-    "mtime": 1797396636.7717876,
-    "seen": 1797399784.6823556,
+    "mtime": 1797538209.1879482,
+    "seen": 1797538274.279187,
     "ast_hash": "fd03f20f86a0e157e1df3b4a85d1f06c",
+    "semantic_hash": ""
+  },
+  "src/story/reviews/ReviewWall.jsx": {
+    "mtime": 1797535507.1903305,
+    "seen": 1797535553.6224122,
+    "ast_hash": "a514589e63f99a1e828faa51a5790766",
+    "semantic_hash": ""
+  },
+  "src/story/reviews/ReviewsDialog.jsx": {
+    "mtime": 1797535364.6243138,
+    "seen": 1797535553.6224146,
+    "ast_hash": "3f157fb90f5da00a1034fa59d8f47be2",
+    "semantic_hash": ""
+  },
+  "src/story/reviews/VoiceNote.jsx": {
+    "mtime": 1797535290.6741035,
+    "seen": 1797535553.6224167,
+    "ast_hash": "d222c590c3521009d2bfa5a4644ea88f",
+    "semantic_hash": ""
+  },
+  "src/story/reviews/useLightDismiss.js": {
+    "mtime": 1797535290.7420063,
+    "seen": 1797535553.6224186,
+    "ast_hash": "57fe8e2c2d840078ce2c96ac9c65013f",
+    "semantic_hash": ""
+  },
+  "src/story/reviews/voices.js": {
+    "mtime": 1797543537.1177108,
+    "seen": 1797543578.796622,
+    "ast_hash": "ba8c409039bd9ef1423ebd42764ebfd8",
+    "semantic_hash": ""
+  },
+  "public/images/footer-team-climb-sm.webp": {
+    "mtime": 1797538208.9442413,
+    "seen": 1797538274.2791338,
+    "ast_hash": "417e210366e056ae106e38621c97bdc9",
+    "semantic_hash": ""
+  },
+  "public/images/footer-team-climb.webp": {
+    "mtime": 1797538206.978306,
+    "seen": 1797538274.2791352,
+    "ast_hash": "d2e8dc4b851586f3dcd7a376e188c616",
+    "semantic_hash": ""
+  },
+  "src/components/SinhalaLabel.jsx": {
+    "mtime": 1797538972.452945,
+    "seen": 1797539170.7789724,
+    "ast_hash": "09ca6c871f3d95fdc42e90627a529ef3",
+    "semantic_hash": ""
+  },
+  "src/components/topbar/StarTrail.jsx": {
+    "mtime": 1797540710.2184298,
+    "seen": 1797542554.5139341,
+    "ast_hash": "1ff2cd2b68a219b1d49b3282b395b201",
+    "semantic_hash": ""
+  },
+  "src/components/topbar/TopBar.jsx": {
+    "mtime": 1797540710.4270933,
+    "seen": 1797542554.513937,
+    "ast_hash": "90b005e23276df3042aedf33494c8d04",
+    "semantic_hash": ""
+  },
+  "src/components/topbar/useTopBar.js": {
+    "mtime": 1797540710.3912206,
+    "seen": 1797542554.5139391,
+    "ast_hash": "66447c8e5459b1256ca1963811078d95",
+    "semantic_hash": ""
+  },
+  "src/story/hero/SummitDust.jsx": {
+    "mtime": 1797542578.6599016,
+    "seen": 1797542709.160009,
+    "ast_hash": "ea8f88efced6e12925319107eb9c3e6e",
+    "semantic_hash": ""
+  },
+  "src/story/hero/SummitSlide.jsx": {
+    "mtime": 1797543217.830425,
+    "seen": 1797543359.5065258,
+    "ast_hash": "61e0d2ffa38dfce6ce801c9f7102ff24",
+    "semantic_hash": ""
+  },
+  "tools/scenery/hero-summit.py": {
+    "mtime": 1797542058.3274932,
+    "seen": 1797542554.514069,
+    "ast_hash": "26622654e1785a0ad7982ed91d73f2be",
+    "semantic_hash": ""
+  },
+  "tools/scenery/summit-dust.py": {
+    "mtime": 1797542255.4319644,
+    "seen": 1797542554.5140886,
+    "ast_hash": "bd53c02afc2075df6e152ad553e74f0d",
+    "semantic_hash": ""
+  },
+  "public/images/hero-summit-sm.webp": {
+    "mtime": 1797542131.8306656,
+    "seen": 1797542554.5141413,
+    "ast_hash": "c7e7b79aa46bce414220fca5e2c5e9c6",
+    "semantic_hash": ""
+  },
+  "public/images/hero-summit.jpg": {
+    "mtime": 1797542075.2604795,
+    "seen": 1797542554.5141435,
+    "ast_hash": "2990e117f99acda1f70444a8858e517b",
+    "semantic_hash": ""
+  },
+  "public/images/hero-summit.webp": {
+    "mtime": 1797542075.220348,
+    "seen": 1797542554.5141456,
+    "ast_hash": "032ecfcd37457bd313de7b264cdcc352",
+    "semantic_hash": ""
+  },
+  "public/images/summit/dust-1.webp": {
+    "mtime": 1797542260.3910062,
+    "seen": 1797542554.5142155,
+    "ast_hash": "719c3dbd041671774613894266a2013a",
+    "semantic_hash": ""
+  },
+  "public/images/summit/dust-2.webp": {
+    "mtime": 1797542261.0243034,
+    "seen": 1797542554.5142174,
+    "ast_hash": "62e8263b87e1060aabc44f6e21e618f2",
+    "semantic_hash": ""
+  },
+  "public/images/summit/dust-3.webp": {
+    "mtime": 1797542261.65384,
+    "seen": 1797542554.5142195,
+    "ast_hash": "b8e6576b72f3325fe30f324669eab58c",
+    "semantic_hash": ""
+  },
+  "public/images/summit/letter-a.webp": {
+    "mtime": 1797542258.1692474,
+    "seen": 1797542554.5142214,
+    "ast_hash": "e2c4b685c7ef98f1a09a82debc2909b6",
+    "semantic_hash": ""
+  },
+  "public/images/summit/letter-h.webp": {
+    "mtime": 1797542259.2720327,
+    "seen": 1797542554.5142233,
+    "ast_hash": "86b9ca97a045e712a948d7377fc23f60",
+    "semantic_hash": ""
+  },
+  "public/images/summit/letter-m.webp": {
+    "mtime": 1797542257.6982896,
+    "seen": 1797542554.5142255,
+    "ast_hash": "5996ebd27af9cc38197a79e4c6b1e0ce",
+    "semantic_hash": ""
+  },
+  "public/images/summit/letter-s.webp": {
+    "mtime": 1797542259.758598,
+    "seen": 1797542554.5142272,
+    "ast_hash": "c3984336cf8bda2c8e2f18057f884b7e",
+    "semantic_hash": ""
+  },
+  "public/images/summit/letter-t.webp": {
+    "mtime": 1797542258.7664995,
+    "seen": 1797542554.514229,
+    "ast_hash": "34c67f4efe4ebb9b8243cd3dee50e2f6",
+    "semantic_hash": ""
+  },
+  "public/images/summit/stones.webp": {
+    "mtime": 1797542261.7248902,
+    "seen": 1797542554.5142307,
+    "ast_hash": "6c323c1f6dacd4b45b4aea927d812c0e",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1,39 +1,50 @@
 /* The photo behind the footer (FooterHorizon.jsx).
    --rise: how far it reaches up into the empty sky under the last cards
-   --head: the footer's room above its first row, where the climbers show
+   --head: the footer's room above its first row of text
+   --photo: the photo's width
    Padding and max-width are utilities in the JSX: Tailwind's reset, as built for
    older browsers, outranks plain rules here. */
 .site-footer {
   --rise: 4.5rem;
   --head: 8.5rem;
-  --photo: 36rem;
-  --photo-top: 1rem;
+  --photo: 41rem;
 }
 
 .footer-horizon {
+  --text: calc(var(--rise) + var(--head));
   position: absolute;
   inset: calc(var(--rise) * -1) 0 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   /* Never a line where the footer starts */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5rem);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 5rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6rem);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 6rem);
 }
 
-/* Centred between the held-out hand and the sun (44% across the photo) */
+/* The photo's focus point stands in the middle of the footer, on the first row
+   of text. Every edge fades fully out, so the photo never shows as a box: two
+   fades, kept where both overlap. */
 .footer-horizon-photo {
   position: absolute;
-  top: var(--photo-top);
+  top: var(--text);
   left: 50%;
   width: var(--photo);
-  transform: translateX(-44%);
+  transform: translate(calc(var(--focus-x) * -1), calc(var(--focus-y) * -1));
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 22%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 22%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 100%);
+  mask-composite: intersect;
 }
 
-/* Night falls only at the climbers' feet, just above the first row of text, so
-   they stand clear on top of the footer. From there the words keep the plain navy they had, with only a trace of rock in it */
+/* Night falls just above the first row of text, so what stands there stays
+   clear. From there down the words keep the plain navy they had, with only a
+   trace of the photo in it. */
 .footer-horizon::after {
-  --text: calc(var(--rise) + var(--head));
   content: '';
   position: absolute;
   inset: 0;
@@ -51,8 +62,7 @@
 @media (min-width: 768px) {
   .site-footer {
     --rise: 5.5rem;
-    --head: 11rem;
-    --photo: 62rem;
-    --photo-top: -1rem;
+    --head: 12rem;
+    --photo: 80rem;
   }
 }

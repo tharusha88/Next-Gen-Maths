@@ -12,7 +12,8 @@ from PIL import Image
 # name: (width, quality). Widths are twice the size each one is shown at.
 PICTURES = {
     'hero-classroom': (1088, 70),
-    'footer-climbers': (1152, 70),
+    'hero-summit': (720, 74),
+    'footer-team-climb': (1280, 70),
     'teacher-portrait': (560, 80),
 }
 

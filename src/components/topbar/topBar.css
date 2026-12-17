@@ -1,0 +1,250 @@
+/* The site's top bar (TopBar.jsx). Imported by index.css into the components
+   layer (see hero.css for why). Moves with transform/opacity only.
+
+   Phones and tablets: two rows, the star trail (starTrail.css) below the brand
+   and the languages. From 1024px, and on a phone held sideways: one row. */
+.top-bar {
+  --trail-h: 2.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.top-bar-row {
+  position: relative;
+  display: grid;
+  grid-template: 'brand tools' auto 'trail trail' var(--trail-h) / minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.top-bar-brand {
+  grid-area: brand;
+  z-index: 1;
+  justify-self: start;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem 0.25rem 1.25rem;
+  pointer-events: auto;
+}
+
+.top-bar-tools {
+  grid-area: tools;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.25rem 0.25rem 0;
+  pointer-events: auto;
+}
+
+/* Over the hero there is only sky. Once the page moves, night falls behind the
+   bar, with a horizon line of light along its lower edge. */
+.top-bar-night {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg, #040814 0%, #080f24 100%);
+  box-shadow: 0 14px 30px -14px rgb(2 6 18 / 0.7);
+  transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.top-bar-night::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(34 211 238 / 0.55) 30%, rgb(253 224 71 / 0.4) 75%, transparent);
+}
+
+.top-bar.is-scrolled .top-bar-night {
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .top-bar.is-tucked .top-bar-night {
+    transform: translateY(calc(var(--trail-h) * -1));
+  }
+}
+
+.top-bar-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 0 18px rgb(34 211 238 / 0.35);
+}
+
+/* Both languages side by side; the light slides to the one in use */
+.lang-pill {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: rgb(8 16 38 / 0.6);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    inset 0 1px 6px rgb(0 0 0 / 0.4);
+}
+
+.lang-pill-thumb {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 0 14px rgb(34 211 238 / 0.45);
+  transition: transform 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.lang-pill[data-lang='en'] .lang-pill-thumb {
+  transform: translateX(100%);
+}
+
+.lang-pill button {
+  position: relative;
+  min-width: 2.875rem;
+  border-radius: 999px;
+  color: rgb(203 213 225);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The pill is 36px tall; a thumb gets the full 44 */
+.lang-pill button::after {
+  content: '';
+  position: absolute;
+  inset: -0.25rem 0;
+}
+
+.lang-pill button[aria-pressed='true'] {
+  color: #fff;
+}
+
+/* The two extras of wider screens */
+.top-bar-gate,
+.top-bar-lms {
+  display: none;
+}
+
+.top-bar-gate {
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: rgb(148 163 184);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.top-bar-lms {
+  height: 2.5rem;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .top-bar-gate:hover {
+    color: #67e8f9;
+  }
+  .lang-pill button:hover {
+    color: #fff;
+  }
+}
+
+@media (min-width: 640px) and (min-height: 501px), (min-width: 1024px) {
+  .top-bar-gate,
+  .top-bar-lms {
+    display: inline-flex;
+  }
+  .top-bar-brand {
+    padding: 0.875rem 0.75rem 0.25rem 2.5rem;
+  }
+  .top-bar-tools {
+    padding: 0.875rem 2.5rem 0.25rem 0;
+  }
+}
+
+/* One row. The trail sits in the middle of the screen while there is room. */
+@media (min-width: 1024px), (min-width: 560px) and (max-height: 500px) {
+  .top-bar-row {
+    grid-template: 'brand trail tools' 5.375rem / minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
+    column-gap: 1rem;
+  }
+  .top-bar-tools {
+    justify-self: end;
+  }
+}
+
+/* In line with the words of the hero below. The frosted night is for computers
+   only: see mobile.css. */
+@media (min-width: 1024px) {
+  .top-bar-brand {
+    padding: 0 0 0 max(3rem, calc(50vw - 50rem));
+  }
+  .top-bar-tools {
+    padding: 0 max(3rem, calc(50vw - 50rem)) 0 0;
+  }
+  .top-bar-night {
+    background: linear-gradient(180deg, rgb(4 8 20 / 0.86) 0%, rgb(8 15 36 / 0.8) 100%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+
+/* Small laptops: every link fits without swiping */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .top-bar-row {
+    column-gap: 0.5rem;
+  }
+  .top-bar-gate {
+    display: none;
+  }
+}
+
+/* A phone held sideways is only about 360px tall: the bar stays at the top of
+   the page there instead of covering a fifth of the screen */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) {
+  .top-bar {
+    position: relative;
+  }
+  .top-bar-row {
+    grid-template-rows: 4rem;
+  }
+  .top-bar-brand {
+    padding: 0 0 0 max(1.25rem, min(2.5rem, (100vw - 639px) * 40));
+  }
+  .top-bar-tools {
+    padding: 0 1.25rem 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar *,
+  .top-bar *::before,
+  .top-bar *::after {
+    transition: none;
+  }
+}

@@ -1,30 +1,33 @@
 import React from 'react';
+import { SITE_CONFIG } from '../data/teacherContent';
 import './footerHorizon.css';
 
-// BASE_URL so the photo is found when the site is served from a sub-folder
-const PHOTO = `${import.meta.env.BASE_URL}images/footer-climbers`;
-
 /**
- * The footer's background: the climbers at sunrise, melting up into the sky
- * of the page and down into the footer's navy. Decoration only; the picture
- * is made by tools/scenery/footer-photo.py.
+ * The footer's background: a photo melting up into the sky of the page and
+ * down into the footer's navy. Decoration only. The photo and how it is placed
+ * come from SITE_CONFIG.footerPhoto; the blending is all in the CSS, so any
+ * photo can take its place. Without one the footer is plain navy.
  */
 export default function FooterHorizon() {
+  const photo = SITE_CONFIG.footerPhoto;
   return (
     <div aria-hidden="true" className="footer-horizon">
-      <picture>
-        <source media="(max-width: 767px)" srcSet={`${PHOTO}-sm.webp`} />
-        <img
-          src={`${PHOTO}.webp`}
-          alt=""
-          width="1792"
-          height="1000"
-          loading="lazy"
-          decoding="async"
-          draggable="false"
-          className="footer-horizon-photo max-w-none"
-        />
-      </picture>
+      {photo && (
+        <picture>
+          {photo.small && <source media="(max-width: 767px)" srcSet={photo.small} />}
+          <img
+            src={photo.src}
+            alt=""
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+            className="footer-horizon-photo max-w-none"
+            style={{ '--focus-x': photo.focus.x, '--focus-y': photo.focus.y }}
+          />
+        </picture>
+      )}
     </div>
   );
 }

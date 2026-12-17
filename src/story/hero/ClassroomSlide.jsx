@@ -49,13 +49,13 @@ export default function ClassroomSlide({ t, name, brand, join, isSi, loadPhoto, 
         delay={0.12}
         className="story-classroom-words relative mx-auto flex w-full max-w-[100rem] flex-col items-start lg:min-h-[calc(100vh-9rem)] lg:justify-center"
       >
-        <p className="text-gradient-quantum font-display-en text-xl font-bold sm:text-2xl">{brand}</p>
+        <p className="story-hero-brand text-gradient-quantum font-display-en text-xl font-bold sm:text-2xl">{brand}</p>
         {/* On wide screens the English name takes two lines, like the headline
             on screen 1; the Sinhala name is short enough for one */}
         <h2
           className={`${
             isSi ? 'font-display-si whitespace-nowrap' : 'font-display-en lg:w-min'
-          } mt-2 text-[length:min(2.25rem,10.4vw)] font-extrabold leading-heading text-white sm:text-5xl short:text-4xl lg:mt-5 lg:text-[length:min(5.5rem,5.6vw,12vh)]`}
+          } mt-3.5 text-[length:min(2.25rem,10.4vw)] font-extrabold leading-heading text-white sm:text-5xl short:text-4xl lg:mt-0 lg:text-[length:min(5.5rem,5.6vw,12vh)]`}
         >
           {name}
         </h2>

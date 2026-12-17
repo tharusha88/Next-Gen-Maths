@@ -2,3 +2,7 @@ node_modules
 dist
 # Raw client media (large videos and photos); compressed copies go in public/
 source-media
+# Families' voice recordings: this repository is public. Remove this line once
+# every family has agreed (REVIEWS_CONSENT_CONFIRMED in src/data/storyReviews.js),
+# or the published site will have no sound files.
+src/story/reviews/voices/

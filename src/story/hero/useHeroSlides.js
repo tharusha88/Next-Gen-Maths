@@ -13,8 +13,10 @@ const SWIPE_PX = 50;
  * a link or button, has scrolled away or is in another tab, and always for
  * people who ask for reduced motion (the buttons still work). The section needs
  * touch-action: pan-y, or a swipe right is also the browser's "go back".
+ * `loaded` is how many screens, from the first, have their pictures: the rest
+ * are passed over until they do.
  */
-export function useHeroSlides({ count, ready }) {
+export function useHeroSlides({ count, loaded = count, ready }) {
   const sectionRef = useRef(null);
   const touch = useRef(null);
   const movedAt = useRef(0);
@@ -58,9 +60,9 @@ export function useHeroSlides({ count, ready }) {
   const playing = ready && onScreen && !paused && !busy && !reduceMotion;
   useEffect(() => {
     if (!playing) return undefined;
-    const timer = window.setTimeout(() => show((slide.index + 1) % count), STAY_MS);
+    const timer = window.setTimeout(() => show((slide.index + 1) % loaded), STAY_MS);
     return () => window.clearTimeout(timer);
-  }, [playing, slide.index, count, show]);
+  }, [playing, slide.index, loaded, show]);
 
   const handlers = {
     onPointerOver: (e) => e.pointerType === 'mouse' && setBusy(Boolean(e.target.closest('a, button'))),
@@ -81,5 +83,5 @@ export function useHeroSlides({ count, ready }) {
     },
   };
 
-  return { sectionRef, slide, show, paused, setPaused, canPlay: !reduceMotion, handlers };
+  return { sectionRef, slide, show, onScreen, paused, setPaused, canPlay: !reduceMotion, handlers };
 }

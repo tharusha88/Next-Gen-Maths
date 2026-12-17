@@ -28,6 +28,8 @@ const RAW_STORY = {
       scrollHint: 'Scroll to begin the climb',
       // Second hero screen, under Sir's name
       classroom: { subject: 'Maths, Grade 6–11', medium: 'English medium' },
+      // Third hero screen, Sir on the summit
+      summit: { lines: ['From “I can’t”', 'to “I understand”'], sub: 'We understand the steps, then climb.' },
     },
     cant: {
       bigLine: '“I can’t.”',
@@ -163,6 +165,15 @@ const RAW_STORY = {
       videoButton: 'Watch message',
       videoCaptions: 'Captions',
       reviewsTitle: 'In their own words',
+      reviews: {
+        openAll: 'Read and hear all 12',
+        more: 'Read full review',
+        intro: 'Reviews from 12 students and parents',
+        filters: { all: 'All', students: 'Students', parents: 'Parents' },
+        voices: 'Voice notes',
+        written: 'Written reviews',
+        sources: { letter: 'Handwritten letter', message: 'WhatsApp message', card: 'Thank-you card' },
+      },
     },
     baseCamp: {
       bigLine: 'Your climb starts here.',
@@ -192,6 +203,7 @@ const RAW_STORY = {
       lms: 'LMS පිවිසුම',
       scrollHint: 'ගමන අරඹන්න, පහළට යන්න',
       classroom: { subject: 'ගණිතය, 6–11 ශ්‍රේණි', medium: 'ඉංග්‍රීසි මාධ්‍යය' },
+      summit: { lines: ['“මට බැහැ” සිට', '“මට තේරෙනවා” දක්වා'], sub: 'අපි පියවර තේරුම් අරගෙන ඉහළට නගිනවා.' },
     },
     cant: {
       bigLine: '“මට බැහැ.”',
@@ -336,6 +348,15 @@ const RAW_STORY = {
       videoButton: 'පණිවිඩය නරඹන්න',
       videoCaptions: 'උපසිරැසි සහිතයි',
       reviewsTitle: 'ඔවුන්ගේම වචනවලින්',
+      reviews: {
+        openAll: 'අදහස් 12ම බලන්න',
+        more: 'සම්පූර්ණ අදහස කියවන්න',
+        intro: 'සිසුන් සහ දෙමාපියන් 12 දෙනෙකුගේ අදහස්',
+        filters: { all: 'සියල්ල', students: 'සිසුන්', parents: 'දෙමාපියන්' },
+        voices: 'හඬ පණිවිඩ',
+        written: 'ලිඛිත අදහස්',
+        sources: { letter: 'අතින් ලියූ ලිපියක්', message: 'WhatsApp පණිවිඩයක්', card: 'ස්තූති පතක්' },
+      },
     },
     baseCamp: {
       bigLine: 'ඔබේ ගමන මෙතැනින් අරඹන්න.',

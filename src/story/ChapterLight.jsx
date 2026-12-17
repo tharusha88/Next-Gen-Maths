@@ -7,16 +7,18 @@ import HeroOrb from './orb/HeroOrb';
 import HeroSlide, { HeroLayer } from './hero/HeroSlide';
 import HeroControls from './hero/HeroControls';
 import ClassroomSlide from './hero/ClassroomSlide';
+import SummitSlide from './hero/SummitSlide';
 import HeroStats from './hero/HeroStats';
 import { useHeroSlides } from './hero/useHeroSlides';
 
-const SLIDE_COUNT = 2;
+const SLIDE_COUNT = 3;
 
 /**
  * Chapter 1, The Light (night). Sir holds the light; everything a visitor in
  * a hurry needs is on this first screen. The entrance plays once the language
  * page and maths question are done (`ready`), not hidden behind them.
- * A second screen, Sir in the classroom, glides in from the right (hero/).
+ * Two more screens, Sir in the classroom and Sir on the summit, glide in from
+ * the right (hero/).
  */
 const rise = {
   hidden: { opacity: 0, y: 28 },
@@ -47,8 +49,10 @@ export default function ChapterLight({ t, isSi, ready }) {
 
   // The screens start changing once the second one's photo is there to show
   const [classroomReady, setClassroomReady] = useState(false);
-  const { sectionRef, slide, show, paused, setPaused, canPlay, handlers } = useHeroSlides({
+  const [summitReady, setSummitReady] = useState(false);
+  const { sectionRef, slide, show, onScreen, paused, setPaused, canPlay, handlers } = useHeroSlides({
     count: SLIDE_COUNT,
+    loaded: summitReady ? SLIDE_COUNT : SLIDE_COUNT - 1,
     ready: ready && classroomReady,
   });
 
@@ -92,7 +96,7 @@ export default function ChapterLight({ t, isSi, ready }) {
               variants={rise}
               initial="hidden"
               animate={state}
-              className="text-gradient-quantum font-display-en text-xl font-bold sm:text-2xl"
+              className="story-hero-brand text-gradient-quantum font-display-en text-xl font-bold sm:text-2xl"
             >
               {t.brand}
             </motion.p>
@@ -186,6 +190,20 @@ export default function ChapterLight({ t, isSi, ready }) {
           isSi={isSi}
           loadPhoto={loadClassroom || slide.index === 1}
           onPhotoReady={() => setClassroomReady(true)}
+        />
+      </HeroSlide>
+
+      {/* Its pictures wait for the second screen's */}
+      <HeroSlide index={2} count={SLIDE_COUNT} slide={slide} className="lg:pr-12">
+        <SummitSlide
+          t={t.summit}
+          brand={t.brand}
+          join={t}
+          isSi={isSi}
+          load={classroomReady || slide.index === 2}
+          active={slide.index === 2}
+          moving={onScreen}
+          onReady={() => setSummitReady(true)}
         />
       </HeroSlide>
 

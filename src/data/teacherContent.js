@@ -28,6 +28,17 @@ const RAW_SITE_CONFIG = {
   // If a photo is missing, the 3D Mathematical Stage is shown instead.
   teacherPhoto: `${import.meta.env.BASE_URL}images/teacher-hero.jpg`,
   teacherAboutPhoto: `${import.meta.env.BASE_URL}images/teacher-portrait.jpg`,
+  // The photo behind the footer; `small` is for phones (tools/scenery/phone-sizes.py).
+  // `focus` is the point in the photo, from its left and top, that stands in the
+  // middle of the footer, on its first row of text: here, under the leader's feet.
+  // A new photo needs a new file name: browsers keep the old one for a year.
+  footerPhoto: {
+    src: `${import.meta.env.BASE_URL}images/footer-team-climb.webp`,
+    small: `${import.meta.env.BASE_URL}images/footer-team-climb-sm.webp`,
+    width: 1672,
+    height: 941,
+    focus: { x: '47%', y: '49.5%' },
+  },
 
   // clazz.lk Hybrid LMS Links — update to Sir's dedicated LMS URL when live (e.g. 'https://lms.nextgenmaths.lk' or '/lms')
   lmsLoginUrl: 'https://clazz.lk',
@@ -178,6 +189,7 @@ const RAW_CONTENT = {
       about: 'About',
       philosophy: 'Philosophy',
       offerings: 'Programs',
+      reviews: 'Reviews',
       timetable: 'Timetable',
       institutes: 'Institutes',
       support: '24/7 Support',
@@ -394,6 +406,7 @@ const RAW_CONTENT = {
       about: 'මා පිළිබඳව',
       philosophy: 'දර්ශනය',
       offerings: 'සේවාවන්',
+      reviews: 'අදහස්',
       timetable: 'කාලසටහන',
       institutes: 'ආයතන',
       support: 'WhatsApp සහාය',

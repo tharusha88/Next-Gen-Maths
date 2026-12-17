@@ -24,11 +24,6 @@
     background: linear-gradient(160deg, rgba(255, 250, 238, 0.95) 0%, rgba(255, 241, 216, 0.93) 100%);
   }
 
-  /* The top bar: text passes right behind it */
-  .site-bar {
-    background: rgba(9, 15, 33, 0.96);
-  }
-
   dialog::backdrop {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
