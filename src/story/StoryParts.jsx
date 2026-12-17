@@ -71,7 +71,10 @@ export function BigLine({ id, isSi, tone = 'light', show, className = '', childr
       initial="hidden"
       {...timing}
     >
-      <motion.span variants={riseUp} className="story-rise block">
+      {/* Room for Astro 11's tall and deep glyphs inside the clip that uncovers
+          the line as it rises (the margin cancels the padding). Utilities, not
+          story.css: Tailwind's reset would outrank a plain rule there. */}
+      <motion.span variants={riseUp} className="block px-[0.08em] py-[0.22em] -mx-[0.08em] -my-[0.22em]">
         <motion.span variants={catchLight} className={`story-glint story-glint-${tone}`}>
           {children}
         </motion.span>
@@ -83,12 +86,14 @@ export function BigLine({ id, isSi, tone = 'light', show, className = '', childr
 /** Join on WhatsApp + Student LMS, used at the start and at base camp. */
 export function JoinButtons({ whatsapp, lms, className = '' }) {
   return (
-    <div className={`flex flex-wrap items-center gap-3 sm:gap-4 ${className}`}>
+    // Phones: one full-width button above the other, easy to reach and never
+    // wrapping inside the button. From 480px they sit side by side.
+    <div className={`flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:gap-4 short:gap-3 ${className}`}>
       <a
         href={SITE_CONFIG.contacts.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-specular bg-gradient-whatsapp inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-base font-semibold text-white"
+        className="btn-specular bg-gradient-whatsapp inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-4 max-[349px]:text-[0.9375rem] min-[350px]:px-6 short:px-4 text-base short:text-[0.9375rem] font-semibold text-white"
       >
         <MessageCircle aria-hidden="true" className="h-5 w-5" />
         <span>{whatsapp}</span>
@@ -97,7 +102,7 @@ export function JoinButtons({ whatsapp, lms, className = '' }) {
         href={SITE_CONFIG.lmsLoginUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-6 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+        className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 max-[349px]:text-[0.9375rem] min-[350px]:px-6 short:px-4 text-base short:text-[0.9375rem] font-semibold text-white md:backdrop-blur-md transition-colors hover:bg-white/20"
       >
         <LogIn aria-hidden="true" className="h-5 w-5" />
         <span>{lms}</span>

@@ -2,14 +2,18 @@ import React from 'react';
 import { Phone, Youtube, Facebook, MessageCircle, ExternalLink, MapPin } from 'lucide-react';
 import { CONTENT, SITE_CONFIG } from '../data/teacherContent';
 import { STORY } from '../data/storyContent';
+import FooterHorizon from './FooterHorizon';
 
-// 40 px rows on phones for touch, 32 px from md up to keep the footer compact
-const linkRow = 'inline-flex min-h-10 md:min-h-8 items-center gap-2.5 transition-colors';
+// 44 px rows on phones and tablets for touch, 32 px on computers to keep the
+// footer compact
+const linkRow = 'inline-flex min-h-11 min-w-11 lg:min-h-8 items-center gap-2.5 transition-colors';
 
 export default function Footer({ lang }) {
   const t = CONTENT[lang].footer;
   const nav = CONTENT[lang].nav;
   const year = new Date().getFullYear();
+  // Sinhala headings are in Astro 11, whose thin strokes blur at 14 px
+  const heading = `font-display-en ${lang === 'si' ? 'text-xl lg:text-lg' : 'text-sm'} font-bold text-slate-100`;
 
   const quickLinks = [
     { href: '#about', label: nav.about },
@@ -20,7 +24,8 @@ export default function Footer({ lang }) {
   ];
 
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#030611]/90 backdrop-blur-md pt-8 pb-6 sm:pt-10 px-6 sm:px-10 lg:px-12">
+    <footer className="site-footer relative isolate z-10 pt-(--head) pb-6 px-5 sm:px-10 lg:px-12">
+      <FooterHorizon />
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-white/10">
           {/* Brand Column */}
@@ -51,7 +56,7 @@ export default function Footer({ lang }) {
 
           {/* Quick Links */}
           <nav aria-labelledby="footer-quick-links" className="md:col-span-3 xl:col-span-2 space-y-2">
-            <h2 id="footer-quick-links" className="font-display-en text-sm font-bold text-slate-100">{t.quickLinks}</h2>
+            <h2 id="footer-quick-links" className={heading}>{t.quickLinks}</h2>
             <ul className="grid grid-cols-2 gap-x-6 md:block text-sm text-slate-400">
               {quickLinks.map((item) => (
                 <li key={item.href}>
@@ -66,7 +71,7 @@ export default function Footer({ lang }) {
           {/* Contact + Social: stacked, then side by side on wide screens */}
           <div className="md:col-span-4 xl:col-span-6 space-y-5 xl:space-y-0 xl:grid xl:grid-cols-[auto_1fr] xl:gap-10">
             <div className="space-y-2">
-              <h2 className="font-display-en text-sm font-bold text-slate-100">{t.contactTitle}</h2>
+              <h2 className={heading}>{t.contactTitle}</h2>
               <ul className="text-sm text-slate-300">
                 <li>
                   <a href={`tel:${SITE_CONFIG.contacts.primaryTel}`} className={`${linkRow} font-tabular hover:text-cyan-300`}>
@@ -84,27 +89,27 @@ export default function Footer({ lang }) {
             </div>
 
             <div className="space-y-2">
-              <h2 className="font-display-en text-sm font-bold text-slate-100">{t.socialTitle}</h2>
+              <h2 className={heading}>{t.socialTitle}</h2>
               <ul className="text-sm text-slate-300">
                 <li>
                   <a href={SITE_CONFIG.contacts.youtubeUrl} target="_blank" rel="noopener noreferrer" className={`${linkRow} hover:text-red-400`}>
                     <Youtube aria-hidden="true" className="w-4 h-4 text-red-400 shrink-0" />
                     <span>{t.youtubeLabel}</span>
-                    <ExternalLink aria-hidden="true" className="w-3 h-3 opacity-60" />
+                    <ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0 opacity-60" />
                   </a>
                 </li>
                 <li>
                   <a href={SITE_CONFIG.contacts.facebookUrl} target="_blank" rel="noopener noreferrer" className={`${linkRow} hover:text-blue-400`}>
                     <Facebook aria-hidden="true" className="w-4 h-4 text-blue-400 shrink-0" />
                     <span>{t.facebookLabel}</span>
-                    <ExternalLink aria-hidden="true" className="w-3 h-3 opacity-60" />
+                    <ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0 opacity-60" />
                   </a>
                 </li>
                 <li>
                   <a href={SITE_CONFIG.contacts.whatsappUrl} target="_blank" rel="noopener noreferrer" className={`${linkRow} hover:text-emerald-400`}>
                     <MessageCircle aria-hidden="true" className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>{t.whatsappLabel}</span>
-                    <ExternalLink aria-hidden="true" className="w-3 h-3 opacity-60" />
+                    <ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0 opacity-60" />
                   </a>
                 </li>
               </ul>
@@ -113,7 +118,7 @@ export default function Footer({ lang }) {
                   href={SITE_CONFIG.lmsLoginUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-specular bg-gradient-quantum inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold text-white"
+                  className="btn-specular bg-gradient-quantum inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl lg:min-h-10 px-4 text-sm font-semibold text-white"
                 >
                   <span>{t.enterLms}</span>
                   <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 stroke-[2.2]" />
@@ -136,7 +141,7 @@ export default function Footer({ lang }) {
               href={SITE_CONFIG.poweredByUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 text-sm font-semibold text-cyan-300 hover:bg-cyan-400/20 transition-colors"
+              className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-cyan-400/25 lg:min-h-8 bg-cyan-400/10 px-3 text-sm font-semibold text-cyan-300 hover:bg-cyan-400/20 transition-colors"
             >
               <span>onelms</span>
               <ExternalLink aria-hidden="true" className="w-3 h-3" />

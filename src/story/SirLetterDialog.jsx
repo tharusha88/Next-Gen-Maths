@@ -70,7 +70,7 @@ export default function SirLetterDialog({ isOpen, onClose, letter, isSi }) {
       onClose={onClose}
       className="m-auto max-h-[88vh] max-h-[88dvh] w-[min(94vw,46rem)] rounded-3xl bg-transparent p-0 text-slate-50 outline-none"
     >
-      <div className="relative flex max-h-[88vh] max-h-[88dvh] flex-col overflow-hidden rounded-3xl glass-surface border-amber-300/30">
+      <div className="relative flex max-h-[88vh] max-h-[88dvh] flex-col overflow-hidden supports-[overflow:clip]:overflow-clip rounded-3xl glass-surface border-amber-300/30">
         {/* Warm ambient glow & mathematical watermark */}
         <div
           aria-hidden="true"
@@ -173,7 +173,7 @@ export default function SirLetterDialog({ isOpen, onClose, letter, isSi }) {
           {/* Educator Sign-off */}
           <div className="flex items-center gap-3.5 pt-2">
             <picture className="shrink-0">
-              <source type="image/webp" srcSet={portrait.replace(/\.jpe?g$/i, '.webp')} />
+              <source type="image/webp" srcSet={portrait.replace(/\.jpe?g$/i, '-sm.webp')} />
               <img
                 src={portrait}
                 alt=""
@@ -198,7 +198,7 @@ export default function SirLetterDialog({ isOpen, onClose, letter, isSi }) {
             href={SITE_CONFIG.contacts.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-specular bg-gradient-whatsapp inline-flex min-h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white"
+            className="btn-specular bg-gradient-whatsapp inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white"
           >
             <MessageCircle aria-hidden="true" className="h-4 w-4" />
             <span>{letter.whatsappCta}</span>
@@ -207,7 +207,7 @@ export default function SirLetterDialog({ isOpen, onClose, letter, isSi }) {
           <form method="dialog">
             <button
               type="submit"
-              className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/20 bg-white/8 px-5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-cyan-400 outline-none cursor-pointer"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 bg-white/8 px-5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-cyan-400 outline-none cursor-pointer"
             >
               {letter.closeLabel}
             </button>

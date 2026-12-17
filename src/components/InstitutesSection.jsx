@@ -11,7 +11,7 @@ export default function InstitutesSection({ lang, heading }) {
   return (
     <section
       id="institutes"
-      className="relative z-10 py-6 sm:py-7 lg:py-8 px-6 sm:px-10 lg:px-12"
+      className="relative z-10 py-6 sm:py-7 lg:py-8 px-5 sm:px-10 lg:px-12"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeader
@@ -23,21 +23,22 @@ export default function InstitutesSection({ lang, heading }) {
           isSi={isSi}
         />
 
-        {/* 3 Physical Centers */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        {/* 3 Physical Centers. Phones: the pin stands beside the words, so all
+            three fit on about one screen */}
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6">
           {INSTITUTES.map((inst) => (
             <div
               key={inst.id}
-              className="rounded-3xl p-6 glass-surface border-white/10 hover:border-cyan-400/35 transition-colors flex flex-col"
+              className="rounded-3xl p-5 glass-surface border-white/10 hover:border-cyan-400/35 transition-colors grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 md:flex md:flex-col md:p-6"
             >
               <span
                 aria-hidden="true"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-2xl md:h-11 md:w-11 border border-amber-400/30 bg-amber-400/10 text-amber-300"
               >
                 <MapPin className="w-5 h-5" />
               </span>
 
-              <div className="mt-4">
+              <div className="md:mt-4">
                 <div className="text-xs font-semibold text-cyan-300 mb-1">{inst.mode[lang]}</div>
                 <h3 id={`inst-${inst.id}`} className="text-lg font-bold text-slate-50">
                   {inst.name[lang]}
@@ -45,8 +46,8 @@ export default function InstitutesSection({ lang, heading }) {
                 <p className="text-sm text-slate-400 mt-1">{inst.area[lang]}</p>
               </div>
 
-              <div className="mt-auto pt-6">
-                <div className="pt-3 border-t border-white/10">
+              <div className="col-start-2 mt-1 -mb-2 md:mt-auto md:mb-0 md:pt-6">
+                <div className="md:border-t md:border-white/10 md:pt-3">
                   <a
                     href={inst.mapUrl}
                     target="_blank"
@@ -55,7 +56,7 @@ export default function InstitutesSection({ lang, heading }) {
                     className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
                   >
                     <span>{t.mapBtn}</span>
-                    <ExternalLink aria-hidden="true" className="w-4 h-4" />
+                    <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" />
                   </a>
                 </div>
               </div>

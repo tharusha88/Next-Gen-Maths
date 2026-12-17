@@ -21,7 +21,7 @@ export default function TimetableSection({ lang, heading }) {
   };
 
   return (
-    <section id="timetable" className="relative z-10 py-6 sm:py-7 lg:py-8 px-6 sm:px-10 lg:px-12">
+    <section id="timetable" className="relative z-10 py-6 sm:py-7 lg:py-8 px-5 sm:px-10 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           icon={Calendar}
@@ -32,11 +32,13 @@ export default function TimetableSection({ lang, heading }) {
           isSi={isSi}
         />
 
-        {/* Grade filter: toggle buttons. Padding keeps focus rings clear of the scroll clip. */}
+        {/* Grade filter: toggle buttons. Padding keeps focus rings clear of the
+            scroll clip. On phones the row runs to both edges of the screen, so a
+            cut-off chip reads as "there is more". */}
         <div
           role="group"
           aria-label={isSi ? 'ශ්‍රේණිය අනුව පන්ති පෙරන්න' : 'Filter classes by grade'}
-          className="-mx-1 mb-6 sm:mb-8 flex items-center gap-2.5 overflow-x-auto no-scrollbar px-1 pt-1 pb-3"
+          className="-mx-5 mb-3 flex items-center gap-2 overflow-x-auto overscroll-x-contain no-scrollbar scroll-px-5 px-5 pt-1 pb-3 sm:-mx-1 sm:mb-8 sm:gap-2.5 sm:scroll-px-1 sm:px-1"
         >
           {t.filters.map((tab) => {
             const active = selectedFilter === tab.key;
@@ -72,11 +74,11 @@ export default function TimetableSection({ lang, heading }) {
             : `${filteredClasses.length} ${filteredClasses.length === 1 ? 'class' : 'classes'} shown`}
         </p>
 
-        <div id="timetable-results" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div id="timetable-results" className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {filteredClasses.map((cls) => (
             <div
               key={cls.id}
-              className={`rounded-3xl p-6 flex flex-col transition-colors ${
+              className={`rounded-3xl p-4 sm:p-6 flex flex-col transition-colors ${
                 cls.featured
                   ? 'glass-surface-gold'
                   : 'glass-surface border-white/10 hover:border-cyan-400/35'
@@ -98,7 +100,8 @@ export default function TimetableSection({ lang, heading }) {
                 </span>
               </div>
 
-              <div className="mt-5 space-y-1">
+              {/* Phones: day and time share a line */}
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:mt-5 sm:block sm:space-y-1">
                 <h3 id={`${cls.id}-day`} className="text-xl font-bold text-white">
                   {cls.day[lang]}
                 </h3>
@@ -108,7 +111,7 @@ export default function TimetableSection({ lang, heading }) {
                 </div>
               </div>
 
-              <div className="mt-4 space-y-1 text-sm">
+              <div className="mt-2 text-sm sm:mt-4 sm:space-y-1">
                 <div className="flex items-start gap-2 text-slate-200 font-medium">
                   <MapPin aria-hidden="true" className="w-4 h-4 mt-0.5 text-amber-300 shrink-0" />
                   <span>{cls.location[lang]}</span>
@@ -116,14 +119,14 @@ export default function TimetableSection({ lang, heading }) {
                 <div className="pl-6 text-slate-400">{cls.type[lang]}</div>
               </div>
 
-              <div className="mt-auto pt-6">
-                <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <div className="mt-auto pt-4 sm:pt-6">
+                <div className="flex items-center justify-between gap-x-2 max-[349px]:flex-wrap sm:flex-wrap sm:gap-x-3 sm:gap-y-1 sm:border-t sm:border-white/10 sm:pt-4">
                   <a
                     href={SITE_CONFIG.contacts.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-describedby={`${cls.id}-grade ${cls.id}-day`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl py-2 text-left leading-snug bg-white/8 hover:bg-white/15 border border-white/12 px-3.5 text-sm font-semibold text-slate-100 transition-colors motion-safe:active:scale-[0.96]"
+                    className="inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-xl py-1.5 text-left leading-snug bg-white/8 hover:bg-white/15 border border-white/12 px-2.5 sm:gap-2 sm:px-3.5 text-sm font-semibold text-slate-100 transition-colors motion-safe:active:scale-[0.96]"
                   >
                     <MessageCircle aria-hidden="true" className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>{t.enrollBtn}</span>
@@ -134,10 +137,10 @@ export default function TimetableSection({ lang, heading }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-describedby={`${cls.id}-grade ${cls.id}-day`}
-                    className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-cyan-300 hover:text-cyan-200 transition-colors"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-cyan-300 hover:text-cyan-200 transition-colors"
                   >
                     <span>{t.directionsBtn}</span>
-                    <ExternalLink aria-hidden="true" className="w-3.5 h-3.5" />
+                    <ExternalLink aria-hidden="true" className="w-3.5 h-3.5 max-sm:hidden" />
                   </a>
                 </div>
               </div>
@@ -146,7 +149,7 @@ export default function TimetableSection({ lang, heading }) {
 
           {/* Grades 6–7, Sinhala medium & individual classes are arranged on request */}
           {selectedFilter === 'all' && t.customCard && (
-            <div className="rounded-3xl p-6 flex flex-col border border-dashed border-cyan-400/30 bg-cyan-400/[0.04]">
+            <div className="rounded-3xl p-4 sm:p-6 flex flex-col border border-dashed border-cyan-400/30 bg-cyan-400/[0.04]">
               {/* Compact on purpose: no badge (it repeated the title) and one action,
                   so this card is no taller than the class cards beside it */}
               <h3 className="text-xl font-bold text-white">{t.customCard.title}</h3>
@@ -158,7 +161,7 @@ export default function TimetableSection({ lang, heading }) {
                   href={SITE_CONFIG.contacts.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-specular bg-gradient-whatsapp inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-white"
+                  className="btn-specular bg-gradient-whatsapp flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 sm:inline-flex text-sm font-semibold text-white"
                 >
                   <MessageCircle aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span>{t.customCard.ctaPrimary}</span>

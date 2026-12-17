@@ -36,6 +36,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [ctaInView, setCtaInView] = useState(false);
+  const [storyBuilt, setStoryBuilt] = useState(false); // every chapter and the footer are on the page
 
   // A returning visitor gets the story on the first render, so a refresh or a
   // link like /#timetable finds its place. On a first visit it is built once
@@ -87,7 +88,7 @@ export default function App() {
     });
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, [storyMounted]);
+  }, [storyBuilt]);
 
   const handleSelectLanguage = (chosen) => {
     const valid = chosen === 'si' ? 'si' : 'en';
@@ -135,10 +136,9 @@ export default function App() {
 
         {/* The story: night sky behind, chapters 1–6 in <main> */}
         {storyMounted && (
-          <>
-            <StoryPage lang={lang} ready={gate === null && !loading} />
+          <StoryPage lang={lang} ready={gate === null && !loading} onBuilt={() => setStoryBuilt(true)}>
             <Footer lang={lang} />
-          </>
+          </StoryPage>
         )}
 
         {/* Floating WhatsApp button: after the hero, hidden over base camp and the footer */}
@@ -147,10 +147,10 @@ export default function App() {
             href={SITE_CONFIG.contacts.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-30 btn-specular bg-gradient-whatsapp inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-full px-3.5 text-sm font-semibold text-white shadow-2xl sm:px-5"
+            className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:right-5 z-30 btn-specular bg-gradient-whatsapp inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-full px-3.5 text-sm font-semibold text-white shadow-2xl sm:px-5 short:px-3.5"
           >
             <MessageCircle aria-hidden="true" className="h-5 w-5" />
-            <span className="sr-only sm:not-sr-only">
+            <span className="sr-only sm:not-sr-only short:sr-only">
               {lang === 'si' ? si('WhatsApp සහාය') : 'WhatsApp Support'}
             </span>
           </a>

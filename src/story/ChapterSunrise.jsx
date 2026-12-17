@@ -4,7 +4,7 @@ import { SHOW_REVIEWS } from '../data/storyReviews';
 import { SUMMIT_REACHED, useStoryPosition } from './storyPosition';
 import { BigLine, Reveal } from './StoryParts';
 import SirVideo from './SirVideo';
-import ReviewWall from './ReviewWall';
+import ReviewWall from './reviews/ReviewWall';
 
 /**
  * Chapter 5, Sunrise (gold dawn). The sun clears the summit and the page
@@ -21,7 +21,7 @@ export default function ChapterSunrise({ t, isSi, name }) {
       id="sunrise"
       data-chapter="sunrise"
       aria-labelledby="sunrise-title"
-      className="relative z-10 px-6 pb-24 pt-16 sm:px-10 sm:pb-32 lg:px-12"
+      className="relative z-10 px-5 pb-20 pt-16 sm:px-10 sm:pb-32 lg:px-12"
     >
       <div className="mx-auto max-w-[90rem]">
         {/* Tall enough that the student stands on the summit, in view, for over
@@ -30,7 +30,7 @@ export default function ChapterSunrise({ t, isSi, name }) {
           <motion.div style={{ y: lag }}>
             {/* Capped by the screen's height too: on a short laptop screen the
                 full size would reach down to the student on the summit */}
-            <BigLine tone="dark" id="sunrise-title" isSi={isSi} show={atSummit} className="text-5xl text-[#2a1606] sm:text-[length:min(4.5rem,11vh)] lg:text-[length:min(6rem,11vh)]">
+            <BigLine tone="dark" id="sunrise-title" isSi={isSi} show={atSummit} className="text-[length:min(3rem,13vw)] text-[#2a1606] sm:text-[length:min(4.5rem,11vh)] lg:text-[length:min(6rem,11vh)]">
               {t.bigLine}
             </BigLine>
             <motion.p
@@ -47,8 +47,8 @@ export default function ChapterSunrise({ t, isSi, name }) {
 
         {/* Equal columns with a wide middle: the sun and the student on the
             summit, both at the centre of the screen, show between the cards */}
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-2 lg:gap-40 xl:gap-[22vw] 2xl:gap-88">
-          <Reveal as="figure" className="story-card-dawn rounded-3xl p-7 sm:p-9">
+        <div className="mt-12 grid items-center gap-8 sm:mt-16 sm:gap-12 lg:grid-cols-2 lg:gap-40 xl:gap-[22vw] 2xl:gap-88">
+          <Reveal as="figure" className="story-card-dawn rounded-3xl p-6 sm:p-9">
             <blockquote
               style={{ textWrap: 'pretty' }}
               className={`${isSi ? 'text-lg' : 'font-math text-2xl italic'} leading-body text-[#2a1606]`}
@@ -58,14 +58,14 @@ export default function ChapterSunrise({ t, isSi, name }) {
             <figcaption className="mt-5 text-sm font-semibold text-[#7c4a14]">— {name}</figcaption>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="short:mx-auto short:w-full short:max-w-md">
             <SirVideo title={t.videoTitle} button={t.videoButton} captionsNote={t.videoCaptions} isSi={isSi} />
           </Reveal>
         </div>
 
         {SHOW_REVIEWS && (
-          <div className="mx-auto mt-20 max-w-6xl">
-            <ReviewWall title={t.reviewsTitle} />
+          <div id="reviews" className="mx-auto mt-14 max-w-6xl sm:mt-20">
+            <ReviewWall title={t.reviewsTitle} t={t.reviews} isSi={isSi} />
           </div>
         )}
       </div>

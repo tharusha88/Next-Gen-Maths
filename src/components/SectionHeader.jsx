@@ -2,7 +2,8 @@ import React from 'react';
 
 /**
  * Shared section header: eyebrow chip, H2 on the single heading scale
- * (24 → 30 → 36px; Sinhala gets Astro 11 at +8%), optional intro paragraph.
+ * (24 → 30 → 36px; Sinhala gets Astro 11 at +8%, and 30px on phones, where its
+ * thin strokes are hard to read any smaller), optional intro paragraph.
  */
 export default function SectionHeader({
   icon: Icon,
@@ -24,7 +25,7 @@ export default function SectionHeader({
         style={{ textWrap: 'balance' }}
         className={`${
           isSi ? 'font-display-si' : 'font-display-en'
-        } text-2xl sm:text-3xl lg:text-4xl font-bold leading-heading text-slate-50`}
+        } ${isSi ? 'text-3xl' : 'text-2xl'} sm:text-3xl lg:text-4xl font-bold leading-heading text-slate-50`}
       >
         {titlePre} <span className="text-gradient-quantum">{titleAccent}</span>
       </h2>

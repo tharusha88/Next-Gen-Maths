@@ -64,7 +64,7 @@ export default function StorySky() {
   const starOpacity = useTransform(position, [0, 1, 2, 3, 3.5], [1, 1, 0.75, 0.3, 0]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div aria-hidden="true" className="story-sky pointer-events-none fixed inset-x-0 top-0 z-0 overflow-hidden">
       {SKIES.map((_, index) => (
         <SkyLayer key={index} index={index} position={position} later={later} />
       ))}

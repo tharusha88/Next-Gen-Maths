@@ -155,8 +155,11 @@ export function createOrbScene(container, { onReady, onFail }) {
     // photo itself, so it is the same with the photo beside or below the text.
     const box = container.getBoundingClientRect();
     const orbOnScreen = box.top + ORB.y * box.height;
+    // On phones his photo is at the top of the hero, so the orb is already
+    // high up: it starts leaving from where it rests, never before a scroll.
     const viewport = window.innerHeight;
-    const leaving = smoothstep(0.6 * viewport, 0.15 * viewport, orbOnScreen);
+    const rests = orbOnScreen + window.scrollY;
+    const leaving = smoothstep(Math.min(0.6 * viewport, rests), 0.15 * viewport, orbOnScreen);
 
     // Solids drift outwards and fade
     const spread = 1 + 0.3 * leaving;

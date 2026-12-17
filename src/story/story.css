@@ -104,13 +104,6 @@
   backdrop-filter: blur(14px);
 }
 
-/* Big lines: room for Astro 11's tall and deep glyphs inside the clip that
-   uncovers the line as it rises (the padding is cancelled by the margin) */
-.story-rise {
-  padding: 0.16em 0.08em;
-  margin: -0.16em -0.08em;
-}
-
 /* The light passing across a big line once it has risen. The text is painted
    by its background (a band of light on the text colour), moved by
    framer-motion from right to left. Inline, so on several lines the band
