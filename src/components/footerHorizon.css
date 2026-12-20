@@ -5,8 +5,8 @@
    Padding and max-width are utilities in the JSX: Tailwind's reset, as built for
    older browsers, outranks plain rules here. */
 .site-footer {
-  --rise: 4.5rem;
-  --head: 8.5rem;
+  --rise: 3.75rem;
+  --head: 7.5rem;
   --photo: 41rem;
 }
 
@@ -18,8 +18,8 @@
   overflow: hidden;
   pointer-events: none;
   /* Never a line where the footer starts */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6rem);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 6rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3.75rem);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 3.75rem);
 }
 
 /* The photo's focus point stands in the middle of the footer, on the first row
@@ -61,8 +61,8 @@
 
 @media (min-width: 768px) {
   .site-footer {
-    --rise: 5.5rem;
-    --head: 12rem;
+    --rise: 4.25rem;
+    --head: 11rem;
     --photo: 80rem;
   }
 }

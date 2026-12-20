@@ -11,11 +11,11 @@ import { BigLine, JoinButtons, Reveal } from './StoryParts';
  */
 export default function ChapterBaseCamp({ t, lang, isSi, join }) {
   return (
-    <section data-chapter="base-camp" aria-labelledby="base-camp-title" className="relative z-10 pb-16">
+    <section data-chapter="base-camp" aria-labelledby="base-camp-title" className="relative z-10 pb-10">
       {/* Own blue backing: the sunrise sky is still behind this text as it scrolls in */}
-      <div className="story-camp-head pb-12 pt-24 sm:pb-16 sm:pt-32">
-        <div className="mx-auto max-w-6xl px-5 sm:px-10 lg:px-12">
-          <div className="max-w-3xl space-y-6">
+      <div className="story-camp-head px-5 pb-10 pt-18 sm:px-10 sm:pb-12 sm:pt-24 lg:px-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-3xl space-y-5">
             <BigLine id="base-camp-title" isSi={isSi} className="text-5xl text-white sm:text-6xl lg:text-7xl">
               {t.bigLine}
             </BigLine>
@@ -29,7 +29,7 @@ export default function ChapterBaseCamp({ t, lang, isSi, join }) {
         </div>
       </div>
 
-      <div className="space-y-10">
+      <div>
         <TimetableSection
           lang={lang}
           heading={{ eyebrow: t.chooseGrade, titlePre: t.timetableTitle[0], titleAccent: t.timetableTitle[1] }}

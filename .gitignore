@@ -3,6 +3,6 @@ dist
 # Raw client media (large videos and photos); compressed copies go in public/
 source-media
 # Families' voice recordings: this repository is public. Remove this line once
-# every family has agreed (REVIEWS_CONSENT_CONFIRMED in src/data/storyReviews.js),
-# or the published site will have no sound files.
+# every family has agreed and no recording says a student's name. Until then the
+# published site shows the written reviews only.
 src/story/reviews/voices/

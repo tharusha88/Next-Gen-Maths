@@ -27,9 +27,11 @@ const RAW_STORY = {
       lms: 'Student LMS',
       scrollHint: 'Scroll to begin the climb',
       // Second hero screen, under Sir's name
-      classroom: { subject: 'Maths, Grade 6–11', medium: 'English medium' },
+      classroom: { subject: 'Maths, Grade 6–11', medium: 'English & Sinhala medium' },
       // Third hero screen, Sir on the summit
       summit: { lines: ['From “I can’t”', 'to “I understand”'], sub: 'We understand the steps, then climb.' },
+      // Fourth hero screen, Sir at the wheel: his saying, one entry per line
+      drive: { lines: ['Knowledge Gives You Answers.', 'Intelligence Shows You How.'] },
     },
     cant: {
       bigLine: '“I can’t.”',
@@ -42,10 +44,10 @@ const RAW_STORY = {
       message:
         'My vision is to create a learning environment where every student feels confident, motivated and capable of achieving their full potential in Mathematics.',
       journey:
-        'For more than ten years I worked as a Technical Officer at the University of Peradeniya. Parents and students kept asking me to teach, so I left university service to teach maths full time.',
+        'I have over a decade of professional experience as a Technical Officer at the University of Peradeniya. Parents and students kept asking me to teach, so I left university service to teach maths full time.',
       facts: [
         '7+ years teaching',
-        '10+ years at the University of Peradeniya',
+        'Over a Decade of Professional Experience at the University of Peradeniya',
         'Grade 6–11 · Sinhala & English medium',
       ],
       readMoreBtn: 'Read full biography & vision',
@@ -158,7 +160,8 @@ const RAW_STORY = {
     },
     sunrise: {
       bigLine: '“Now I understand.”',
-      whyTeach: 'That moment, when the steps finally make sense, is why I teach.',
+      whyTeach:
+        'That moment when the steps finally make sense, confusion turns into confidence, and learning becomes a joy.',
       quote:
         'Knowledge is what you acquire; intelligence is how you understand, think and use it. Don\'t just collect knowledge. Learn to think intelligently.',
       videoTitle: 'A message from Sir',
@@ -167,6 +170,9 @@ const RAW_STORY = {
       reviewsTitle: 'In their own words',
       reviews: {
         openAll: 'Read and hear all 12',
+        // Without the voice notes (HAS_VOICES in story/reviews/voices.js)
+        openAllWritten: 'Read all 6 reviews',
+        introWritten: 'Reviews from 6 students and parents',
         more: 'Read full review',
         intro: 'Reviews from 12 students and parents',
         filters: { all: 'All', students: 'Students', parents: 'Parents' },
@@ -202,8 +208,9 @@ const RAW_STORY = {
       whatsapp: 'WhatsApp හරහා එක්වන්න',
       lms: 'LMS පිවිසුම',
       scrollHint: 'ගමන අරඹන්න, පහළට යන්න',
-      classroom: { subject: 'ගණිතය, 6–11 ශ්‍රේණි', medium: 'ඉංග්‍රීසි මාධ්‍යය' },
+      classroom: { subject: 'ගණිතය, 6–11 ශ්‍රේණි', medium: 'ඉංග්‍රීසි සහ සිංහල මාධ්‍ය' },
       summit: { lines: ['“මට බැහැ” සිට', '“මට තේරෙනවා” දක්වා'], sub: 'අපි පියවර තේරුම් අරගෙන ඉහළට නගිනවා.' },
+      drive: { lines: ['දැනුමෙන් පිළිතුරු ලැබේ.', 'බුද්ධියෙන් ඒවා', 'සොයා යන මඟ හෙළි වේ.'] },
     },
     cant: {
       bigLine: '“මට බැහැ.”',
@@ -217,10 +224,10 @@ const RAW_STORY = {
       message:
         'සෑම සිසුවෙකුටම ගණිතය පිළිබඳ ආත්මවිශ්වාසයෙන්, උනන්දුවෙන් සහ තම උපරිම හැකියාවන් කරා ළඟා විය හැකි බවට විශ්වාසයෙන් යුතුව ඉගෙනීමට හැකි පරිසරයක් නිර්මාණය කිරීම මගේ දැක්මයි.',
       journey:
-        'වසර දහයකට වැඩි කාලයක් මම පේරාදෙණිය විශ්වවිද්‍යාලයේ තාක්ෂණික නිලධාරියෙකු ලෙස සේවය කළා. දෙමාපියන් සහ සිසුන් නැවත නැවතත් ඉල්ලා සිටියේ මා ඔවුන්ට උගන්වන ලෙසයි. ඒ නිසා මම විශ්වවිද්‍යාල සේවයෙන් ඉවත් වී පූර්ණ කාලීනව ගණිතය ඉගැන්වීම ආරම්භ කළා.',
+        'දශකයකට වඩා වැඩි කාලයක් මම පේරාදෙණිය විශ්වවිද්‍යාලයේ තාක්ෂණික නිලධාරියෙකු ලෙස සේවය කළා. දෙමාපියන් සහ සිසුන් නැවත නැවතත් ඉල්ලා සිටියේ මා ඔවුන්ට උගන්වන ලෙසයි. ඒ නිසා මම විශ්වවිද්‍යාල සේවයෙන් ඉවත් වී පූර්ණ කාලීනව ගණිතය ඉගැන්වීම ආරම්භ කළා.',
       facts: [
         'වසර 7+ ඉගැන්වීමේ පළපුරුද්ද',
-        'වසර 10+ පේරාදෙණිය සරසවි සේවය',
+        'දශකයකට වඩා වැඩි පේරාදෙණිය සරසවි සේවය',
         '6–11 ශ්‍රේණි · සිංහල සහ English මාධ්‍ය',
       ],
       readMoreBtn: 'සර් පිළිබඳ සම්පූර්ණ විස්තරය සහ දැක්ම',
@@ -341,7 +348,8 @@ const RAW_STORY = {
     },
     sunrise: {
       bigLine: '“දැන් මට තේරෙනවා.”',
-      whyTeach: 'අන්තිමේදී පියවර තේරුම් යන ඒ මොහොත නිසයි මම උගන්වන්නේ.',
+      whyTeach:
+        'පියවරෙන් පියවර සියල්ල අවබෝධ වන විට, අවුල් සහගත බව වෙනුවට ආත්මවිශ්වාසය ඇති වී, ඉගෙනීම සැබෑ සතුටක් බවට පත්වන ඒ සුන්දර මොහොත',
       quote:
         'දැනුම යනු ඔබ ලබා ගන්නා දෙයයි. බුද්ධිමත්භාවය යනු එම දැනුම අවබෝධ කරගනිමින්, සිතමින් සහ නිවැරදිව භාවිත කරමින් කටයුතු කිරීමේ හැකියාවයි. දැනුම රැස් කිරීමෙන් පමණක් සෑහීමකට පත් නොවන්න. බුද්ධිමත්ව සිතීමටත් පුරුදු වන්න.',
       videoTitle: 'සර්ගෙන් පණිවිඩයක්',
@@ -350,6 +358,8 @@ const RAW_STORY = {
       reviewsTitle: 'ඔවුන්ගේම වචනවලින්',
       reviews: {
         openAll: 'අදහස් 12ම බලන්න',
+        openAllWritten: 'අදහස් 6ම බලන්න',
+        introWritten: 'සිසුන් සහ දෙමාපියන් 6 දෙනෙකුගේ අදහස්',
         more: 'සම්පූර්ණ අදහස කියවන්න',
         intro: 'සිසුන් සහ දෙමාපියන් 12 දෙනෙකුගේ අදහස්',
         filters: { all: 'සියල්ල', students: 'සිසුන්', parents: 'දෙමාපියන්' },

@@ -21,7 +21,7 @@ export default function TimetableSection({ lang, heading }) {
   };
 
   return (
-    <section id="timetable" className="relative z-10 py-6 sm:py-7 lg:py-8 px-5 sm:px-10 lg:px-12">
+    <section id="timetable" className="relative z-10 py-5 sm:py-7 px-5 sm:px-10 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           icon={Calendar}
@@ -38,7 +38,7 @@ export default function TimetableSection({ lang, heading }) {
         <div
           role="group"
           aria-label={isSi ? 'ශ්‍රේණිය අනුව පන්ති පෙරන්න' : 'Filter classes by grade'}
-          className="-mx-5 mb-3 flex items-center gap-2 overflow-x-auto overscroll-x-contain no-scrollbar scroll-px-5 px-5 pt-1 pb-3 sm:-mx-1 sm:mb-8 sm:gap-2.5 sm:scroll-px-1 sm:px-1"
+          className="-mx-5 mb-3 flex items-center gap-2 overflow-x-auto overscroll-x-contain no-scrollbar scroll-px-5 px-5 pt-1 pb-3 sm:-mx-1 sm:mb-4 sm:gap-2.5 sm:scroll-px-1 sm:px-1"
         >
           {t.filters.map((tab) => {
             const active = selectedFilter === tab.key;

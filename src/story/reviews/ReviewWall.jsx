@@ -1,8 +1,9 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { ArrowUpRight, AudioLines, Quote } from 'lucide-react';
+import { ArrowUpRight, AudioLines, MessagesSquare, Quote } from 'lucide-react';
 import { REVIEW_PICKS, REVIEWS } from '../../data/storyReviews';
 import { Reveal } from '../StoryParts';
 import ReviewsDialog from './ReviewsDialog';
+import { HAS_VOICES } from './voices';
 import './reviews.css';
 
 // Looked up while drawing, not once up here: code that runs on its own would
@@ -35,6 +36,8 @@ export default function ReviewWall({ title, t, isSi }) {
     lastTapped.current?.focus({ preventScroll: true });
   }, []);
 
+  const OpenIcon = HAS_VOICES ? AudioLines : MessagesSquare;
+
   return (
     <div className="flex flex-col gap-5 sm:grid sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
       <Reveal as="h3" className="story-card-dawn justify-self-start self-start rounded-full px-5 py-2 text-2xl font-bold text-[#2a1606] sm:text-3xl">
@@ -48,8 +51,8 @@ export default function ReviewWall({ title, t, isSi }) {
           aria-haspopup="dialog"
           className="review-open group inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-5 text-base font-semibold text-white outline-none focus-visible:ring-4 focus-visible:ring-amber-300 sm:w-auto"
         >
-          <AudioLines aria-hidden="true" className="h-5 w-5 text-amber-300" />
-          <span>{t.openAll}</span>
+          <OpenIcon aria-hidden="true" className="h-5 w-5 text-amber-300" />
+          <span>{HAS_VOICES ? t.openAll : t.openAllWritten}</span>
         </button>
       </Reveal>
 

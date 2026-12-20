@@ -1,24 +1,20 @@
+import { HAS_VOICES } from '../story/reviews/voices';
+
 /**
- * Every review Sir collected from students and parents, from the Drive folders
- * "Students" and "Parents": six written, six voice notes. Each person is named
- * by first name and batch only. The written ones are complete, in their own
- * words, with only spelling slips put right, and show in English on both
- * language versions of the site. The WhatsApp screenshots themselves stay off
- * the site: they show contact names, photos and other messages.
- *
- * Sir still has to confirm that each family is happy to appear. Until then,
- * the reviews, their voice notes and the "Reviews" link show only while
- * developing (npm run dev), never in a build.
- * Set this to true once every family has said yes.
+ * The reviews Sir collected from students and parents, from the Drive folders
+ * "Students" and "Parents". Students who wrote are not named, nor is a child in
+ * a parent's text: they are "Student" with a grade or batch. Parents keep the
+ * label they came with ("Vishmi's mother"). All are complete, in their own words,
+ * with only spelling slips put right, and show in English on both language
+ * versions of the site. The WhatsApp screenshots themselves stay off the site:
+ * they show contact names, photos and other messages.
  */
-const REVIEWS_CONSENT_CONFIRMED = false;
+export const SHOW_REVIEWS = true;
 
-export const SHOW_REVIEWS = import.meta.env.DEV || REVIEWS_CONSENT_CONFIRMED;
-
-/** Sithumini's climb, from 31 to above 65, runs beside chapter 4. */
+/** One student's climb, from 31 to above 65, runs beside chapter 4. */
 export const FEATURED_REVIEW = {
-  id: 'sithumini',
-  name: 'Sithumini · Grade 11',
+  id: 'student-grade-11',
+  name: 'Student · Grade 11',
   from: 31,
   to: '65+',
   quote:
@@ -28,38 +24,39 @@ export const FEATURED_REVIEW = {
 /** The three on the page at sunrise; each opens the full review. */
 export const REVIEW_PICKS = [
   {
-    id: 'malmi',
+    id: 'student-2025',
     quote:
       'Maths wasn\'t always the easiest subject for me, but he made even the most difficult topics feel so simple and understandable.',
   },
   {
-    id: 'vishmi-mother',
+    id: 'mother-1',
     quote:
       'Sir explains each lesson step by step, gives enough practice and makes sure the child understands the concept, not just memorises it.',
   },
   {
-    id: 'janish-father',
+    id: 'father-1',
     quote:
       'You don\'t just teach them how to solve equations; you teach them how to think logically and stay confident in exams.',
   },
 ];
 
 /**
- * All twelve, shown in the dialog. `from` is the Drive folder they came from;
+ * All of them, shown in the dialog. `from` is the Drive folder they came from;
  * `source` picks a label (letter, message, card) in storyContent.js. Those
- * without `text` sent a voice note: its file is in story/reviews/voices.js.
+ * without `text` sent a voice note: its file is in story/reviews/voices.js, named
+ * without the student too, as the file name shows in the page.
  */
 export const REVIEWS = [
-  { id: 'vishmi', from: 'students', name: 'Vishmi' },
-  { id: 'yasith', from: 'students', name: 'Yasith', detail: '2024 O/L batch' },
-  { id: 'nishadi', from: 'students', name: 'Nishadi' },
-  { id: 'sachila', from: 'students', name: 'Sachila' },
-  { id: 'abdhul', from: 'students', name: 'Abdhul', detail: 'Grade 9' },
-  { id: 'nishadi-parent', from: 'parents', name: 'Nishadi\'s parent' },
+  { id: 'student-voice-1', from: 'students', name: 'Student' },
+  { id: 'student-voice-2', from: 'students', name: 'Student', detail: '2024 O/L batch' },
+  { id: 'student-voice-3', from: 'students', name: 'Student' },
+  { id: 'student-voice-4', from: 'students', name: 'Student' },
+  { id: 'student-voice-5', from: 'students', name: 'Student', detail: 'Grade 9' },
+  { id: 'parent-voice-1', from: 'parents', name: 'Nishadi\'s parent' },
   {
-    id: 'malmi',
+    id: 'student-2025',
     from: 'students',
-    name: 'Malmi',
+    name: 'Student',
     detail: '2025 O/L batch',
     source: 'message',
     text: [
@@ -69,19 +66,19 @@ export const REVIEWS = [
     ],
   },
   {
-    id: 'vishmi-mother',
+    id: 'mother-1',
     from: 'parents',
     name: 'Vishmi\'s mother',
     source: 'message',
     text: [
-      'Sir, thank you so much for your support. My child Vishmi has improved a lot in maths after joining your class.',
+      'Sir, thank you so much for your support. My child has improved a lot in maths after joining your class.',
       'Sir explains each lesson step by step, gives enough practice and makes sure the child understands the concept, not just memorises it.',
       'Also Sir gives plenty of O/L past paper practice. My child\'s marks have improved a lot and she is no longer afraid of maths.',
       'Sir also communicates well with parents about progress. Highly recommended for maths classes.',
     ],
   },
   {
-    id: 'janish-father',
+    id: 'father-1',
     from: 'parents',
     name: 'Janish\'s father',
     detail: '2025 O/L batch',
@@ -92,9 +89,9 @@ export const REVIEWS = [
     ],
   },
   {
-    id: 'senith',
+    id: 'student-2026',
     from: 'students',
-    name: 'Senith',
+    name: 'Student',
     detail: 'Batch of 2026',
     source: 'letter',
     text: [
@@ -104,7 +101,7 @@ export const REVIEWS = [
     ],
   },
   {
-    id: 'abdhul-mother',
+    id: 'mother-2',
     from: 'parents',
     name: 'Abdhul\'s mother',
     detail: 'Grade 9',
@@ -115,9 +112,9 @@ export const REVIEWS = [
     ],
   },
   {
-    id: 'sithumini',
+    id: 'student-grade-11',
     from: 'students',
-    name: 'Sithumini',
+    name: 'Student',
     detail: 'Grade 11',
     source: 'letter',
     text: [
@@ -128,4 +125,4 @@ export const REVIEWS = [
       'I am truly happy that I met Sir. Otherwise I would still have had the mentality of just passing maths with an S somehow. But now I have the mentality and confidence that I want only an A for maths. Also now I am almost addicted to doing maths.',
     ],
   },
-];
+].filter((review) => review.text || HAS_VOICES);

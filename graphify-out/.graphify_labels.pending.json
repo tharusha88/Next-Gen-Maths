@@ -1,10 +1,9 @@
 {
   "0": "package.json",
-  "1": "StoryPage.jsx",
   "2": "render-ridges.mjs",
   "3": "MathMountain.jsx",
   "4": "Nextgen Maths: UI/UX Audit",
-  "5": "react",
+  "5": "ChapterLight.jsx",
   "6": "orbScene.js",
   "7": "Nextgen Maths — H.M. Sashika Lakmal Dahanayake",
   "8": "steps",
@@ -12,5 +11,6 @@
   "10": "caption-timer.js",
   "11": "encode.py",
   "12": "Captions for Sir's video",
+  "13": "astroSinhala.jsx",
   "14": "ReviewsDialog.jsx"
 }

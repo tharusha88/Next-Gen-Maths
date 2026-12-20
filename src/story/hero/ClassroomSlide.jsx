@@ -47,7 +47,7 @@ export default function ClassroomSlide({ t, name, brand, join, isSi, loadPhoto, 
       <HeroLayer
         drift={9}
         delay={0.12}
-        className="story-classroom-words relative mx-auto flex w-full max-w-[100rem] flex-col items-start lg:min-h-[calc(100vh-9rem)] lg:justify-center"
+        className="story-classroom-words relative mx-auto flex w-full max-w-[100rem] flex-col items-start lg:min-h-[calc(100vh-12rem)] lg:justify-center"
       >
         <p className="story-hero-brand text-gradient-quantum font-display-en text-xl font-bold sm:text-2xl">{brand}</p>
         {/* On wide screens the English name takes two lines, like the headline

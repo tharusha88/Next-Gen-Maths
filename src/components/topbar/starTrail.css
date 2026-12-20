@@ -155,12 +155,18 @@
 
 @media (min-width: 1024px) and (max-width: 1279px) {
   .star-trail a {
-    padding-inline: 0.5rem;
+    padding-inline: 0.3125rem;
     font-size: 0.8125rem;
   }
 }
 
 @media (min-width: 1280px) {
+  .star-trail a {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (min-width: 1400px) {
   .star-trail a {
     padding-inline: 1rem;
   }

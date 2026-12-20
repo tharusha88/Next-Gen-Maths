@@ -8,17 +8,18 @@ import HeroSlide, { HeroLayer } from './hero/HeroSlide';
 import HeroControls from './hero/HeroControls';
 import ClassroomSlide from './hero/ClassroomSlide';
 import SummitSlide from './hero/SummitSlide';
+import DriveSlide from './hero/DriveSlide';
 import HeroStats from './hero/HeroStats';
 import { useHeroSlides } from './hero/useHeroSlides';
 
-const SLIDE_COUNT = 3;
+const SLIDE_COUNT = 4;
 
 /**
  * Chapter 1, The Light (night). Sir holds the light; everything a visitor in
  * a hurry needs is on this first screen. The entrance plays once the language
  * page and maths question are done (`ready`), not hidden behind them.
- * Two more screens, Sir in the classroom and Sir on the summit, glide in from
- * the right (hero/).
+ * Three more screens, Sir in the classroom, on the summit and at the wheel,
+ * glide in from the right (hero/).
  */
 const rise = {
   hidden: { opacity: 0, y: 28 },
@@ -50,9 +51,10 @@ export default function ChapterLight({ t, isSi, ready }) {
   // The screens start changing once the second one's photo is there to show
   const [classroomReady, setClassroomReady] = useState(false);
   const [summitReady, setSummitReady] = useState(false);
+  const [driveReady, setDriveReady] = useState(false);
   const { sectionRef, slide, show, onScreen, paused, setPaused, canPlay, handlers } = useHeroSlides({
     count: SLIDE_COUNT,
-    loaded: summitReady ? SLIDE_COUNT : SLIDE_COUNT - 1,
+    loaded: summitReady ? (driveReady ? 4 : 3) : 2,
     ready: ready && classroomReady,
   });
 
@@ -197,13 +199,23 @@ export default function ChapterLight({ t, isSi, ready }) {
       <HeroSlide index={2} count={SLIDE_COUNT} slide={slide} className="lg:pr-12">
         <SummitSlide
           t={t.summit}
-          brand={t.brand}
           join={t}
           isSi={isSi}
           load={classroomReady || slide.index === 2}
           active={slide.index === 2}
           moving={onScreen}
           onReady={() => setSummitReady(true)}
+        />
+      </HeroSlide>
+
+      <HeroSlide index={3} count={SLIDE_COUNT} slide={slide} className="lg:pr-12">
+        <DriveSlide
+          t={t.drive}
+          join={t}
+          isSi={isSi}
+          load={summitReady || slide.index === 3}
+          moving={onScreen && slide.index === 3}
+          onReady={() => setDriveReady(true)}
         />
       </HeroSlide>
 
@@ -222,7 +234,7 @@ export default function ChapterLight({ t, isSi, ready }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: shown ? 1 : 0 }}
         transition={{ delay: 1.1, duration: 0.6 }}
-        className="absolute bottom-5 left-1/2 z-20 inline-flex min-h-11 -translate-x-1/2 flex-col items-center gap-1 whitespace-nowrap px-4 text-xs font-medium text-slate-300 hover:text-white sm:text-sm"
+        className="absolute bottom-5 left-1/2 lg:left-[40%] z-20 inline-flex min-h-11 -translate-x-1/2 flex-col items-center gap-1 whitespace-nowrap px-4 text-xs font-medium text-slate-300 hover:text-white sm:text-sm"
       >
         <span>{t.scrollHint}</span>
         <ChevronDown aria-hidden="true" className="story-hint-arrow h-5 w-5" />

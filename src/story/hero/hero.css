@@ -127,14 +127,16 @@
     right: 0;
     bottom: calc(100% - 100vh + 5.5rem);
   }
-  /* Screens 2 and 3: the brand stands high up, level with screen 1's, and the
-     rest is centred below it. The padding keeps the two apart on low screens. */
+  /* Screens 2 to 4: the brand stands just under the top bar, level with the
+     slide controls, and the rest is centred below it. The padding keeps the two apart on low screens. */
   .story-classroom-words {
-    padding-top: 5.5rem;
+    padding-top: 3rem;
+    /* Taller screens: lifts the words, so the room goes below them, not above */
+    padding-bottom: max(0px, calc((100vh - 40rem) * 0.8));
   }
   .story-classroom-words > .story-hero-brand {
     position: absolute;
-    top: 3.375rem;
+    top: 0.125rem;
     left: 0;
   }
 }

@@ -21,12 +21,12 @@ export default function ChapterSunrise({ t, isSi, name }) {
       id="sunrise"
       data-chapter="sunrise"
       aria-labelledby="sunrise-title"
-      className="relative z-10 px-5 pb-20 pt-16 sm:px-10 sm:pb-32 lg:px-12"
+      className="relative z-10 px-5 pb-(--chapter-pad) pt-12 sm:px-10 sm:pt-16 lg:px-12"
     >
       <div className="mx-auto max-w-[90rem]">
         {/* Tall enough that the student stands on the summit, in view, for over
             half a screen of scrolling before Sir's quote and video cover it */}
-        <div className="mx-auto min-h-[calc(120vh-8rem)] max-w-3xl text-center">
+        <div className="mx-auto min-h-[calc(114vh-8rem)] lg:min-h-[calc(104vh-8rem)] max-w-3xl text-center">
           <motion.div style={{ y: lag }}>
             {/* Capped by the screen's height too: on a short laptop screen the
                 full size would reach down to the student on the summit */}
@@ -38,7 +38,7 @@ export default function ChapterSunrise({ t, isSi, name }) {
               animate={atSummit ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ type: 'spring', duration: 0.8, bounce: 0, delay: atSummit ? 0.35 : 0 }}
               style={{ textWrap: 'balance' }}
-              className="mt-6 text-xl font-semibold leading-body text-[#4a2a0c] sm:text-2xl"
+              className={`mt-4 ${isSi ? 'text-base' : 'text-lg'} font-semibold leading-body text-[#4a2a0c] sm:mt-6 sm:text-[length:min(1.5rem,3.2vh)]`}
             >
               {t.whyTeach}
             </motion.p>
@@ -47,7 +47,7 @@ export default function ChapterSunrise({ t, isSi, name }) {
 
         {/* Equal columns with a wide middle: the sun and the student on the
             summit, both at the centre of the screen, show between the cards */}
-        <div className="mt-12 grid items-center gap-8 sm:mt-16 sm:gap-12 lg:grid-cols-2 lg:gap-40 xl:gap-[22vw] 2xl:gap-88">
+        <div className="mt-8 grid items-center gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-40 xl:gap-[22vw] 2xl:gap-88">
           <Reveal as="figure" className="story-card-dawn rounded-3xl p-6 sm:p-9">
             <blockquote
               style={{ textWrap: 'pretty' }}
@@ -64,7 +64,7 @@ export default function ChapterSunrise({ t, isSi, name }) {
         </div>
 
         {SHOW_REVIEWS && (
-          <div id="reviews" className="mx-auto mt-14 max-w-6xl sm:mt-20">
+          <div id="reviews" className="mx-auto mt-(--block-gap) max-w-6xl">
             <ReviewWall title={t.reviewsTitle} t={t.reviews} isSi={isSi} />
           </div>
         )}

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, MessageCircle, PenLine, X } from 'lucide-react';
 import { REVIEWS } from '../../data/storyReviews';
 import { useLightDismiss } from './useLightDismiss';
-import { VOICES } from './voices';
+import { HAS_VOICES, VOICES } from './voices';
 import VoiceNote from './VoiceNote';
 
 const SOURCE_ICONS = { letter: PenLine, message: MessageCircle, card: Mail };
@@ -75,7 +75,7 @@ export default function ReviewsDialog({ opened, onClose, title, t, isSi }) {
               >
                 {title}
               </h2>
-              <p className="mt-1 text-sm font-medium leading-snug text-[#7c4a14] short:hidden">{t.intro}</p>
+              <p className="mt-1 text-sm font-medium leading-snug text-[#7c4a14] short:hidden">{HAS_VOICES ? t.intro : t.introWritten}</p>
             </div>
 
             <div role="group" aria-label={isSi ? 'අදහස් තෝරන්න' : 'Filter reviews'} className="reviews-filter col-span-2 row-start-2 flex rounded-full p-1 md:col-span-1 md:row-start-auto">
@@ -121,8 +121,8 @@ export default function ReviewsDialog({ opened, onClose, title, t, isSi }) {
             aria-labelledby="reviews-dialog-title"
             className="reviews-scroll relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-8 pt-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-700 sm:px-8"
           >
-            <h3 className="text-base font-bold text-[#7c4a14]">{t.voices}</h3>
-            <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {HAS_VOICES && <h3 className="text-base font-bold text-[#7c4a14]">{t.voices}</h3>}
+            {HAS_VOICES && <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {voices.map((review, i) => (
                 <li key={review.id} style={{ '--n': i }} className="review-rise min-w-0">
                   <VoiceNote
@@ -136,9 +136,9 @@ export default function ReviewsDialog({ opened, onClose, title, t, isSi }) {
                   />
                 </li>
               ))}
-            </ul>
+            </ul>}
 
-            <h3 className="mt-7 text-base font-bold text-[#7c4a14]">{t.written}</h3>
+            <h3 className={`${HAS_VOICES ? 'mt-7 ' : ''}text-base font-bold text-[#7c4a14]`}>{t.written}</h3>
             <ul className="mt-3 gap-4 md:columns-2">
               {written.map((review, i) => (
                 <li

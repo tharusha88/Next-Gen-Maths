@@ -1,0 +1,53 @@
+/* Hero screen 4 (DriveSlide.jsx): Sir at the wheel. His pictures are 1440 x
+   720 and their own edges are already see-through. Imported by index.css into
+   the components layer, like hero.css, whose --photo-h it uses.
+
+   Phones and tablets: the picture is wider than the screen, set so that both
+   his face and the city in the window show. */
+.story-drive-photo {
+  --drive-w: calc(var(--photo-h) * 2);
+  top: var(--hero-top);
+  left: calc(50% - var(--drive-w) * 0.565);
+  width: var(--drive-w);
+  height: var(--photo-h);
+}
+
+/* A phone held sideways: beside the words, as in hero.css */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) {
+  .story-drive-photo {
+    --drive-w: 56vw;
+    top: calc(var(--hero-top) + 1rem);
+    left: auto;
+    right: -5vw;
+    height: calc(var(--drive-w) / 2);
+  }
+}
+
+/* Wide screens: right of the words, its faded end a little past the edge */
+@media (min-width: 1024px) {
+  .story-drive-photo {
+    --drive-w: min(62vw, calc((100vh - 9rem) * 2));
+    top: calc((100vh - 5.5rem - var(--drive-w) / 2) / 2 + 1rem);
+    left: auto;
+    right: -5vw;
+    height: calc(var(--drive-w) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drive-city {
+    animation: drive-by 24s ease-in-out infinite alternate;
+  }
+  .drive-city.is-resting {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes drive-by {
+  from {
+    transform: translateX(-1.6%);
+  }
+  to {
+    transform: translateX(1.6%);
+  }
+}

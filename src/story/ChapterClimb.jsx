@@ -47,10 +47,10 @@ export default function ChapterClimb({ t, isSi }) {
       id="philosophy"
       data-chapter="climb"
       aria-labelledby="climb-title"
-      className="relative z-10 px-5 py-20 sm:px-10 sm:py-32 short:py-16 lg:px-12"
+      className="relative z-10 px-5 py-(--chapter-pad) sm:px-10 lg:px-12"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="max-w-3xl space-y-6">
+        <div className="max-w-3xl space-y-5">
           <BigLine id="climb-title" isSi={isSi} className="text-5xl text-white sm:text-6xl lg:text-7xl">
             {t.bigLine}
           </BigLine>
@@ -82,9 +82,9 @@ export default function ChapterClimb({ t, isSi }) {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-8 sm:mt-14 sm:gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+        <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
           {/* The three steps, joined by a line that draws with the scroll */}
-          <ol ref={stepsRef} className="relative space-y-4 pl-12 sm:space-y-6 sm:pl-16">
+          <ol ref={stepsRef} className="relative space-y-4 pl-12 sm:space-y-5 sm:pl-16">
             <span aria-hidden="true" className="absolute bottom-6 left-[1.1875rem] top-6 w-0.5 rounded-full bg-white/15 sm:left-6" />
             <motion.span
               aria-hidden="true"
@@ -121,7 +121,7 @@ export default function ChapterClimb({ t, isSi }) {
         </div>
 
         {/* What helps you climb (Learning Opportunities & Student Support) */}
-        <div id="programs" className="mt-14 sm:mt-20">
+        <div id="programs" className="mt-(--block-gap)">
           <div className="max-w-3xl space-y-2.5">
             <Reveal as="h3" className="text-2xl font-bold text-white sm:text-3xl">
               {t.helpTitle}

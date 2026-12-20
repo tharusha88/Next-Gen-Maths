@@ -11,7 +11,7 @@ export default function InstitutesSection({ lang, heading }) {
   return (
     <section
       id="institutes"
-      className="relative z-10 py-6 sm:py-7 lg:py-8 px-5 sm:px-10 lg:px-12"
+      className="relative z-10 py-5 sm:py-7 px-5 sm:px-10 lg:px-12"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeader

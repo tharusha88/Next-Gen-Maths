@@ -24,7 +24,9 @@ export default function Footer({ lang }) {
   ];
 
   return (
-    <footer className="site-footer relative isolate z-10 pt-(--head) pb-6 px-5 sm:px-10 lg:px-12">
+    // "Contact us" in the top bar leads here; phones skip most of the photo, so
+    // that the numbers are on the screen too
+    <footer id="contact" className="site-footer max-md:-scroll-mt-24 short:-scroll-mt-40 relative isolate z-10 pt-(--head) pb-6 px-5 sm:px-10 lg:px-12">
       <FooterHorizon />
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-white/10">
@@ -54,8 +56,8 @@ export default function Footer({ lang }) {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <nav aria-labelledby="footer-quick-links" className="md:col-span-3 xl:col-span-2 space-y-2">
+          {/* Quick Links: below the contact details on phones */}
+          <nav aria-labelledby="footer-quick-links" className="max-sm:order-last md:col-span-3 xl:col-span-2 space-y-2">
             <h2 id="footer-quick-links" className={heading}>{t.quickLinks}</h2>
             <ul className="grid grid-cols-2 gap-x-6 md:block text-sm text-slate-400">
               {quickLinks.map((item) => (
@@ -86,6 +88,17 @@ export default function Footer({ lang }) {
                   </a>
                 </li>
               </ul>
+              <div className="flex pt-2">
+                <a
+                  href={SITE_CONFIG.contacts.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-specular bg-gradient-whatsapp inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl max-xl:grow lg:min-h-10 px-4 max-lg:md:px-2.5 max-lg:md:py-1.5 text-sm font-semibold text-white"
+                >
+                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                  <span>{STORY[lang].light.whatsapp}</span>
+                </a>
+              </div>
             </div>
 
             <div className="space-y-2">
@@ -113,12 +126,12 @@ export default function Footer({ lang }) {
                   </a>
                 </li>
               </ul>
-              <div className="pt-2">
+              <div className="flex pt-2">
                 <a
                   href={SITE_CONFIG.lmsLoginUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-specular bg-gradient-quantum inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl lg:min-h-10 px-4 text-sm font-semibold text-white"
+                  className="btn-specular bg-gradient-quantum inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl max-xl:grow lg:min-h-10 px-4 text-sm font-semibold text-white"
                 >
                   <span>{t.enterLms}</span>
                   <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 stroke-[2.2]" />

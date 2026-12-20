@@ -19,9 +19,9 @@ export default function ChapterHand({ t, isSi }) {
       id="about"
       data-chapter="hand"
       aria-labelledby="hand-title"
-      className="relative z-10 px-5 py-20 sm:px-10 sm:py-32 short:py-16 lg:px-12"
+      className="relative z-10 px-5 py-(--chapter-pad) sm:px-10 lg:px-12"
     >
-      <div className="mx-auto grid max-w-6xl items-start gap-10 short:grid-cols-[12rem_1fr] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-start gap-8 short:grid-cols-[12rem_1fr] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28">
           <Reveal className="relative mx-auto w-full max-w-[15rem] sm:max-w-sm">
             <span
@@ -48,7 +48,7 @@ export default function ChapterHand({ t, isSi }) {
           </Reveal>
         </div>
 
-        <div className="space-y-8 sm:space-y-10 lg:pt-10">
+        <div className="space-y-6 sm:space-y-8 lg:pt-3">
           <BigLine id="hand-title" isSi={isSi} className="text-4xl text-white sm:text-5xl lg:text-6xl">
             {t.bigLine}
           </BigLine>
@@ -65,7 +65,8 @@ export default function ChapterHand({ t, isSi }) {
             {t.journey}
           </Reveal>
 
-          <ul className="grid gap-3 sm:grid-cols-3">
+          {/* The English university line is the longest: its card is the widest */}
+          <ul className={`grid gap-3 ${isSi ? 'sm:grid-cols-3' : 'sm:grid-cols-[1fr_1.6fr_1.1fr]'}`}>
             {t.facts.map((fact, i) => (
               <motion.li
                 key={i}
@@ -76,7 +77,7 @@ export default function ChapterHand({ t, isSi }) {
                 className="flex items-start gap-3 rounded-2xl glass-surface p-4 text-sm font-semibold leading-body text-slate-100"
               >
                 <Sparkles aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-                <span>{fact}</span>
+                <span className="text-pretty">{fact}</span>
               </motion.li>
             ))}
           </ul>

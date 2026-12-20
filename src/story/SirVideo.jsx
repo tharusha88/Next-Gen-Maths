@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Captions, Play } from 'lucide-react';
+import { Captions } from 'lucide-react';
 
 /**
- * "A message from Sir": the full 3 min 24 s video (in Sinhala). Only a 32 KB
- * still loads with the page; the video itself starts downloading when tapped.
+ * "A message from Sir": the full 3 min 24 s video (in Sinhala). Only its
+ * thumbnail loads with the page; the video itself starts downloading when tapped.
  * Phones and slow or data-saving connections get the 13 MB 480p copy, larger
  * screens the 26 MB 720p one. Both start playing before they finish loading.
  */
@@ -83,13 +83,8 @@ export default function SirVideo({ title, button, captionsNote, isSi }) {
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
             </picture>
-            <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
-            <span className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-4 text-left sm:p-6">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-300 text-[#2a1606] shadow-[0_0_0_6px_rgba(253,224,71,0.3)] transition-transform group-hover:scale-105 group-focus-visible:scale-105 sm:h-16 sm:w-16">
-                <Play aria-hidden="true" className="ml-1 h-6 w-6 fill-current" />
-              </span>
-              <span className="text-base font-semibold text-white sm:text-lg">{button}</span>
-            </span>
+            {/* The picture has its own "Watch video" button drawn in: nothing over it */}
+            <span className="sr-only">{button}</span>
             {/* Drawn inside, above the poster: the frame's overflow clips an outer outline */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl ring-inset ring-amber-300 group-focus-visible:ring-4" />
             {CAPTIONS.length > 0 && (

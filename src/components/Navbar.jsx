@@ -15,6 +15,8 @@ export default function Navbar({ lang, onChangeLang, onReopenGate }) {
     ...(SHOW_REVIEWS ? [{ href: '#reviews', label: t.reviews }] : []),
     { href: '#timetable', label: t.timetable },
     { href: '#institutes', label: t.institutes },
+    // The footer
+    { href: '#contact', label: t.contact },
   ];
 
   return (

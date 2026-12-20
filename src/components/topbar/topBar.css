@@ -219,6 +219,12 @@
   .top-bar-row {
     column-gap: 0.5rem;
   }
+  .top-bar-tools {
+    padding-right: 1.5rem;
+  }
+  .top-bar-lms {
+    padding-inline: 0.875rem;
+  }
   .top-bar-gate {
     display: none;
   }

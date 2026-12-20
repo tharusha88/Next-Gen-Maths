@@ -58,6 +58,13 @@ export default function useTopBar(links) {
         const el = document.getElementById(href.slice(1));
         if (el && el.getBoundingClientRect().top <= line) activeHref = href;
       }
+      // The footer is too short to get that far up a tall screen: at the end of
+      // the page it is the one being read
+      const root = document.documentElement;
+      const last = hrefs.slice(hrefs.lastIndexOf(' ') + 1);
+      if (y > 80 && y + root.clientHeight >= root.scrollHeight - 4 && document.getElementById(last.slice(1))) {
+        activeHref = last;
+      }
 
       const scrolled = y > 24;
       const next = { scrolled, tucked, activeHref };

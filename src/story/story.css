@@ -1,11 +1,32 @@
 /* Story page (src/story/). Motion here is transform/opacity only, and every
    looping animation is off for people who ask for reduced motion. */
 
-/* A chapter at least one screen tall. 100vh first for older phone browsers
-   that don't know svh (Lightning CSS keeps the fallback for them). */
+/* The page's vertical rhythm, in one place.
+   --chapter-pad: above and below a chapter's words (two meet between chapters)
+   --block-gap: between the blocks inside a chapter */
+:root {
+  --chapter-pad: 3rem;
+  --block-gap: 2.5rem;
+}
+
+@media (min-width: 640px) and (min-height: 501px) {
+  :root {
+    --chapter-pad: 4.5rem;
+    --block-gap: 3.5rem;
+  }
+}
+
+/* Chapter 1 fills the screen under the top bar; chapter 2, a few words alone
+   with the mountain, most of one. vh first for older phone browsers that don't
+   know svh (Lightning CSS keeps the fallback for them). */
 .story-screen {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - 5.5rem);
+  min-height: calc(100svh - 5.5rem);
+}
+
+.story-screen-most {
+  min-height: 80vh;
+  min-height: 80svh;
 }
 
 /* Stars: three groups breathing out of step */
@@ -194,14 +215,14 @@
     180deg,
     rgba(10, 47, 102, 0) 0,
     rgba(10, 47, 102, 0.45) 3rem,
-    rgba(10, 47, 102, 0.93) var(--camp-fade, 6rem),
-    rgba(10, 47, 102, 0.93) calc(100% - 4rem),
+    rgba(10, 47, 102, 0.93) var(--camp-fade, 4.25rem),
+    rgba(10, 47, 102, 0.93) calc(100% - 3rem),
     rgba(10, 47, 102, 0) 100%
   );
 }
 
 @media (min-width: 640px) {
   .story-camp-head {
-    --camp-fade: 8rem;
+    --camp-fade: 5.5rem;
   }
 }
