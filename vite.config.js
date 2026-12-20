@@ -20,8 +20,8 @@ const dropUnusedVoices = {
   },
 };
 
-// The recordings are not in git (.gitignore), so the copy GitHub builds has no
-// files to import: give those imports an empty module instead of an error.
+// If a recording is removed, give its import an empty module instead of an
+// error: the site then shows the written reviews only.
 const allowMissingVoices = {
   name: 'allow-missing-voices',
   enforce: 'pre',

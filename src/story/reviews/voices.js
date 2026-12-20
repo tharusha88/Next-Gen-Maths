@@ -2,9 +2,8 @@
  * The voice notes students and parents sent Sir, by the person's id in
  * src/data/storyReviews.js: the sound file, its length in seconds, and the
  * shape of its real sound wave (48 bars, 0 to 100) so the player can draw it
- * before anything downloads. The sound files are kept out of git until every
- * family has agreed (.gitignore), so a fresh copy of the project has none:
- * vite.config.js then leaves `src` undefined.
+ * before anything downloads. If a sound file is missing, vite.config.js leaves
+ * its `src` undefined.
  */
 import studentVoice5 from './voices/student-voice-5.m4a?url';
 import parentVoice1 from './voices/parent-voice-1.m4a?url';
