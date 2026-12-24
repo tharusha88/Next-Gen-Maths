@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { FEATURED_REVIEW, SHOW_REVIEWS } from '../data/storyReviews';
 import { SITE_CONFIG } from '../data/teacherContent';
+import { si } from '../utils/astroSinhala';
 import { BigLine, Reveal } from './StoryParts';
 import SirLetterDialog from './SirLetterDialog';
 
@@ -36,6 +37,7 @@ const HELP_ICONS = [
 ];
 
 export default function ChapterClimb({ t, isSi }) {
+  const lang = isSi ? 'si' : 'en';
   const [letterOpen, setLetterOpen] = useState(false);
   const stepsRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -112,10 +114,10 @@ export default function ChapterClimb({ t, isSi }) {
                 <span className="text-xl">→</span>
                 <span className="text-5xl font-extrabold">{FEATURED_REVIEW.to}</span>
               </div>
-              <blockquote lang="en" className="mt-4 text-base leading-body text-slate-100">
-                “{FEATURED_REVIEW.quote}”
+              <blockquote lang={lang} className={`mt-4 text-base leading-body text-slate-100 ${isSi ? 'font-display-si' : ''}`}>
+                “{si(FEATURED_REVIEW.quote[lang])}”
               </blockquote>
-              <figcaption className="mt-4 text-sm font-semibold text-amber-200">{FEATURED_REVIEW.name}</figcaption>
+              <figcaption className="mt-4 text-sm font-semibold text-amber-200">{si(FEATURED_REVIEW.name[lang])}</figcaption>
             </Reveal>
           )}
         </div>

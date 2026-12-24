@@ -1,5 +1,6 @@
 {
   "0": "package.json",
+  "1": "StoryPage.jsx",
   "2": "render-ridges.mjs",
   "3": "MathMountain.jsx",
   "4": "Nextgen Maths: UI/UX Audit",
@@ -11,6 +12,6 @@
   "10": "caption-timer.js",
   "11": "encode.py",
   "12": "Captions for Sir's video",
-  "13": "astroSinhala.jsx",
+  "13": "walkerPath.js",
   "14": "ReviewsDialog.jsx"
 }

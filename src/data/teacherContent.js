@@ -51,6 +51,9 @@ const RAW_SITE_CONFIG = {
     secondaryDisplay: '070 393 1802',
     secondaryTel: '+94703931802',
     whatsappUrl: 'https://wa.me/message/QLU7B5S6SQWTL1',
+    // The number behind whatsappUrl, digits only. The class enquiry form needs
+    // it: a wa.me/message link can't carry a message of our own.
+    whatsappNumber: '94703931801',
     facebookUrl: 'https://www.facebook.com/share/1AK9cZDNdt/',
     youtubeUrl: 'https://www.youtube.com/@sashikadahanayake',
     city: {
@@ -112,8 +115,33 @@ const RAW_INSTITUTES = [
     mapUrl: 'https://maps.app.goo.gl/2euZD8pYhQLoTCwT8',
     formulaBadge: 'sin²θ + cos²θ = 1',
   },
+  // `landmarks` gives an institute the wide card under the others
+  // (InstituteWideCard.jsx, which has the icon for each key).
+  {
+    id: 'new-iwin',
+    name: {
+      en: 'New iWin Kurunegala',
+      si: 'New iWin ආයතනය — කුරුණෑගල',
+    },
+    area: {
+      en: 'Kurunegala Town',
+      si: 'කුරුණෑගල',
+    },
+    mode: {
+      en: 'Physical Hall Classes',
+      si: 'භෞතික පන්ති (Physical)',
+    },
+    landmarks: [
+      { key: 'bus', label: { en: 'In front of the Bus Stand', si: 'බස් නැවතුම්පොළ ඉදිරිපිට' } },
+      { key: 'books', label: { en: 'Near Samudra Book Shop', si: 'Samudra Book Shop අසල' } },
+    ],
+    mapUrl: 'https://maps.app.goo.gl/329cGnzi9XawTPiZ6',
+  },
 ];
 
+// Grade by grade, then Monday to Sunday. `time`, `landmark` and `mapUrl` are
+// optional: a class without one just doesn't show that line or link.
+// `online: true` swaps the map pin for a screen.
 const RAW_TIMETABLE_ITEMS = [
   {
     id: 'g8-sun',
@@ -142,17 +170,57 @@ const RAW_TIMETABLE_ITEMS = [
     mapUrl: 'https://maps.app.goo.gl/2euZD8pYhQLoTCwT8',
   },
   {
-    id: 'g9-wed-kat',
+    id: 'g9-wed-kandy',
     gradeKey: 'grade9',
     gradeLabel: { en: 'Grade 9', si: '9 ශ්‍රේණිය' },
     mediumKey: 'english',
     mediumLabel: { en: 'English Medium', si: 'English Medium (ඉංග්‍රීසි මාධ්‍යය)' },
     day: { en: 'Wednesday', si: 'බදාදා' },
-    time: '3:00 PM – 5:00 PM',
-    location: { en: 'Katugasthota (ACE Academy)', si: 'කටුගස්තොට (ACE Academy)' },
-    instituteId: 'ace',
+    time: '2:30 PM – 4:30 PM',
+    location: { en: 'Kandy (iWin Kandy)', si: 'මහනුවර (iWin Kandy)' },
+    instituteId: 'iwin',
     type: { en: 'Theory & Problem Solving', si: 'සිද්ධාන්ත හා ගැටලු විසඳීම' },
-    mapUrl: 'https://maps.app.goo.gl/xG6bkcYGQQ23LF9Z6',
+    mapUrl: 'https://maps.app.goo.gl/wEuUNi9ooRjyFNRG6',
+  },
+  {
+    id: 'g9-sat-kur',
+    gradeKey: 'grade9',
+    gradeLabel: { en: 'Grade 9', si: '9 ශ්‍රේණිය' },
+    mediumKey: 'english',
+    mediumLabel: { en: 'English Medium', si: 'English Medium (ඉංග්‍රීසි මාධ්‍යය)' },
+    day: { en: 'Saturday', si: 'සෙනසුරාදා' },
+    location: { en: 'Kurunegala (New iWin)', si: 'කුරුණෑගල (New iWin)' },
+    landmark: {
+      en: 'In front of the Bus Stand, near Samudra Book Shop',
+      si: 'බස් නැවතුම්පොළ ඉදිරිපිට, Samudra Book Shop අසල',
+    },
+    type: { en: 'Theory & Problem Solving', si: 'සිද්ධාන්ත හා ගැටලු විසඳීම' },
+  },
+  {
+    id: 'g10-thu-online',
+    gradeKey: 'grade10',
+    gradeLabel: { en: 'Grade 10', si: '10 ශ්‍රේණිය' },
+    mediumKey: 'english',
+    mediumLabel: { en: 'English Medium', si: 'English Medium (ඉංග්‍රීසි මාධ්‍යය)' },
+    day: { en: 'Thursday', si: 'බ්‍රහස්පතින්දා' },
+    time: '7:00 PM – 10:00 PM',
+    online: true,
+    location: { en: 'Online', si: 'Online' },
+    type: { en: 'O/L Foundation & Theory', si: 'සා/පෙළ සිද්ධාන්ත හා පුහුණුව' },
+  },
+  {
+    id: 'g10-sat-kur',
+    gradeKey: 'grade10',
+    gradeLabel: { en: 'Grade 10', si: '10 ශ්‍රේණිය' },
+    mediumKey: 'english',
+    mediumLabel: { en: 'English Medium', si: 'English Medium (ඉංග්‍රීසි මාධ්‍යය)' },
+    day: { en: 'Saturday', si: 'සෙනසුරාදා' },
+    location: { en: 'Kurunegala (New iWin)', si: 'කුරුණෑගල (New iWin)' },
+    landmark: {
+      en: 'In front of the Bus Stand, near Samudra Book Shop',
+      si: 'බස් නැවතුම්පොළ ඉදිරිපිට, Samudra Book Shop අසල',
+    },
+    type: { en: 'O/L Foundation & Theory', si: 'සා/පෙළ සිද්ධාන්ත හා පුහුණුව' },
   },
   {
     id: 'g10-sun',
@@ -162,10 +230,10 @@ const RAW_TIMETABLE_ITEMS = [
     mediumLabel: { en: 'English Medium', si: 'English Medium (ඉංග්‍රීසි මාධ්‍යය)' },
     day: { en: 'Sunday', si: 'ඉරිදා' },
     time: '9:00 AM – 11:30 AM',
-    location: { en: 'Kandy (iWin Kandy)', si: 'මහනුවර (iWin Kandy)' },
-    instituteId: 'iwin',
+    location: { en: 'Katugasthota (ACE Academy)', si: 'කටුගස්තොට (ACE Academy)' },
+    instituteId: 'ace',
     type: { en: 'O/L Foundation & Theory', si: 'සා/පෙළ සිද්ධාන්ත හා පුහුණුව' },
-    mapUrl: 'https://maps.app.goo.gl/wEuUNi9ooRjyFNRG6',
+    mapUrl: 'https://maps.app.goo.gl/xG6bkcYGQQ23LF9Z6',
   },
   {
     id: 'g11-mon',
@@ -175,11 +243,39 @@ const RAW_TIMETABLE_ITEMS = [
     mediumLabel: { en: 'English Medium', si: 'English Medium (ඉංග්‍රීසි මාධ්‍යය)' },
     day: { en: 'Monday', si: 'සඳුදා' },
     time: '3:00 PM – 6:00 PM',
-    location: { en: 'Kandy (iWin Kandy)', si: 'මහනුවර (iWin Kandy)' },
-    instituteId: 'iwin',
+    location: { en: 'Katugasthota (ACE Academy)', si: 'කටුගස්තොට (ACE Academy)' },
+    instituteId: 'ace',
     type: { en: 'Theory · Revision · Past Papers', si: 'සිද්ධාන්ත · පුනරීක්ෂණ · ප්‍රශ්න පත්‍ර' },
     featured: true,
-    mapUrl: 'https://maps.app.goo.gl/wEuUNi9ooRjyFNRG6',
+    mapUrl: 'https://maps.app.goo.gl/xG6bkcYGQQ23LF9Z6',
+  },
+  {
+    id: 'g11-sat-kur',
+    gradeKey: 'grade11',
+    gradeLabel: { en: 'Grade 11 (O/L 2027)', si: '11 ශ්‍රේණිය (O/L 2027)' },
+    mediumKey: 'english',
+    mediumLabel: { en: 'English Medium', si: 'English Medium (ඉංග්‍රීසි මාධ්‍යය)' },
+    day: { en: 'Saturday', si: 'සෙනසුරාදා' },
+    location: { en: 'Kurunegala (New iWin)', si: 'කුරුණෑගල (New iWin)' },
+    landmark: {
+      en: 'In front of the Bus Stand, near Samudra Book Shop',
+      si: 'බස් නැවතුම්පොළ ඉදිරිපිට, Samudra Book Shop අසල',
+    },
+    type: { en: 'Theory · Revision · Past Papers', si: 'සිද්ධාන්ත · පුනරීක්ෂණ · ප්‍රශ්න පත්‍ර' },
+    featured: true,
+  },
+  {
+    id: 'g11-sun-online',
+    gradeKey: 'grade11',
+    gradeLabel: { en: 'Grade 11 (O/L 2027)', si: '11 ශ්‍රේණිය (O/L 2027)' },
+    mediumKey: 'english',
+    mediumLabel: { en: 'English Medium', si: 'English Medium (ඉංග්‍රීසි මාධ්‍යය)' },
+    day: { en: 'Sunday', si: 'ඉරිදා' },
+    time: '7:00 PM – 10:00 PM',
+    online: true,
+    location: { en: 'Online', si: 'Online' },
+    type: { en: 'Theory · Revision · Past Papers', si: 'සිද්ධාන්ත · පුනරීක්ෂණ · ප්‍රශ්න පත්‍ර' },
+    featured: true,
   },
 ];
 
@@ -363,15 +459,15 @@ const RAW_CONTENT = {
       titlePre: 'Class',
       titleAccent: 'Timetable',
       subtitle:
-        'Filter by grade to find your weekly physical session in Kandy, Katugasthota, or Ambatenna — or inquire directly for Sinhala Medium, Online & Individual slots.',
+        'Filter by grade to find your weekly class in Kandy, Katugasthota, Ambatenna, Kurunegala or Online — or inquire directly for Sinhala Medium & Individual slots.',
       filters: [
         { key: 'all', label: 'All Scheduled Classes' },
-        { key: 'grade8', label: 'Grade 8' },
-        { key: 'grade9', label: 'Grade 9' },
-        { key: 'grade10', label: 'Grade 10' },
         { key: 'grade11', label: 'Grade 11 (O/L 2027)' },
+        { key: 'grade10', label: 'Grade 10' },
+        { key: 'grade9', label: 'Grade 9' },
+        { key: 'grade8', label: 'Grade 8' },
       ],
-      directionsBtn: 'Map Directions',
+      mapShort: 'Map',
       enrollBtn: 'Join via WhatsApp',
       customCard: {
         badge: 'Sinhala Medium · Online · Individual',
@@ -380,12 +476,29 @@ const RAW_CONTENT = {
         ctaPrimary: 'Inquire on WhatsApp',
         ctaSecondary: 'Access LMS',
       },
+      notice: {
+        title: 'Important Notice',
+        intro:
+          'Please note that the timetable above does not include all available classes. For information about additional classes, schedules and availability, please contact us or send us a WhatsApp message with the following details:',
+        details: [
+          { key: 'name', label: 'Student\'s Name' },
+          { key: 'grade', label: 'Grade' },
+          { key: 'medium', label: 'Medium', hint: 'English / Sinhala' },
+          { key: 'type', label: 'Class Type', hint: 'Online / Group / Individual' },
+          { key: 'school', label: 'School' },
+          { key: 'area', label: 'Location / Area', hint: 'e.g. Kandy, Katugasthota, Peradeniya, Kurunegala' },
+        ],
+        closing: 'We will be happy to provide you with further information and help you find a suitable class.',
+        whatsappBtn: 'Send a WhatsApp message',
+        contactBtn: 'Contact us',
+      },
     },
     institutes: {
       eyebrow: 'Locations',
       titlePre: 'Our',
       titleAccent: 'Institutes',
-      subtitle: 'Attend physical hall classes at three premier institutes in Kandy.',
+      subtitle: 'Attend physical hall classes at four premier institutes in Kandy and Kurunegala.',
+      landmarksLabel: 'How to find it',
       mapBtn: 'Open in Google Maps',
     },
     footer: {
@@ -584,15 +697,15 @@ const RAW_CONTENT = {
       titlePre: 'පන්ති',
       titleAccent: 'කාලසටහන',
       subtitle:
-        'මහනුවර, කටුගස්තොට සහ අඹතැන්න ආයතනවල පැවැත්වෙන පන්ති වේලාවන් ශ්‍රේණිය අනුව තෝරා බලන්න. සිංහල මාධ්‍ය, Online හා තනි/කණ්ඩායම් පන්ති සඳහා සෘජුවම විමසන්න.',
+        'මහනුවර, කටුගස්තොට, අඹතැන්න සහ කුරුණෑගල ආයතනවල මෙන්ම Online පැවැත්වෙන පන්ති ශ්‍රේණිය අනුව තෝරා බලන්න. සිංහල මාධ්‍ය හා තනි/කණ්ඩායම් පන්ති සඳහා සෘජුවම විමසන්න.',
       filters: [
         { key: 'all', label: 'සියලුම පන්ති' },
-        { key: 'grade8', label: '8 ශ්‍රේණිය' },
-        { key: 'grade9', label: '9 ශ්‍රේණිය' },
-        { key: 'grade10', label: '10 ශ්‍රේණිය' },
         { key: 'grade11', label: '11 ශ්‍රේණිය (O/L 2027)' },
+        { key: 'grade10', label: '10 ශ්‍රේණිය' },
+        { key: 'grade9', label: '9 ශ්‍රේණිය' },
+        { key: 'grade8', label: '8 ශ්‍රේණිය' },
       ],
-      directionsBtn: 'ස්ථානය (Map)',
+      mapShort: 'Map',
       enrollBtn: 'WhatsApp මඟින් සම්බන්ධ වන්න',
       customCard: {
         badge: 'සිංහල මාධ්‍ය · Online · තනි පන්ති',
@@ -601,12 +714,29 @@ const RAW_CONTENT = {
         ctaPrimary: 'WhatsApp හරහා විමසන්න',
         ctaSecondary: 'LMS වෙත යන්න',
       },
+      notice: {
+        title: 'වැදගත් නිවේදනය',
+        intro:
+          'ඉහත කාලසටහනේ සියලුම පන්ති ඇතුළත් නොවන බව කරුණාවෙන් සලකන්න. අමතර පන්ති, වේලාවන් සහ පන්තිවල ඉඩකඩ පිළිබඳ තොරතුරු සඳහා අප අමතන්න, නැතහොත් පහත විස්තර සමඟ WhatsApp පණිවිඩයක් එවන්න:',
+        details: [
+          { key: 'name', label: 'සිසුවාගේ නම' },
+          { key: 'grade', label: 'ශ්‍රේණිය' },
+          { key: 'medium', label: 'මාධ්‍යය', hint: 'ඉංග්‍රීසි / සිංහල' },
+          { key: 'type', label: 'පන්ති වර්ගය', hint: 'Online / කණ්ඩායම් / තනි' },
+          { key: 'school', label: 'පාසල' },
+          { key: 'area', label: 'ප්‍රදේශය', hint: 'උදා: මහනුවර, කටුගස්තොට, පේරාදෙණිය, කුරුණෑගල' },
+        ],
+        closing: 'වැඩිදුර තොරතුරු ලබා දීමටත්, ඔබට ගැළපෙන පන්තියක් සොයා ගැනීමට උදව් කිරීමටත් අපි සතුටින් සූදානම්.',
+        whatsappBtn: 'WhatsApp පණිවිඩයක් එවන්න',
+        contactBtn: 'අප අමතන්න',
+      },
     },
     institutes: {
       eyebrow: 'ස්ථාන',
       titlePre: 'අධ්‍යාපන',
       titleAccent: 'ආයතන',
-      subtitle: 'මහනුවර ප්‍රධාන අධ්‍යාපන ආයතන 3කදී භෞතිකව පන්තිවලට සහභාගී විය හැක.',
+      subtitle: 'මහනුවර සහ කුරුණෑගල ප්‍රධාන අධ්‍යාපන ආයතන 4කදී භෞතිකව පන්තිවලට සහභාගී විය හැක.',
+      landmarksLabel: 'සොයාගන්නා ආකාරය',
       mapBtn: 'Google Maps මඟින් බලන්න',
     },
     footer: {

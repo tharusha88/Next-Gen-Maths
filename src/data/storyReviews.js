@@ -6,19 +6,22 @@ import { HAS_VOICES } from '../story/reviews/voices';
  * a parent's text: they are "Student" with a grade or batch. Parents keep the
  * label they came with ("Vishmi's mother"). All are complete, in their own words,
  * with only spelling slips put right, and show in English on both language
- * versions of the site. The WhatsApp screenshots themselves stay off the site:
- * they show contact names, photos and other messages.
+ * versions of the site; only FEATURED_REVIEW is translated. The WhatsApp
+ * screenshots themselves stay off the site: they show contact names, photos and
+ * other messages.
  */
 export const SHOW_REVIEWS = true;
 
-/** One student's climb, from 31 to above 65, runs beside chapter 4. */
+/** One student's climb, from 31 to above 65, runs beside chapter 4 in the page's language. */
 export const FEATURED_REVIEW = {
   id: 'student-grade-11',
-  name: 'Student · Grade 11',
+  name: { en: 'Student · Grade 11', si: '11 ශ්‍රේණියේ සිසු අදහසක්' },
   from: 31,
   to: '65+',
-  quote:
-    'When I met Sir, my marks were 31. My only goal then was to somehow pass maths. After the paper discussions and corrections, I started getting above 65. Now I have the confidence that I want only an A for maths. Also now I am almost addicted to doing maths.',
+  quote: {
+    en: 'Six months before my O/L examination, I joined Sir\'s class with just 31 marks. My only goal then was to somehow pass maths. After the paper discussions and corrections, I started getting above 65. Now I have the confidence that I want only an A for maths. Also now I am almost addicted to doing maths.',
+    si: 'සාමාන්‍ය පෙළ විභාගයට මාස හයකට කලින් සර්ගේ පන්තියට එකතු වෙද්දී මගේ ලකුණු 31ක් විතරයි. එතකොට මගේ එකම ඉලක්කය වුණේ කොහොම හරි ගණිතය සමත් වෙන එක. ප්‍රශ්න පත්‍ර සාකච්ඡා කරලා වැරදි හදාගත්තට පස්සේ, මට ලකුණු 65ට වඩා ලැබෙන්න පටන් ගත්තා. දැන් මට ගණිතයට A එකක්ම ඕනේ කියන විශ්වාසය තියෙනවා. ඒ වගේම දැන් මම ගණන් හදන්න ඇබ්බැහි වෙලා වගේ.',
+  },
 };
 
 /** The three on the page at sunrise; each opens the full review. */

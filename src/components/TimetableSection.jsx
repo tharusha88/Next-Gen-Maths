@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, MapPin, MessageCircle, ExternalLink } from 'lucide-react';
+import { Calendar, MessageCircle } from 'lucide-react';
 import { CONTENT, SITE_CONFIG, TIMETABLE_ITEMS } from '../data/teacherContent';
 import SectionHeader from './SectionHeader';
+import TimetableGradeCard from './TimetableGradeCard';
+import TimetableNotice from './TimetableNotice';
+
+// One card per grade, the O/L batch first. Each keeps its classes in the order
+// of TIMETABLE_ITEMS, Monday to Sunday.
+const GRADES = [...new Set(TIMETABLE_ITEMS.map((item) => item.gradeKey))]
+  .reverse()
+  .map((gradeKey) => ({ gradeKey, classes: TIMETABLE_ITEMS.filter((item) => item.gradeKey === gradeKey) }));
 
 export default function TimetableSection({ lang, heading }) {
   // heading: optional eyebrow / title words from the story page
@@ -10,10 +18,9 @@ export default function TimetableSection({ lang, heading }) {
   const isSi = lang === 'si';
   const [selectedFilter, setSelectedFilter] = useState('all');
 
-  const filteredClasses =
-    selectedFilter === 'all'
-      ? TIMETABLE_ITEMS
-      : TIMETABLE_ITEMS.filter((item) => item.gradeKey === selectedFilter);
+  const showAll = selectedFilter === 'all';
+  const shownGrades = showAll ? GRADES : GRADES.filter((grade) => grade.gradeKey === selectedFilter);
+  const classCount = shownGrades.reduce((sum, grade) => sum + grade.classes.length, 0);
 
   const handleFilterSelect = (key, e) => {
     setSelectedFilter(key);
@@ -70,86 +77,28 @@ export default function TimetableSection({ lang, heading }) {
 
         <p className="sr-only" aria-live="polite">
           {isSi
-            ? `පන්ති ${filteredClasses.length}ක් පෙන්වයි`
-            : `${filteredClasses.length} ${filteredClasses.length === 1 ? 'class' : 'classes'} shown`}
+            ? `පන්ති ${classCount}ක් පෙන්වයි`
+            : `${classCount} ${classCount === 1 ? 'class' : 'classes'} shown`}
         </p>
 
         <div id="timetable-results" className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {filteredClasses.map((cls) => (
-            <div
-              key={cls.id}
-              className={`rounded-3xl p-4 sm:p-6 flex flex-col transition-colors ${
-                cls.featured
-                  ? 'glass-surface-gold'
-                  : 'glass-surface border-white/10 hover:border-cyan-400/35'
-              }`}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span
-                  id={`${cls.id}-grade`}
-                  className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${
-                    cls.featured
-                      ? 'bg-amber-400/20 text-amber-200 border border-amber-400/35'
-                      : 'bg-cyan-400/12 text-cyan-200 border border-cyan-400/25'
-                  }`}
-                >
-                  {cls.gradeLabel[lang]}
-                </span>
-                <span className="rounded-full bg-white/6 border border-white/10 px-3 py-1 text-xs font-medium text-slate-300">
-                  {cls.mediumLabel[lang]}
-                </span>
-              </div>
-
-              {/* Phones: day and time share a line */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:mt-5 sm:block sm:space-y-1">
-                <h3 id={`${cls.id}-day`} className="text-xl font-bold text-white">
-                  {cls.day[lang]}
-                </h3>
-                <div className="flex items-center gap-2 font-tabular text-sm font-semibold text-cyan-300">
-                  <Clock aria-hidden="true" className="w-4 h-4 shrink-0" />
-                  <span>{cls.time}</span>
-                </div>
-              </div>
-
-              <div className="mt-2 text-sm sm:mt-4 sm:space-y-1">
-                <div className="flex items-start gap-2 text-slate-200 font-medium">
-                  <MapPin aria-hidden="true" className="w-4 h-4 mt-0.5 text-amber-300 shrink-0" />
-                  <span>{cls.location[lang]}</span>
-                </div>
-                <div className="pl-6 text-slate-400">{cls.type[lang]}</div>
-              </div>
-
-              <div className="mt-auto pt-4 sm:pt-6">
-                <div className="flex items-center justify-between gap-x-2 max-[349px]:flex-wrap sm:flex-wrap sm:gap-x-3 sm:gap-y-1 sm:border-t sm:border-white/10 sm:pt-4">
-                  <a
-                    href={SITE_CONFIG.contacts.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-describedby={`${cls.id}-grade ${cls.id}-day`}
-                    className="inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-xl py-1.5 text-left leading-snug bg-white/8 hover:bg-white/15 border border-white/12 px-2.5 sm:gap-2 sm:px-3.5 text-sm font-semibold text-slate-100 transition-colors motion-safe:active:scale-[0.96]"
-                  >
-                    <MessageCircle aria-hidden="true" className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>{t.enrollBtn}</span>
-                  </a>
-
-                  <a
-                    href={cls.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-describedby={`${cls.id}-grade ${cls.id}-day`}
-                    className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-cyan-300 hover:text-cyan-200 transition-colors"
-                  >
-                    <span>{t.directionsBtn}</span>
-                    <ExternalLink aria-hidden="true" className="w-3.5 h-3.5 max-sm:hidden" />
-                  </a>
-                </div>
-              </div>
-            </div>
+          {shownGrades.map(({ gradeKey, classes }, idx) => (
+            <TimetableGradeCard
+              key={gradeKey}
+              classes={classes}
+              lang={lang}
+              t={t}
+              wide={!showAll}
+              // Two columns: Grade 8 is short, so the card below stands under it
+              // and Grade 9 runs beside both
+              className={showAll ? (idx === GRADES.length - 2 ? 'sm:max-lg:row-span-2' : '') : 'col-span-full'}
+            />
           ))}
 
-          {/* Grades 6–7, Sinhala medium & individual classes are arranged on request */}
-          {selectedFilter === 'all' && t.customCard && (
-            <div className="rounded-3xl p-4 sm:p-6 flex flex-col border border-dashed border-cyan-400/30 bg-cyan-400/[0.04]">
+          {/* Grades 6–7, Sinhala medium & individual classes are arranged on request.
+              Three columns: it closes the last row beside Grade 8 */}
+          {showAll && t.customCard && (
+            <div className="lg:col-span-2 rounded-3xl p-4 sm:p-6 flex flex-col border border-dashed border-cyan-400/30 bg-cyan-400/[0.04]">
               {/* Compact on purpose: no badge (it repeated the title) and one action,
                   so this card is no taller than the class cards beside it */}
               <h3 className="text-xl font-bold text-white">{t.customCard.title}</h3>
@@ -170,6 +119,8 @@ export default function TimetableSection({ lang, heading }) {
             </div>
           )}
         </div>
+
+        <TimetableNotice notice={t.notice} lang={lang} />
       </div>
     </section>
   );

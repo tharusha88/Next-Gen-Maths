@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, ExternalLink } from 'lucide-react';
 import { CONTENT, INSTITUTES } from '../data/teacherContent';
+import InstituteWideCard from './InstituteWideCard';
 import SectionHeader from './SectionHeader';
 
 export default function InstitutesSection({ lang, heading }) {
@@ -23,10 +24,10 @@ export default function InstitutesSection({ lang, heading }) {
           isSi={isSi}
         />
 
-        {/* 3 Physical Centers. Phones: the pin stands beside the words, so all
-            three fit on about one screen */}
+        {/* Three centers side by side, then a wide card for one with landmarks.
+            Phones: the pin stands beside the words, to keep the cards low */}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6">
-          {INSTITUTES.map((inst) => (
+          {INSTITUTES.filter((inst) => !inst.landmarks).map((inst) => (
             <div
               key={inst.id}
               className="rounded-3xl p-5 glass-surface border-white/10 hover:border-cyan-400/35 transition-colors grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 md:flex md:flex-col md:p-6"
@@ -61,6 +62,9 @@ export default function InstitutesSection({ lang, heading }) {
                 </div>
               </div>
             </div>
+          ))}
+          {INSTITUTES.filter((inst) => inst.landmarks).map((inst) => (
+            <InstituteWideCard key={inst.id} inst={inst} lang={lang} t={t} />
           ))}
         </div>
       </div>
