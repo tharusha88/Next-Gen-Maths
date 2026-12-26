@@ -4,15 +4,20 @@ import { ArrowUpRight, BookOpen, Sparkles } from 'lucide-react';
 import { SITE_CONFIG } from '../data/teacherContent';
 import AboutBioModal from './AboutBioModal';
 import { BigLine, Reveal } from './StoryParts';
+import { useClimbFade } from './useClimbFade';
 
 /**
  * Chapter 3, A hand held out (night, first glow). Sir's portrait stays put on
  * one side while the words move past it; behind, the first stretch of the
  * path up the mountain lights. Keeps the id "about" the nav links to.
+ *
+ * The portrait passes in front of the mountain, so it clears where the student
+ * is climbing behind it (useClimbFade) and is whole again once above them.
  */
 export default function ChapterHand({ t, isSi }) {
   const portrait = SITE_CONFIG.teacherAboutPhoto;
   const bioModalRef = useRef(null);
+  const portraitRef = useClimbFade();
 
   return (
     <section
@@ -22,13 +27,13 @@ export default function ChapterHand({ t, isSi }) {
       className="relative z-10 px-5 py-(--chapter-pad) sm:px-10 lg:px-12"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-8 short:grid-cols-[12rem_1fr] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28">
+        <div ref={portraitRef} className="lg:sticky lg:top-28">
           <Reveal className="relative mx-auto w-full max-w-[15rem] sm:max-w-sm">
             <span
               aria-hidden="true"
-              className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,rgba(253,224,71,0.22),transparent_70%)]"
+              className="story-photo-rise absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,rgba(253,224,71,0.22),transparent_70%)]"
             />
-            <picture className="relative block overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
+            <picture className="story-photo-rise relative block overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
               {/* Shown 240px wide on phones: they get the small copy */}
               <source
                 type="image/webp"

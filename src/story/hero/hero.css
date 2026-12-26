@@ -140,3 +140,10 @@
     left: 0;
   }
 }
+
+/* More than a screen away (useFarAway.js): nothing here keeps a graphics layer
+   or an animation going, so phones have that memory for the rest of the page */
+.story-screen.is-far * {
+  will-change: auto !important;
+  animation: none !important;
+}

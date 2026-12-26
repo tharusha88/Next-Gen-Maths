@@ -92,6 +92,10 @@ function sinkSteps(sink, reduceMotion) {
 const DEPTH = { far: 1.2, middle: 1.45, near: 1.9 };
 const PULL_BACK = [0.15, 1];
 
+// Room kept clear above the student's feet, in picture units: the figure and
+// the light it follows
+const CLIMBER_ROOM = 60;
+
 // The sun's height by story position. The plain function gives the climber's
 // light the same value on the same frame (a useTransform value only updates
 // on the next frame).
@@ -103,12 +107,13 @@ const sunYAt = transform(...SUN_STEPS);
 
 export default function MathMountain() {
   const position = useStoryPosition();
-  const { climb, sinking } = useStoryScroll();
+  const { climb, sinking, climbTop } = useStoryScroll();
   const reduceMotion = useReducedMotion();
   const boxRef = useRef(null);
   const climbRef = useRef(null);
   const walkerRef = useRef(null);
   const studentRef = useRef(null);
+  const feetRef = useRef(undefined);
   const trailRef = useRef(null);
   const lampsRef = useRef(null);
   const poolRef = useRef(null);
@@ -116,7 +121,7 @@ export default function MathMountain() {
 
   const [climbFrom, setClimbFrom] = useState(CLIMB_FROM);
   const [sink, setSink] = useState(null);
-  const [box, setBox] = useState({ width: 0, height: 0 });
+  const [box, setBox] = useState({ width: 0, height: 0, screenHeight: 0 });
   const climbD = useMemo(() => climbPath(climbFrom), [climbFrom]);
   useLayoutEffect(() => {
     const holder = boxRef.current;
@@ -124,7 +129,11 @@ export default function MathMountain() {
     const measure = () => {
       const { clientWidth: width, clientHeight: height } = holder;
       const screenHeight = holder.parentElement?.clientHeight || window.innerHeight;
-      setBox((old) => (old.width === width && old.height === height ? old : { width, height }));
+      setBox((old) =>
+        old.width === width && old.height === height && old.screenHeight === screenHeight
+          ? old
+          : { width, height, screenHeight }
+      );
       setClimbFrom(climbStartFor(width, height));
       setSink(sinkFor(width, height, screenHeight));
     };
@@ -161,7 +170,13 @@ export default function MathMountain() {
   // Dawn light on the ridges: a hint of it before the climb, all of it by the
   // summit, and back to cool shade under the morning sky
   const dawn = useTransform(position, [2, 3, 3.9, 4.4, 5], [0, 0.22, 1, 1, 0]);
-  const mist = useTransform(position, [0.5, 1, 3, 4, 5], [0, 0.2, 0.26, 0.5, 0.2]);
+  // Phones: gone by base camp, where cards cover it, so its two wide layers are
+  // freed and the page can rest
+  const small = box.width < 768;
+  const mist = useTransform(position, [0.5, 1, 3, 4, 5], [0, 0.2, 0.26, 0.5, small ? 0 : 0.2]);
+  const mistShown = useTransform(mist, (amount) => (amount > 0 ? 'visible' : 'hidden'));
+  const drifting = useTransform(mist, (amount) => (amount > 0 ? 'running' : 'paused'));
+  const mistStyle = { opacity: mist, visibility: mistShown, animationPlayState: drifting };
   const lampGlow = useTransform(position, [3.4, 4], [1, 0.35]);
 
   // The light from Sir's hands falls to the foot of the path after "I can't",
@@ -180,15 +195,24 @@ export default function MathMountain() {
       sunY: reduceMotion ? -20 : sunYAt(value),
       summitX: SUMMIT_X,
     });
-    placeStudent(value, { path, student: studentRef.current, climbed });
+    feetRef.current = placeStudent(value, { path, student: studentRef.current, climbed });
+    measureClimbTop();
+  };
+  // The picture rests on the bottom of the screen, lowered by y. Also run when y
+  // changes: that is a frame after the story position, so a jump down the page
+  // (a link in the nav) would otherwise leave the height from before it.
+  const measureClimbTop = () => {
+    if (feetRef.current === undefined) return;
+    const lowered = typeof y.get() === 'number' ? y.get() : 0;
+    climbTop.set(box.screenHeight - (H - feetRef.current + CLIMBER_ROOM) * unit + lowered);
   };
   useMotionValueEvent(position, 'change', place);
   useMotionValueEvent(climb, 'change', place);
+  useMotionValueEvent(y, 'change', measureClimbTop);
   // Place them again when the path itself changes (a phone turned sideways)
   useEffect(() => place(), [climbD, box]);
 
   const unit = unitFor(box.width, box.height);
-  const small = box.width < 768;
   const ridge = { dawn, small, later };
 
   return (
@@ -205,9 +229,9 @@ export default function MathMountain() {
         >
           <Sun part="sky" x={SUMMIT_X} y={sunY} unit={unit} opacity={sunOpacity} />
           <RidgeLayer ridge="far" scale={farScale} {...ridge} />
-          <motion.div className="story-mist story-mist-far" style={{ opacity: mist }} />
+          <motion.div className="story-mist story-mist-far" style={mistStyle} />
           <RidgeLayer ridge="middle" scale={middleScale} {...ridge} />
-          <motion.div className="story-mist story-mist-near" style={{ opacity: mist }} />
+          <motion.div className="story-mist story-mist-near" style={mistStyle} />
 
           {/* The near ridge carries the path, the light and the student, so
               they all move together in the pull-back */}

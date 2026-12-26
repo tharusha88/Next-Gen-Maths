@@ -9,6 +9,7 @@ import { STUDENT_FRAMES, showStudentFrame } from './StudentFigure';
  *   scrolling stops they stand and wait
  * - 3.9 → 4.0: the last steps to the summit as the light rises into the sun
  * - from 4.0: on the summit, arms raised: "Now I understand"
+ * Returns how high up the picture the feet are.
  * The figure is moonlit at night and turns into a near silhouette as the sky
  * turns gold behind it.
  */
@@ -31,7 +32,7 @@ function smooth(x) {
 }
 
 export function placeStudent(position, { path, student, climbed }) {
-  if (!path || !student || !path.getTotalLength) return;
+  if (!path || !student || !path.getTotalLength) return undefined;
   const total = path.getTotalLength();
 
   let along;
@@ -59,4 +60,5 @@ export function placeStudent(position, { path, student, climbed }) {
   const dawn = smooth((position - 3.4) / 0.55);
   student.querySelector('[data-look="dawn"]')?.setAttribute('opacity', dawn.toFixed(3));
   student.style.opacity = '1';
+  return point.y;
 }

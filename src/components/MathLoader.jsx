@@ -11,8 +11,8 @@ const WAVE_PATH = Array.from({ length: 56 }, (_, i) => {
 }).join(' ');
 
 /**
- * Short full-screen "connecting to mathematics" screen shown once, after the
- * first-visit question is answered. It removes itself by calling onDone.
+ * Short full-screen "connecting to mathematics" screen shown after the
+ * welcome question is answered (not when it is skipped). It removes itself by calling onDone.
  */
 export default function MathLoader({ label, onDone }) {
   const reduceMotion = useReducedMotion();

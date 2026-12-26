@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useAnimate, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, RefreshCw, Sigma } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, RefreshCw, Sigma } from 'lucide-react';
 
 const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -27,10 +27,11 @@ function makeQuestion(previous) {
 }
 
 /**
- * Second step of the first-visit dialog: a fill-in-the-blank sum.
- * The answer box is the blank in the equation; a correct answer calls onSolved.
+ * The question in the welcome dialog, on every visit: a fill-in-the-blank sum.
+ * The answer box is the blank in the equation; a correct answer calls onSolved,
+ * the small button in the corner calls onSkip.
  */
-export default function MathCheck({ copy, isSi, onBack, onSolved }) {
+export default function MathCheck({ copy, isSi, onBack, onSolved, onSkip }) {
   const [question, setQuestion] = useState(() => makeQuestion(null));
   const [value, setValue] = useState('');
   const [status, setStatus] = useState('idle'); // idle | empty | wrong | right
@@ -84,7 +85,13 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
 
   return (
     <div className="relative z-10 flex flex-col items-center text-center">
-      <div className="inline-flex short:hidden items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-medium text-amber-200">
+      {/* Where the label is too wide to share its line with Skip (Sinhala on
+          phones, English on the narrowest ones), it sits below it */}
+      <div
+        className={`inline-flex short:hidden items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-medium text-amber-200 ${
+          isSi ? 'max-sm:mt-8' : 'max-[22rem]:mt-8'
+        }`}
+      >
         <Sigma aria-hidden="true" className="w-3.5 h-3.5 text-amber-300" />
         <span>{copy.eyebrow}</span>
       </div>
@@ -209,6 +216,18 @@ export default function MathCheck({ copy, isSi, onBack, onSolved }) {
           <span>{copy.newQuestion}</span>
         </button>
       </div>
+
+      {/* In the top corner, but last in the markup: the dialog focuses its
+          first control when it opens, and that should be the answer box */}
+      <button
+        type="button"
+        onClick={onSkip}
+        disabled={isRight}
+        className="group absolute -right-2 -top-2 short:-top-1 inline-flex min-h-11 items-center gap-0.5 rounded-xl px-2 text-sm text-slate-400 outline-none transition-colors hover:text-slate-200 focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-50 sm:-right-4 sm:-top-4"
+      >
+        <span>{copy.skip}</span>
+        <ChevronRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+      </button>
     </div>
   );
 }

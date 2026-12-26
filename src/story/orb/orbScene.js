@@ -213,6 +213,20 @@ export function createOrbScene(container, { onReady, onFail }) {
     frame = 0;
   };
 
+  // More than a screen away the canvas shrinks to one pixel, so a phone gets its
+  // graphics memory back for the rest of the page. Created before the observer
+  // below, so on the way back the canvas has its size before it is drawn.
+  let near = true;
+  const fit = () => (near ? resize() : renderer.setSize(1, 1, false));
+  const nearness = new IntersectionObserver(
+    ([entry]) => {
+      near = entry.isIntersecting;
+      fit();
+    },
+    { rootMargin: '100% 0px' },
+  );
+  nearness.observe(container);
+
   // Draw only while the photo is on screen and the tab is visible
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
@@ -222,7 +236,7 @@ export function createOrbScene(container, { onReady, onFail }) {
   visibility.observe(container);
   const onVisibility = () => (document.hidden ? stop() : start());
   document.addEventListener('visibilitychange', onVisibility);
-  const sizeWatcher = new ResizeObserver(resize);
+  const sizeWatcher = new ResizeObserver(fit);
   sizeWatcher.observe(container);
   const onContextLost = () => fail('context-lost');
   canvas.addEventListener('webglcontextlost', onContextLost);
@@ -234,6 +248,7 @@ export function createOrbScene(container, { onReady, onFail }) {
       failed = true;
       stop();
       visibility.disconnect();
+      nearness.disconnect();
       sizeWatcher.disconnect();
       pointer.dispose();
       document.removeEventListener('visibilitychange', onVisibility);

@@ -50,6 +50,9 @@
   .story-twinkle-2 {
     animation: storyTwinkle 3.4s ease-in-out 2.2s infinite;
   }
+  .story-twinkle {
+    animation-play-state: var(--twinkling, running);
+  }
 }
 
 /* Sir's photo melts into the night: every edge fades fully out, so the teal
@@ -70,6 +73,26 @@
 .story-photo-cutout {
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 98%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 98%);
+}
+
+/* Sir's portrait and its glow, which pass in front of the mountain: clear from
+   the student's head down, so the climb is never hidden, and melting into the
+   mountain just above that. --climb is how far down the photo the student is
+   (useClimbFade.js); 100% is the photo's own bottom edge, so the fade shrinks to
+   nothing as the photo rises clear of the student, and it is whole again. */
+.story-photo-rise {
+  --soft: clamp(0px, 100% - var(--climb, 100%), 5.5rem);
+  /* Eased: an even fade still ended in a line across the photo's bright wall */
+  --fade: linear-gradient(
+    to bottom,
+    #000 calc(var(--climb, 100%) - var(--soft)),
+    rgba(0, 0, 0, 0.72) calc(var(--climb, 100%) - var(--soft) * 0.66),
+    rgba(0, 0, 0, 0.26) calc(var(--climb, 100%) - var(--soft) * 0.33),
+    rgba(0, 0, 0, 0.07) calc(var(--climb, 100%) - var(--soft) * 0.12),
+    transparent var(--climb, 100%)
+  );
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 
 /* The glow breathing around the orb in Sir's hands */

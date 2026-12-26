@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1797397665.1067982,
-    "seen": 1797399784.682113,
-    "ast_hash": "2800bc25762135143250be67258f69e6",
+    "mtime": 1798307262.0811162,
+    "seen": 1798307426.3984058,
+    "ast_hash": "4595c554538e1bb89bfceb63298b3e9d",
     "semantic_hash": ""
   },
   "src/components/Footer.jsx": {
@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/components/LanguageGate.jsx": {
-    "mtime": 1797398109.4121394,
-    "seen": 1797399784.6821213,
-    "ast_hash": "232673f572e52d04f4da132ae791d96c",
+    "mtime": 1798307262.083101,
+    "seen": 1798307426.3984196,
+    "ast_hash": "ab1c593989dcdc600f09f8f02c455a2e",
     "semantic_hash": ""
   },
   "src/components/Navbar.jsx": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/data/teacherContent.js": {
-    "mtime": 1798132127.1784847,
-    "seen": 1798132167.1575522,
-    "ast_hash": "d5ba6076bfbd5ffc09c258b653859bc5",
+    "mtime": 1798307262.0861523,
+    "seen": 1798307426.3984556,
+    "ast_hash": "fc3df7c5d2688f481f9bc6ce2f6e8652",
     "semantic_hash": ""
   },
   "src/main.jsx": {
@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "src/components/MathCheck.jsx": {
-    "mtime": 1797398109.4142828,
-    "seen": 1797399784.6821227,
-    "ast_hash": "a460cae802a3e6c470074435207e3d63",
+    "mtime": 1798307382.1042173,
+    "seen": 1798307426.3984215,
+    "ast_hash": "f5735da84154f66133c04277f6edf765",
     "semantic_hash": ""
   },
   "src/components/MathLoader.jsx": {
-    "mtime": 1796848916.6409874,
-    "seen": 1796849158.8222358,
-    "ast_hash": "a25fe9189de246a7049fc412ee172bf1",
+    "mtime": 1798307262.0875156,
+    "seen": 1798307426.3984232,
+    "ast_hash": "a89d88b830358dcc02ed94fc089e188c",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
@@ -168,15 +168,15 @@
     "semantic_hash": ""
   },
   "src/story/ChapterHand.jsx": {
-    "mtime": 1797679175.6556385,
-    "seen": 1797679181.3219705,
-    "ast_hash": "ae81d5b59951f1257af2e7bb8ceb197b",
+    "mtime": 1798307581.061451,
+    "seen": 1798307855.4360435,
+    "ast_hash": "cc0230bea024a23c0fd0ed0c2f20fffa",
     "semantic_hash": ""
   },
   "src/story/ChapterLight.jsx": {
-    "mtime": 1797678954.3668177,
-    "seen": 1797678978.4735894,
-    "ast_hash": "6c8ab7e4a92db01dd229ac9618adb3c7",
+    "mtime": 1798306354.6359973,
+    "seen": 1798306607.038417,
+    "ast_hash": "96dc951d453d1bb2d234b66023b166bc",
     "semantic_hash": ""
   },
   "src/story/ChapterSunrise.jsx": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "src/story/MathMountain.jsx": {
-    "mtime": 1797347750.0227191,
-    "seen": 1797347868.0068038,
-    "ast_hash": "2cb608f4a55a6bfde24329a53d9fe743",
+    "mtime": 1798307770.688405,
+    "seen": 1798307855.4360516,
+    "ast_hash": "b7ebc929b5e4e1759670cc171dede575",
     "semantic_hash": ""
   },
   "src/story/SirVideo.jsx": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/story/StoryPage.jsx": {
-    "mtime": 1797397665.1078,
-    "seen": 1797399784.682158,
-    "ast_hash": "daeb836e8ca47deb5ff85ad3aa91af25",
+    "mtime": 1798307581.0634508,
+    "seen": 1798307855.4360595,
+    "ast_hash": "df7f1ad3b7b7fc962517b20138bb638a",
     "semantic_hash": ""
   },
   "src/story/StoryParts.jsx": {
@@ -210,15 +210,15 @@
     "semantic_hash": ""
   },
   "src/story/StorySky.jsx": {
-    "mtime": 1797396793.0181677,
-    "seen": 1797399784.682161,
-    "ast_hash": "c05f56ffd40b26f59e3c2b0afa92be50",
+    "mtime": 1798306354.634995,
+    "seen": 1798306607.038435,
+    "ast_hash": "c5d72e33e952147322552fbf5406890b",
     "semantic_hash": ""
   },
   "src/story/storyPosition.js": {
-    "mtime": 1797396793.0191617,
-    "seen": 1797399784.6822104,
-    "ast_hash": "31a3f6ba53b39429edd2692cf87f6833",
+    "mtime": 1798307581.0634508,
+    "seen": 1798307855.4361463,
+    "ast_hash": "bd4a8736fd83a0e0ba55c641ae80a162",
     "semantic_hash": ""
   },
   "public/images/sir-message-poster.jpg": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "src/story/orb/orbScene.js": {
-    "mtime": 1797396693.4912424,
-    "seen": 1797399784.6821952,
-    "ast_hash": "a585e19aa8882738f4825e63494fcc1b",
+    "mtime": 1798306354.636994,
+    "seen": 1798306607.03848,
+    "ast_hash": "ec004bc95ac64c33b60d24655e4314e7",
     "semantic_hash": ""
   },
   "src/story/orb/orbSupport.js": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "src/story/studentPath.js": {
-    "mtime": 1797345386.608043,
-    "seen": 1797347868.006862,
-    "ast_hash": "fa51bec5c3743dfca61b8357fc2f29da",
+    "mtime": 1798307581.0624495,
+    "seen": 1798307855.4361486,
+    "ast_hash": "ed493f0c07ac9c845a7b88cb51c966b6",
     "semantic_hash": ""
   },
   "public/images/teacher-hero-cutout.webp": {
@@ -342,8 +342,8 @@
     "semantic_hash": ""
   },
   "src/story/scene/RidgeLayer.jsx": {
-    "mtime": 1797347750.0217185,
-    "seen": 1797347868.0068457,
+    "mtime": 1798306588.5268486,
+    "seen": 1798306607.0384974,
     "ast_hash": "46cd871b417f6a0c1a5e028b96726669",
     "semantic_hash": ""
   },
@@ -999,6 +999,36 @@
     "mtime": 1798132248.761491,
     "seen": 1798132260.7116714,
     "ast_hash": "fec02f0b5dbc9199892835c92b776b08",
+    "semantic_hash": ""
+  },
+  "src/story/hero/useFarAway.js": {
+    "mtime": 1798306354.636994,
+    "seen": 1798306607.0384653,
+    "ast_hash": "c89b2279d46cccbbc6fd8389b9436c42",
+    "semantic_hash": ""
+  },
+  "public/images/scene/sky-morning-sm.webp": {
+    "mtime": 1798306354.6330638,
+    "seen": 1798306607.0386913,
+    "ast_hash": "dfe370ef403a36a2f44f4141b0a08011",
+    "semantic_hash": ""
+  },
+  "public/images/scene/sky-predawn-sm.webp": {
+    "mtime": 1798306354.3034923,
+    "seen": 1798306607.0386963,
+    "ast_hash": "705f12076a4562823a8375f6ff992097",
+    "semantic_hash": ""
+  },
+  "public/images/scene/sky-sunrise-sm.webp": {
+    "mtime": 1798306354.4974885,
+    "seen": 1798306607.0387008,
+    "ast_hash": "d943dcb62995ce7234f174d736f05e75",
+    "semantic_hash": ""
+  },
+  "src/story/useClimbFade.js": {
+    "mtime": 1798307580.9492376,
+    "seen": 1798307855.4361515,
+    "ast_hash": "23c9c192af0185ad44eb045752459818",
     "semantic_hash": ""
   },
   "package-lock.json": {
