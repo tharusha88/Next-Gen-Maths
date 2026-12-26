@@ -11,6 +11,7 @@ import SummitSlide from './hero/SummitSlide';
 import DriveSlide from './hero/DriveSlide';
 import HeroStats from './hero/HeroStats';
 import { useHeroSlides } from './hero/useHeroSlides';
+import { useFarAway } from './hero/useFarAway';
 
 const SLIDE_COUNT = 4;
 
@@ -58,6 +59,8 @@ export default function ChapterLight({ t, isSi, ready }) {
     ready: ready && classroomReady,
   });
 
+  const far = useFarAway(sectionRef);
+
   // The second photo waits until the first screen is up, so on a slow phone it
   // never competes with it, or comes at once when someone swipes ahead
   const [loadClassroom, setLoadClassroom] = useState(false);
@@ -73,7 +76,7 @@ export default function ChapterLight({ t, isSi, ready }) {
       {...handlers}
       data-chapter="light"
       aria-labelledby="light-title"
-      className="story-screen relative z-10 grid touch-pan-y touch-pinch-zoom grid-cols-[minmax(0,1fr)]"
+      className={`story-screen relative z-10 grid touch-pan-y touch-pinch-zoom grid-cols-[minmax(0,1fr)] ${far ? 'is-far' : ''}`}
     >
       <HeroSlide index={0} count={SLIDE_COUNT} slide={slide} park className="lg:pr-4">
         <HeroLayer drift={14}>

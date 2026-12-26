@@ -30,9 +30,10 @@ function getBrowserLanguage() {
 export default function App() {
   const [savedLang] = useState(getSavedLanguage);
   const [lang, setLang] = useState(() => savedLang ?? getBrowserLanguage());
-  // 'welcome': the language dialog on a first visit; 'switch': reopened from
-  // the nav; null: closed, as it is from the start for a returning visitor.
-  const [gate, setGate] = useState(savedLang ? null : 'welcome');
+  // 'welcome': the way in, on every visit: the language cards then the maths
+  // question the first time, straight to the question after that. 'switch':
+  // the cards reopened from the nav; null: closed.
+  const [gate, setGate] = useState('welcome');
   const [loading, setLoading] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [ctaInView, setCtaInView] = useState(false);
@@ -62,10 +63,11 @@ export default function App() {
     document.documentElement.lang = lang === 'si' ? 'si' : 'en';
   }, [lang]);
 
-  // The Astro 11 display font (and its glyph map) only downloads when Sinhala is on screen
+  // The Astro 11 display font (and its glyph map) only downloads when Sinhala
+  // is on screen (LanguageGate asks for it too, for its cards)
   useEffect(() => {
-    if (lang === 'si' || gate) ensureAstroFont();
-  }, [lang, gate]);
+    if (lang === 'si') ensureAstroFont();
+  }, [lang]);
 
   useEffect(() => {
     const handleScroll = () => setPastHero(window.scrollY > 380);
@@ -113,10 +115,11 @@ export default function App() {
       transition={{ type: 'spring', duration: 0.35, bounce: 0 }}
     >
       <div className="relative min-h-screen overflow-x-clip">
-        {/* First-visit Bilingual Welcome (<dialog> Top-Layer Modal) */}
+        {/* Bilingual Welcome and maths question (<dialog> Top-Layer Modal) */}
         <LanguageGate
           isOpen={gate !== null}
           isWelcome={gate === 'welcome'}
+          knownLang={gate === 'welcome' ? savedLang : null}
           onSelectLanguage={handleSelectLanguage}
           onComplete={handleGateComplete}
           onDismiss={() => setGate(null)}

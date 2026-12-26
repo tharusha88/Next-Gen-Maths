@@ -31,20 +31,20 @@ export default function StoryPage({ lang, ready, onBuilt, children }) {
     <StoryPositionContext.Provider value={position}>
       <StoryScrollContext.Provider value={scroll}>
         <StorySky />
+        <main>
+          <ChapterLight t={t.light} isSi={isSi} ready={ready} />
+          {rest && (
+            <>
+              <ChapterCant t={t.cant} isSi={isSi} />
+              <ChapterHand t={t.hand} isSi={isSi} />
+              <ChapterClimb t={t.climb} isSi={isSi} />
+              <ChapterSunrise t={t.sunrise} isSi={isSi} name={t.light.name} />
+              <ChapterBaseCamp t={t.baseCamp} lang={lang} isSi={isSi} join={t.light} />
+            </>
+          )}
+        </main>
+        {rest && children}
       </StoryScrollContext.Provider>
-      <main>
-        <ChapterLight t={t.light} isSi={isSi} ready={ready} />
-        {rest && (
-          <>
-            <ChapterCant t={t.cant} isSi={isSi} />
-            <ChapterHand t={t.hand} isSi={isSi} />
-            <ChapterClimb t={t.climb} isSi={isSi} />
-            <ChapterSunrise t={t.sunrise} isSi={isSi} name={t.light.name} />
-            <ChapterBaseCamp t={t.baseCamp} lang={lang} isSi={isSi} join={t.light} />
-          </>
-        )}
-      </main>
-      {rest && children}
     </StoryPositionContext.Provider>
   );
 }

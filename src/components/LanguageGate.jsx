@@ -2,15 +2,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, ChevronsDown } from 'lucide-react';
 import { CONTENT } from '../data/teacherContent';
-import { si } from '../utils/astroSinhala';
+import { si, ensureAstroFont } from '../utils/astroSinhala';
 import MathCheck from './MathCheck';
 
 /**
  * Native top-layer <dialog> language selector.
  * Every pick (new visit or reopened from the nav) asks a short sum; the
  * answer calls onComplete, which switches language and plays the maths loader.
- * Esc never traps anyone: on a new visit (isWelcome) it means English,
- * when reopened from the nav it closes and keeps the current language.
+ * Skipping the sum calls onSelectLanguage, which goes straight in.
+ * A returning visitor (knownLang) starts at the sum, in their language.
+ * Esc never traps anyone: at that opening sum it skips, on the cards of a new
+ * visit (isWelcome) it means English (or knownLang), and when reopened from
+ * the nav it closes and keeps the current language.
  */
 /** Glow outline, sweeping sheen and (once tapped) the check badge of a card. */
 function CardEffects({ isPicked }) {
@@ -32,10 +35,11 @@ function CardEffects({ isPicked }) {
   );
 }
 
-export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onComplete, onDismiss }) {
+export default function LanguageGate({ isOpen, isWelcome, knownLang, onSelectLanguage, onComplete, onDismiss }) {
   const dialogRef = useRef(null);
-  const [step, setStep] = useState('lang'); // lang | check
-  const [pendingLang, setPendingLang] = useState('en');
+  const firstStep = knownLang ? 'check' : 'lang';
+  const [step, setStep] = useState(firstStep); // lang | check
+  const [pendingLang, setPendingLang] = useState(knownLang ?? 'en');
   const [picked, setPicked] = useState(null); // card just tapped, before the question opens
   const pickTimer = useRef(null);
   const [keyboardUsed, setKeyboardUsed] = useState(false); // stops the looping cues
@@ -43,12 +47,17 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
 
   useEffect(() => () => clearTimeout(pickTimer.current), []);
 
+  // The cards have Sinhala headings, whatever the site's language
+  useEffect(() => {
+    if (isOpen && step === 'lang') ensureAstroFont();
+  }, [isOpen, step]);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (isOpen && !dialog.open) {
-      setStep('lang');
+      setStep(firstStep);
       dialog.showModal();
     } else if (!isOpen && dialog.open) {
       dialog.close();
@@ -80,16 +89,18 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
     return picked === lang ? 'lang-card-picked' : 'lang-card-dimmed';
   };
 
-  // Esc: from the question it goes back to the cards. From the cards, the
-  // a new visit picks English (the old default) and asks the question; when
-  // reopened from the nav it lets the dialog close (see handleClose).
+  // Esc: from the question it goes back to the cards, or skips it if that is
+  // where this visit started. From the cards, a new visit picks English (the
+  // old default) and asks the question; when reopened from the nav it lets
+  // the dialog close (see handleClose).
   const handleCancel = (event) => {
     if (step === 'check') {
+      if (knownLang) return;
       event.preventDefault();
       setStep('lang');
     } else if (isWelcome) {
       event.preventDefault();
-      if (!picked) chooseLanguage('en'); // a tapped card is already on its way
+      if (!picked) chooseLanguage(knownLang ?? 'en'); // a tapped card is already on its way
     }
   };
 
@@ -144,6 +155,7 @@ export default function LanguageGate({ isOpen, isWelcome, onSelectLanguage, onCo
             isSi={pendingLang === 'si'}
             onBack={() => setStep('lang')}
             onSolved={handleSolved}
+            onSkip={() => onSelectLanguage(pendingLang)}
           />
         ) : (
         <>

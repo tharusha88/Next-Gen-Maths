@@ -44,14 +44,19 @@ function SkyLayer({ index, position, later }) {
       style={{ backgroundImage: SKIES[index], opacity: index === 0 ? 1 : opacity, visibility }}
     >
       {later && CLOUDS[index] && (
-        <img
-          src={sceneImage(CLOUDS[index])}
-          alt=""
-          decoding="async"
-          fetchpriority="low"
-          draggable="false"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <picture>
+          {/* A phone only shows the middle of the sky: this copy is just that
+              part, for less than half the graphics memory */}
+          <source media="(max-width: 767px)" srcSet={sceneImage(`${CLOUDS[index]}-sm`)} />
+          <img
+            src={sceneImage(CLOUDS[index])}
+            alt=""
+            decoding="async"
+            fetchpriority="low"
+            draggable="false"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
       )}
     </motion.div>
   );
@@ -61,6 +66,8 @@ export default function StorySky() {
   const position = useStoryPosition();
   const later = useLaterScenes(position);
   const starsShown = useTransform(position, (at) => (at < 3.5 ? 'visible' : 'hidden'));
+  // Hidden stars stop twinkling (story.css), so a resting page draws nothing
+  const twinkling = useTransform(position, (at) => (at < 3.5 ? 'running' : 'paused'));
   const starOpacity = useTransform(position, [0, 1, 2, 3, 3.5], [1, 1, 0.75, 0.3, 0]);
 
   return (
@@ -69,7 +76,7 @@ export default function StorySky() {
         <SkyLayer key={index} index={index} position={position} later={later} />
       ))}
 
-      <motion.div className="absolute inset-0" style={{ opacity: starOpacity, visibility: starsShown }}>
+      <motion.div className="absolute inset-0" style={{ opacity: starOpacity, visibility: starsShown, '--twinkling': twinkling }}>
         <StarField />
       </motion.div>
 

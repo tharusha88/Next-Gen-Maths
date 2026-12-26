@@ -22,7 +22,8 @@ export function useStoryPosition() {
 
 export const StoryScrollContext = createContext(null);
 
-// { climb, sinking }: both run 0 → 1 with the scroll
+// { climb, sinking }: both run 0 → 1 with the scroll. climbTop: how far down the
+// screen the student's head is, in pixels (MathMountain sets it)
 export function useStoryScroll() {
   return useContext(StoryScrollContext);
 }
@@ -61,6 +62,7 @@ export function useStoryPositionSource() {
   const position = useMotionValue(0);
   const climb = useMotionValue(0);
   const sinking = useMotionValue(0);
+  const climbTop = useMotionValue(0);
 
   useEffect(() => {
     let boundaries = [];
@@ -115,6 +117,6 @@ export function useStoryPositionSource() {
     };
   }, [position, climb, sinking]);
 
-  const scroll = useMemo(() => ({ climb, sinking }), [climb, sinking]);
+  const scroll = useMemo(() => ({ climb, sinking, climbTop }), [climb, sinking, climbTop]);
   return { position, scroll };
 }

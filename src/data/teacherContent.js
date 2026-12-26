@@ -307,7 +307,7 @@ const RAW_CONTENT = {
       pickHintSi: 'ඉදිරියට යාමට එකක් තෝරන්න',
       note: 'You can switch languages anytime from the top navigation bar.',
     },
-    // First-visit maths question shown after choosing a language, then the loader
+    // Maths question asked on every visit (after the language cards the first time), then the loader
     mathCheck: {
       eyebrow: 'Quick warm-up',
       title: 'Solve to enter',
@@ -317,6 +317,7 @@ const RAW_CONTENT = {
       wrong: 'Not quite. Try again.',
       right: 'You\'ve lit the light. Let\'s begin.',
       newQuestion: 'New question',
+      skip: 'Skip',
       back: 'Change language',
       loading: 'Lighting the way…',
     },
@@ -550,6 +551,7 @@ const RAW_CONTENT = {
       wrong: 'නිවැරදි නැත. නැවත උත්සාහ කරන්න.',
       right: 'ඔබ ආලෝකය දැල්වූවා. අපි ගමන අරඹමු.',
       newQuestion: 'වෙනත් ප්‍රශ්නයක්',
+      skip: 'මඟහරින්න',
       back: 'භාෂාව වෙනස් කරන්න',
       loading: 'මාවත ආලෝකමත් කරමින්…',
     },
