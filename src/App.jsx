@@ -103,7 +103,7 @@ export default function App() {
     }
   };
 
-  // Question answered: enter the site behind a short maths loading screen
+  // Question answered or skipped: enter the site behind a short maths loading screen
   const handleGateComplete = (chosen) => {
     handleSelectLanguage(chosen);
     setLoading(true);
@@ -120,7 +120,6 @@ export default function App() {
           isOpen={gate !== null}
           isWelcome={gate === 'welcome'}
           knownLang={gate === 'welcome' ? savedLang : null}
-          onSelectLanguage={handleSelectLanguage}
           onComplete={handleGateComplete}
           onDismiss={() => setGate(null)}
         />

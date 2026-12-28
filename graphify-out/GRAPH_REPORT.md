@@ -1,17 +1,17 @@
-# Graph Report - nextgen maths  (2026-12-26)
+# Graph Report - nextgen maths  (2026-12-28)
 
 ## Corpus Check
-- 94 files · ~60,493 words
+- 94 files · ~60,481 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: .css 11, (none) 3, .ttf 1)
 
 ## Summary
-- 525 nodes · 1230 edges · 13 communities (12 shown, 1 thin omitted)
+- 525 nodes · 1229 edges · 13 communities (12 shown, 1 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `34ae03af`
+- Built from commit: `41ab6b18`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,24 +35,24 @@
 2. `lucide-react` - 26 edges
 3. `framer-motion` - 23 edges
 4. `clamp()` - 18 edges
-5. `MathMountain()` - 17 edges
-6. `fbm2()` - 17 edges
+5. `fbm2()` - 17 edges
+6. `MathMountain()` - 17 edges
 7. `si()` - 16 edges
 8. `SITE_CONFIG` - 16 edges
 9. `ChapterLight()` - 13 edges
 10. `mix()` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ChapterHand()` --calls--> `AboutBioModal`  [EXTRACTED]
-  src/story/ChapterHand.jsx → src/story/AboutBioModal.jsx
-- `ChapterHand()` --calls--> `Reveal()`  [EXTRACTED]
-  src/story/ChapterHand.jsx → src/story/StoryParts.jsx
-- `MathMountain()` --calls--> `Sun()`  [EXTRACTED]
-  src/story/MathMountain.jsx → src/story/scene/Sun.jsx
-- `MathMountain()` --calls--> `useStoryScroll()`  [EXTRACTED]
-  src/story/MathMountain.jsx → src/story/storyPosition.js
 - `App()` --calls--> `StoryPage()`  [EXTRACTED]
   src/App.jsx → src/story/StoryPage.jsx
+- `ChapterSunrise()` --calls--> `BigLine()`  [EXTRACTED]
+  src/story/ChapterSunrise.jsx → src/story/StoryParts.jsx
+- `StoryPage()` --calls--> `ChapterSunrise()`  [EXTRACTED]
+  src/story/StoryPage.jsx → src/story/ChapterSunrise.jsx
+- `useAtSummit()` --calls--> `useStoryPosition()`  [EXTRACTED]
+  src/story/ChapterSunrise.jsx → src/story/storyPosition.js
+- `ChapterBaseCamp()` --calls--> `Reveal()`  [EXTRACTED]
+  src/story/ChapterBaseCamp.jsx → src/story/StoryParts.jsx
 
 ## Import Cycles
 - None detected.

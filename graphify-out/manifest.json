@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1798307262.0811162,
-    "seen": 1798307426.3984058,
-    "ast_hash": "4595c554538e1bb89bfceb63298b3e9d",
+    "mtime": 1798466583.5211687,
+    "seen": 1798466805.8364122,
+    "ast_hash": "5645bced8040dbab3a9c0360c8a406e9",
     "semantic_hash": ""
   },
   "src/components/Footer.jsx": {
@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/components/LanguageGate.jsx": {
-    "mtime": 1798307262.083101,
-    "seen": 1798307426.3984196,
-    "ast_hash": "ab1c593989dcdc600f09f8f02c455a2e",
+    "mtime": 1798466583.520562,
+    "seen": 1798466805.8364458,
+    "ast_hash": "b499fb698a325fe4bb9f2189c55dd10f",
     "semantic_hash": ""
   },
   "src/components/Navbar.jsx": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/components/MathLoader.jsx": {
-    "mtime": 1798307262.0875156,
-    "seen": 1798307426.3984232,
-    "ast_hash": "a89d88b830358dcc02ed94fc089e188c",
+    "mtime": 1798466583.5220864,
+    "seen": 1798466805.8364563,
+    "ast_hash": "d76411098d18c5bb42dcdfc77fa0b57e",
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {

@@ -7,9 +7,9 @@ import MathCheck from './MathCheck';
 
 /**
  * Native top-layer <dialog> language selector.
- * Every pick (new visit or reopened from the nav) asks a short sum; the
- * answer calls onComplete, which switches language and plays the maths loader.
- * Skipping the sum calls onSelectLanguage, which goes straight in.
+ * Every pick (new visit or reopened from the nav) asks a short sum; answering
+ * or skipping it calls onComplete, which switches language and plays the maths
+ * loader.
  * A returning visitor (knownLang) starts at the sum, in their language.
  * Esc never traps anyone: at that opening sum it skips, on the cards of a new
  * visit (isWelcome) it means English (or knownLang), and when reopened from
@@ -35,7 +35,7 @@ function CardEffects({ isPicked }) {
   );
 }
 
-export default function LanguageGate({ isOpen, isWelcome, knownLang, onSelectLanguage, onComplete, onDismiss }) {
+export default function LanguageGate({ isOpen, isWelcome, knownLang, onComplete, onDismiss }) {
   const dialogRef = useRef(null);
   const firstStep = knownLang ? 'check' : 'lang';
   const [step, setStep] = useState(firstStep); // lang | check
@@ -109,11 +109,11 @@ export default function LanguageGate({ isOpen, isWelcome, knownLang, onSelectLan
   // enters in the language picked, otherwise nothing changes.
   const handleClose = () => {
     if (!isOpen) return;
-    if (isWelcome) onSelectLanguage(pendingLang);
+    if (isWelcome) onComplete(pendingLang);
     else onDismiss();
   };
 
-  const handleSolved = () => onComplete(pendingLang);
+  const handleEnter = () => onComplete(pendingLang);
 
   const gateCopy = CONTENT.en.gate;
 
@@ -154,8 +154,8 @@ export default function LanguageGate({ isOpen, isWelcome, knownLang, onSelectLan
             copy={CONTENT[pendingLang].mathCheck}
             isSi={pendingLang === 'si'}
             onBack={() => setStep('lang')}
-            onSolved={handleSolved}
-            onSkip={() => onSelectLanguage(pendingLang)}
+            onSolved={handleEnter}
+            onSkip={handleEnter}
           />
         ) : (
         <>
